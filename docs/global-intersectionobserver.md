@@ -77,9 +77,9 @@ get rnRootThresholds(): ReadonlyArray<number> | null;
 
 ### `scrollMargin`
 
-See [documentation in MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/scrollMargin).
+Veja a [documentação no MDN](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/scrollMargin).
 
-An offset rectangle applied to the clipping box of every scroll container between the root and the target when calculating intersections. Unlike `rootMargin`, it doesn't change the root's bounding box, so it doesn't affect the reported `rootBounds`.
+Um retângulo de deslocamento aplicado à caixa de recorte de cada contêiner de rolagem entre a raiz e o alvo ao calcular interseções. Diferente de `rootMargin`, ele não altera a caixa delimitadora da raiz, então não afeta o `rootBounds` informado.
 
 ### `thresholds`
 

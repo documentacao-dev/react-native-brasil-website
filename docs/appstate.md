@@ -83,7 +83,7 @@ Este exemplo sempre parecerá mostrar "Current state is: active" porque o aplica
 
 O hook `useAppState` retorna o estado atual do aplicativo e se inscreve nas mudanças de estado. Quando o estado muda, o componente que chama esse hook é renderizado novamente.
 
-```tsx title="Exemplo do Hook useAppState"
+```tsx title="useAppState Hook Example"
 import {useAppState, Text} from 'react-native';
 
 const AppStateHookExample = () => {
