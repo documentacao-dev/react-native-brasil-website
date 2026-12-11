@@ -301,7 +301,6 @@ O campo `kind` define o tipo de conversa:
 - `'mail'`: uma conversa de e-mail. O teclado não digita o Smart Reply no input. Use [`onInsertInputSuggestion`](#oninsertinputsuggestion-ios) para recebê-lo, por exemplo, para escrever uma resposta mais longa.
 - `'base'`: uma conversa geral.
 
-
 ```tsx
 <TextInput
   conversationContext={{
@@ -327,42 +326,42 @@ O campo `kind` define o tipo de conversa:
 
 Campos para todos os `kind`:
 
-| Name                                | Type            | Description |
-| ----------------------------------- | --------------- | ----------- |
-| threadIdentifier                    | string          | Um ID único para a conversa. Ele permanece o mesmo durante toda a vida da conversa. |
-| selfIdentifiers                     | array of string | Os IDs do usuário do app. |
-| responsePrimaryRecipientIdentifiers | array of string | Os IDs das pessoas que recebem a resposta. |
+| Name                                | Type            | Description                                                                                                                                                                                                 |
+| ----------------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| threadIdentifier                    | string          | Um ID único para a conversa. Ele permanece o mesmo durante toda a vida da conversa.                                                                                                                         |
+| selfIdentifiers                     | array of string | Os IDs do usuário do app.                                                                                                                                                                                   |
+| responsePrimaryRecipientIdentifiers | array of string | Os IDs das pessoas que recebem a resposta.                                                                                                                                                                  |
 | participantNameByIdentifier         | object          | Mapeia o ID de cada participante para um objeto de nome. Todos os campos de nome são opcionais: `namePrefix`, `givenName`, `middleName`, `familyName`, `nameSuffix`, `nickname` e `phoneticRepresentation`. |
-| entries                             | array of object | As mensagens da conversa. Veja os campos de cada entrada abaixo. |
+| entries                             | array of object | As mensagens da conversa. Veja os campos de cada entrada abaixo.                                                                                                                                            |
 
 Campos extras para `kind: 'message'`:
 
-| Name   | Type | Description |
-| ------ | ---- | ----------- |
+| Name   | Type | Description                                         |
+| ------ | ---- | --------------------------------------------------- |
 | isJunk | bool | Opcional. `true` se a conversa for lixo, como spam. |
 
 Campos extras para `kind: 'mail'`:
 
-| Name                                  | Type            | Description |
-| ------------------------------------- | --------------- | ----------- |
-| responseSubject                       | string          | O assunto da resposta. |
+| Name                                  | Type            | Description                                                    |
+| ------------------------------------- | --------------- | -------------------------------------------------------------- |
+| responseSubject                       | string          | O assunto da resposta.                                         |
 | responseHasCustomSignature            | bool            | Opcional. `true` se a resposta tiver assinatura personalizada. |
-| responseSecondaryRecipientIdentifiers | array of string | Os IDs dos destinatários de CC e BCC da resposta. |
+| responseSecondaryRecipientIdentifiers | array of string | Os IDs dos destinatários de CC e BCC da resposta.              |
 
 Campos de cada entrada:
 
-| Name                                  | Type                                                                   | Description |
-| ------------------------------------- | ---------------------------------------------------------------------- | ----------- |
-| entryIdentifier                       | string                                                                 | Um ID único para a entrada. |
-| senderIdentifier                      | string                                                                 | O ID do remetente. |
-| primaryRecipientIdentifiers           | array of string                                                        | Os IDs dos destinatários. |
+| Name                                  | Type                                                                   | Description                                                                                                                                           |
+| ------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| entryIdentifier                       | string                                                                 | Um ID único para a entrada.                                                                                                                           |
+| senderIdentifier                      | string                                                                 | O ID do remetente.                                                                                                                                    |
+| primaryRecipientIdentifiers           | array of string                                                        | Os IDs dos destinatários.                                                                                                                             |
 | sentDate                              | number                                                                 | Quando a entrada foi enviada, como timestamp Unix em milissegundos, por exemplo `Date.now()`. Uma entrada sem número válido é ignorada, com um aviso. |
-| text                                  | string                                                                 | O texto da entrada. |
-| replyThreadIdentifier                 | string                                                                 | Opcional. O `entryIdentifier` da entrada à qual esta responde. |
-| dataKind                              | enum('text', 'attachment', 'other')                                    | Apenas para `kind: 'message'`. O tipo de conteúdo da entrada. |
-| wasSentBySelf                         | bool                                                                   | Apenas para `kind: 'message'`. `true` se o usuário do app enviou a entrada. |
-| kind                                  | enum('none', 'personal', 'promotion', 'social', 'transaction', 'news') | Apenas para `kind: 'mail'`. A categoria do e-mail. |
-| responseSecondaryRecipientIdentifiers | array of string                                                        | Apenas para `kind: 'mail'`. Os IDs dos destinatários de CC e BCC da entrada. |
+| text                                  | string                                                                 | O texto da entrada.                                                                                                                                   |
+| replyThreadIdentifier                 | string                                                                 | Opcional. O `entryIdentifier` da entrada à qual esta responde.                                                                                        |
+| dataKind                              | enum('text', 'attachment', 'other')                                    | Apenas para `kind: 'message'`. O tipo de conteúdo da entrada.                                                                                         |
+| wasSentBySelf                         | bool                                                                   | Apenas para `kind: 'message'`. `true` se o usuário do app enviou a entrada.                                                                           |
+| kind                                  | enum('none', 'personal', 'promotion', 'social', 'transaction', 'news') | Apenas para `kind: 'mail'`. A categoria do e-mail.                                                                                                    |
+| responseSecondaryRecipientIdentifiers | array of string                                                        | Apenas para `kind: 'mail'`. Os IDs dos destinatários de CC e BCC da entrada.                                                                          |
 
 O teclado nem sempre mostra Smart Replies. Por exemplo, em uma conversa de chat, o input precisa estar vazio e a última entrada precisa ser de outra pessoa. Veja o guia da Apple [Adopting Smart Reply in your messaging or email app](https://developer.apple.com/documentation/uikit/adopting-smart-reply-in-your-messaging-or-email-app) para a lista completa.
 

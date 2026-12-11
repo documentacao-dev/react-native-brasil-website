@@ -809,17 +809,17 @@ O objeto `TextLayout` é parte do callback [`TextLayoutEvent`](text#textlayoutev
 
 #### Properties
 
-| Name      | Type   | Optional | Description                                                           |
-| --------- | ------ | -------- | --------------------------------------------------------------------- |
-| ascender  | number | No       | A altura do ascendente da linha após as mudanças de layout do texto.  |
-| capHeight | number | No       | Altura da letra maiúscula acima da linha de base.                     |
-| descender | number | No       | A altura do descendente da linha após as mudanças de layout do texto. |
-| height    | number | No       | Altura da linha após as mudanças de layout do texto.                  |
+| Name      | Type   | Optional | Description                                                                      |
+| --------- | ------ | -------- | -------------------------------------------------------------------------------- |
+| ascender  | number | No       | A altura do ascendente da linha após as mudanças de layout do texto.             |
+| capHeight | number | No       | Altura da letra maiúscula acima da linha de base.                                |
+| descender | number | No       | A altura do descendente da linha após as mudanças de layout do texto.            |
+| height    | number | No       | Altura da linha após as mudanças de layout do texto.                             |
 | text      | string | No       | Texto da linha. Específico da plataforma: pode ser diferente do texto desenhado. |
-| width     | number | No       | Largura da linha após as mudanças de layout do texto.                 |
-| x         | number | No       | Coordenada X da linha dentro do componente Text.                      |
-| xHeight   | number | No       | Distância entre a linha de base e a mediana da linha (tamanho do corpo). |
-| y         | number | No       | Coordenada Y da linha dentro do componente Text.                      |
+| width     | number | No       | Largura da linha após as mudanças de layout do texto.                            |
+| x         | number | No       | Coordenada X da linha dentro do componente Text.                                 |
+| xHeight   | number | No       | Distância entre a linha de base e a mediana da linha (tamanho do corpo).         |
+| y         | number | No       | Coordenada Y da linha dentro do componente Text.                                 |
 
 ### TextLayoutEvent
 
