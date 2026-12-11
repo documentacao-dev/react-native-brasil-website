@@ -1,32 +1,32 @@
 ---
+ia-translated: true
 id: appstate
 title: AppState
 ---
 
-`AppState` can tell you if the app is in the foreground or background, and notify you when the state changes.
+`AppState` pode informar se o aplicativo está em primeiro plano ou em segundo plano, e notificá-lo quando o estado mudar.
 
-AppState is frequently used to determine the intent and proper behavior when handling push notifications.
+AppState é frequentemente usado para determinar a intenção e o comportamento adequado ao lidar com notificações push.
 
 ### App States
 
-- `active` - The app is running in the foreground.
-- `background` - The app is running in the background. The user is either:
-  - in another app
-  - on the home screen
-  - <div className="label android">Android</div> on another `Activity`, including temporary system activities such
-    as autofill credential pickers (even if launched by your app or the system)
-- <div className="label ios">iOS</div> `inactive` - This is a state that occurs when transitioning between foreground/background, and during periods of inactivity such as entering the multitasking view, opening the Notification Center or in the event of an incoming call.
-- <div className="label ios">iOS</div> `extension` - The app is running in an extension context.
-- <div className="label ios">iOS</div> `unknown` - The current app state is not yet available.
+- `active` - O aplicativo está sendo executado em primeiro plano.
+- `background` - O aplicativo está sendo executado em segundo plano. O usuário está:
+  - em outro aplicativo
+  - na tela inicial
+  - <div className="label android">Android</div> em outra `Activity`, incluindo atividades temporárias do sistema, como seletores de credenciais de preenchimento automático (mesmo que tenham sido iniciadas pelo seu aplicativo ou pelo sistema)
+- <div className="label ios">iOS</div> `inactive` - Este é um estado que ocorre ao fazer a transição entre primeiro plano/segundo plano, e durante períodos de inatividade, como ao entrar na visualização de multitarefa, abrir a Central de Notificações ou no caso de uma chamada recebida.
+- <div className="label ios">iOS</div> `extension` - O aplicativo está sendo executado em um contexto de extensão.
+- <div className="label ios">iOS</div> `unknown` - O estado atual do aplicativo ainda não está disponível.
 
-For more information, see [Apple documentation](https://developer.apple.com/documentation/uikit/managing-your-app-s-life-cycle) and [Android documentation](https://developer.android.com/guide/components/activities/activity-lifecycle).
+Para mais informações, consulte [a documentação da Apple](https://developer.apple.com/documentation/uikit/managing-your-app-s-life-cycle) e [a documentação do Android](https://developer.android.com/guide/components/activities/activity-lifecycle).
 
 ## Usage
 
-To see the current state, you can check `AppState.currentState`, which will be kept up-to-date.
+Para ver o estado atual, você pode verificar `AppState.currentState`, que será mantido atualizado.
 
 :::info
-If you are using the legacy architecture, `currentState` will be `null` at launch until it is retrieved asynchronously from the native side.
+Se você estiver usando a arquitetura legada, `currentState` será `null` na inicialização até que seja obtido de forma assíncrona do lado nativo.
 :::
 
 ```SnackPlayer name=AppState%20Example
@@ -77,13 +77,13 @@ const styles = StyleSheet.create({
 export default AppStateExample;
 ```
 
-This example will only ever appear to say "Current state is: active" because the app is only visible to the user when in the `active` state. If you want to experiment with the code we recommend to use your own device instead of embedded preview.
+Este exemplo sempre parecerá mostrar "Current state is: active" porque o aplicativo só é visível para o usuário quando no estado `active`. Se você quiser experimentar com o código, recomendamos usar seu próprio dispositivo ao invés da prévia incorporada.
 
 ### Hook
 
-The `useAppState` hook returns the current app state and subscribes to state changes. When the state changes, the component that calls this hook re-renders.
+O hook `useAppState` retorna o estado atual do aplicativo e se inscreve nas mudanças de estado. Quando o estado muda, o componente que chama esse hook é renderizado novamente.
 
-```tsx title="useAppState Hook Example"
+```tsx title="Exemplo do Hook useAppState"
 import {useAppState, Text} from 'react-native';
 
 const AppStateHookExample = () => {
@@ -94,7 +94,7 @@ const AppStateHookExample = () => {
 export default AppStateHookExample;
 ```
 
-The hook returns one of the [app state values](#app-states). It returns `unknown` until `AppState` reports a recognized state.
+O hook retorna um dos [valores de estado do aplicativo](#app-states). Ele retorna `unknown` até que o `AppState` informe um estado reconhecido.
 
 ---
 
@@ -104,19 +104,19 @@ The hook returns one of the [app state values](#app-states). It returns `unknown
 
 ### `change`
 
-This event is received when the app state has changed. The listener is called with one of [the current app state values](appstate#app-states).
+Este evento é recebido quando o estado do aplicativo mudou. O listener é chamado com um dos [valores atuais do estado do aplicativo](appstate#app-states).
 
 ### `memoryWarning` <div className="label ios">iOS</div>
 
-Fires when the app receives a memory warning from the operating system.
+Dispara quando o aplicativo recebe um aviso de memória do sistema operacional.
 
 ### `focus` <div className="label android">Android</div>
 
-Received when the app gains focus (the user is interacting with the app).
+Recebido quando o aplicativo ganha foco (o usuário está interagindo com o aplicativo).
 
 ### `blur` <div className="label android">Android</div>
 
-Received when the user is not actively interacting with the app. Useful in situations when the user pulls down the [notification drawer](https://developer.android.com/guide/topics/ui/notifiers/notifications#bar-and-drawer). `AppState` won't change but the `blur` event will get fired.
+Recebido quando o usuário não está interagindo ativamente com o aplicativo. Útil em situações em que o usuário puxa para baixo a [gaveta de notificações](https://developer.android.com/guide/topics/ui/notifiers/notifications#bar-and-drawer). `AppState` não mudará, mas o evento `blur` será disparado.
 
 ## Methods
 
@@ -129,8 +129,7 @@ static addEventListener(
 ): EventSubscription;
 ```
 
-Sets up a function that will be called whenever the specified event type on AppState occurs. Valid values for `eventType` are
-[listed above](#events). Returns the `EventSubscription`.
+Configura uma função que será chamada sempre que o tipo de evento especificado em AppState ocorrer. Valores válidos para `eventType` estão [listados acima](#events). Retorna o `EventSubscription`.
 
 ## Properties
 
