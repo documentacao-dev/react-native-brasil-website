@@ -35,13 +35,7 @@ Se você está familiarizado com `@media (prefers-color-scheme: dark)` em CSS, i
 <TabItem value="ios">
 
 :::info
-<<<<<<< pt
-A função `DynamicColorIOS` é similar aos métodos nativos do iOS [`UIColor colorWithDynamicProvider:`](https://developer.apple.com/documentation/uikit/uicolor/3238040-colorwithdynamicprovider).
-||||||| base_en
-The `DynamicColorIOS` function is similar to the iOS native methods [`UIColor colorWithDynamicProvider:`](https://developer.apple.com/documentation/uikit/uicolor/3238040-colorwithdynamicprovider).
-=======
-The `DynamicColorIOS` function is similar to the iOS native methods [`UIColor colorWithDynamicProvider:`](<https://developer.apple.com/documentation/uikit/uicolor/init(dynamicprovider:)>).
->>>>>>> new_en
+A função `DynamicColorIOS` é similar aos métodos nativos do iOS [`UIColor colorWithDynamicProvider:`](<https://developer.apple.com/documentation/uikit/uicolor/init(dynamicprovider:)>).
 :::
 
 </TabItem>
