@@ -1,20 +1,19 @@
 ---
-ia-translated: true
 id: settings
 title: Settings
 ---
 
-`Settings` serve como um wrapper para [`NSUserDefaults`](https://developer.apple.com/documentation/foundation/nsuserdefaults), um armazenamento persistente de chave-valor disponível apenas no iOS.
+`Settings` serves as a wrapper for [`NSUserDefaults`](https://developer.apple.com/documentation/foundation/nsuserdefaults), a persistent key-value store available only on iOS.
 
-## Exemplo {#example}
+## Example
 
-```SnackPlayer name=Settings%20Example&supportedPlatforms=ios
+```SnackPlayer name=Settings%20Example&supportedPlatforms=ios&ext=tsx
 import {useState} from 'react';
 import {Button, Settings, StyleSheet, Text} from 'react-native';
 import {SafeAreaView, SafeAreaProvider} from 'react-native-safe-area-context';
 
 const App = () => {
-  const [data, setData] = useState(() => Settings.get('data'));
+  const [data, setData] = useState(() => Settings.get<string>('data'));
 
   return (
     <SafeAreaProvider>
@@ -57,9 +56,9 @@ export default App;
 
 ---
 
-# Referência {#reference}
+# Reference
 
-## Métodos {#methods}
+## Methods
 
 ### `clearWatch()`
 
@@ -67,7 +66,7 @@ export default App;
 static clearWatch(watchId: number);
 ```
 
-`watchId` é o número retornado por `watchKeys()` quando a inscrição foi originalmente configurada.
+`watchId` is the number returned by `watchKeys()` when the subscription was originally configured.
 
 ---
 
@@ -77,7 +76,7 @@ static clearWatch(watchId: number);
 static get(key: string): any;
 ```
 
-Obtém o valor atual para uma determinada `key` em `NSUserDefaults`.
+Get the current value for a given `key` in `NSUserDefaults`.
 
 ---
 
@@ -87,7 +86,7 @@ Obtém o valor atual para uma determinada `key` em `NSUserDefaults`.
 static set(settings: Record<string, any>);
 ```
 
-Define um ou mais valores em `NSUserDefaults`.
+Set one or more values in `NSUserDefaults`.
 
 ---
 
@@ -97,8 +96,8 @@ Define um ou mais valores em `NSUserDefaults`.
 static watchKeys(keys: string | array<string>, callback: () => void): number;
 ```
 
-Inscreve-se para ser notificado quando o valor de qualquer uma das chaves especificadas pelo parâmetro `keys` for alterado em `NSUserDefaults`. Retorna um número `watchId` que pode ser usado com `clearWatch()` para cancelar a inscrição.
+Subscribe to be notified when the value for any of the keys specified by the `keys` parameter has been changed in `NSUserDefaults`. Returns a `watchId` number that may be used with `clearWatch()` to unsubscribe.
 
 :::note
-`watchKeys()` por design ignora chamadas internas de `set()` e dispara o callback apenas em alterações realizadas fora do código React Native.
+`watchKeys()` by design ignores internal `set()` calls and fires callback only on changes performed outside of React Native code.
 :::

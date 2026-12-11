@@ -1,15 +1,14 @@
 ---
-ia-translated: true
 id: appregistry
 title: AppRegistry
 ---
 
 <div className="banner-native-code-required">
-  <h3>Projeto com Código Nativo Necessário</h3>
-  <p>Se você está usando o fluxo de trabalho gerenciado do Expo, há apenas um componente de entrada registrado com <code>AppRegistry</code> e ele é tratado automaticamente (ou através do <a href="https://docs.expo.dev/versions/latest/sdk/register-root-component/">registerRootComponent</a>). Você não precisa usar esta API.</p>
+  <h3>Project with Native Code Required</h3>
+  <p>If you are using the managed Expo workflow there is only ever one entry component registered with <code>AppRegistry</code> and it is handled automatically (or through <a href="https://docs.expo.dev/versions/latest/sdk/expo/#registerrootcomponentcomponent">registerRootComponent</a>). You do not need to use this API.</p>
 </div>
 
-`AppRegistry` é o ponto de entrada JS para executar todos os aplicativos React Native. Os componentes raiz do aplicativo devem se registrar com `AppRegistry.registerComponent`, então o sistema nativo pode carregar o bundle para o aplicativo e então realmente executar o aplicativo quando estiver pronto invocando `AppRegistry.runApplication`.
+`AppRegistry` is the JS entry point to running all React Native apps. App root components should register themselves with `AppRegistry.registerComponent`, then the native system can load the bundle for the app and then actually run the app when it's ready by invoking `AppRegistry.runApplication`.
 
 ```tsx
 import {Text, AppRegistry} from 'react-native';
@@ -23,15 +22,15 @@ const App = () => (
 AppRegistry.registerComponent('Appname', () => App);
 ```
 
-Para "parar" um aplicativo quando uma view deve ser destruída, chame `AppRegistry.unmountApplicationComponentAtRootTag` com a tag que foi passada para `runApplication`. Estes devem sempre ser usados como um par.
+To "stop" an application when a view should be destroyed, call `AppRegistry.unmountApplicationComponentAtRootTag` with the tag that was passed into `runApplication`. These should always be used as a pair.
 
-`AppRegistry` deve ser importado cedo na sequência de `require` para garantir que o ambiente de execução JS esteja configurado antes que outros módulos sejam importados.
+`AppRegistry` should be required early in the `require` sequence to make sure the JS execution environment is setup before other modules are required.
 
 ---
 
-# Referência {#reference}
+# Reference
 
-## Métodos {#methods}
+## Methods
 
 ### `getAppKeys()`
 
@@ -39,7 +38,7 @@ Para "parar" um aplicativo quando uma view deve ser destruída, chame `AppRegist
 static getAppKeys(): string[];
 ```
 
-Retorna um array de strings.
+Returns an array of strings.
 
 ---
 
@@ -49,7 +48,7 @@ Retorna um array de strings.
 static getRegistry(): {sections: string[]; runnables: Runnable[]};
 ```
 
-Retorna um objeto [Registry](appregistry#registry).
+Returns a [Registry](appregistry#registry) object.
 
 ---
 
@@ -59,13 +58,13 @@ Retorna um objeto [Registry](appregistry#registry).
 static getRunnable(appKey: string): : Runnable | undefined;
 ```
 
-Retorna um objeto [Runnable](appregistry#runnable).
+Returns a [Runnable](appregistry#runnable) object.
 
-**Parâmetros:**
+**Parameters:**
 
-| Nome                                                           | Tipo   |
-| -------------------------------------------------------------- | ------ |
-| appKey <div className="label basic required">Obrigatório</div> | string |
+| Name                                                        | Type   |
+| ----------------------------------------------------------- | ------ |
+| appKey <div className="label basic required">Required</div> | string |
 
 ---
 
@@ -75,7 +74,7 @@ Retorna um objeto [Runnable](appregistry#runnable).
 static getSectionKeys(): string[];
 ```
 
-Retorna um array de strings.
+Returns an array of strings.
 
 ---
 
@@ -85,7 +84,7 @@ Retorna um array de strings.
 static getSections(): Record<string, Runnable>;
 ```
 
-Retorna um objeto [Runnables](appregistry#runnables).
+Returns a [Runnables](appregistry#runnables) object.
 
 ---
 
@@ -99,15 +98,15 @@ static registerCancellableHeadlessTask(
 );
 ```
 
-Registra uma headless task que pode ser cancelada. Uma headless task é um pedaço de código que executa sem uma UI.
+Register a headless task which can be cancelled. A headless task is a bit of code that runs without a UI.
 
-**Parâmetros:**
+**Parameters:**
 
-| Nome                                                                                     | Tipo                                                 | Descrição                                                                                                                                                                                                                        |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| taskKey<br/><div className="label basic required two-lines">Obrigatório</div>            | string                                               | O id nativo para esta instância de task que foi usado quando startHeadlessTask foi chamado.                                                                                                                                      |
-| taskProvider<br/><div className="label basic required two-lines">Obrigatório</div>       | [TaskProvider](appregistry#taskprovider)             | Uma função que retorna uma promise e recebe alguns dados passados do lado nativo como único argumento. Quando a promise é resolvida ou rejeitada, o lado nativo é notificado deste evento e pode decidir destruir o contexto JS. |
-| taskCancelProvider<br/><div className="label basic required two-lines">Obrigatório</div> | [TaskCancelProvider](appregistry#taskcancelprovider) | uma função que retorna void e não recebe argumentos; quando um cancelamento é solicitado, a função sendo executada por taskProvider deve encerrar e retornar o mais rápido possível.                                             |
+| Name                                                                                  | Type                                                 | Description                                                                                                                                                                                                                         |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| taskKey<br/><div className="label basic required two-lines">Required</div>            | string                                               | The native id for this task instance that was used when startHeadlessTask was called.                                                                                                                                               |
+| taskProvider<br/><div className="label basic required two-lines">Required</div>       | [TaskProvider](appregistry#taskprovider)             | A promise returning function that takes some data passed from the native side as the only argument. When the promise is resolved or rejected the native side is notified of this event and it may decide to destroy the JS context. |
+| taskCancelProvider<br/><div className="label basic required two-lines">Required</div> | [TaskCancelProvider](appregistry#taskcancelprovider) | a void returning function that takes no arguments; when a cancellation is requested, the function being executed by taskProvider should wrap up and return ASAP.                                                                    |
 
 ---
 
@@ -121,13 +120,13 @@ static registerComponent(
 ): string;
 ```
 
-**Parâmetros:**
+**Parameters:**
 
-| Nome                                                                      | Tipo              |
-| ------------------------------------------------------------------------- | ----------------- |
-| appKey <div className="label basic required">Obrigatório</div>            | string            |
-| componentProvider <div className="label basic required">Obrigatório</div> | ComponentProvider |
-| section                                                                   | boolean           |
+| Name                                                                   | Type              |
+| ---------------------------------------------------------------------- | ----------------- |
+| appKey <div className="label basic required">Required</div>            | string            |
+| componentProvider <div className="label basic required">Required</div> | ComponentProvider |
+| section                                                                | boolean           |
 
 ---
 
@@ -137,11 +136,11 @@ static registerComponent(
 static registerConfig(config: AppConfig[]);
 ```
 
-**Parâmetros:**
+**Parameters:**
 
-| Nome                                                           | Tipo                                 |
-| -------------------------------------------------------------- | ------------------------------------ |
-| config <div className="label basic required">Obrigatório</div> | [AppConfig](appregistry#appconfig)[] |
+| Name                                                        | Type                                 |
+| ----------------------------------------------------------- | ------------------------------------ |
+| config <div className="label basic required">Required</div> | [AppConfig](appregistry#appconfig)[] |
 
 ---
 
@@ -154,16 +153,16 @@ static registerHeadlessTask(
 );
 ```
 
-Registra uma headless task. Uma headless task é um pedaço de código que executa sem uma UI.
+Register a headless task. A headless task is a bit of code that runs without a UI.
 
-Esta é uma maneira de executar tarefas em JavaScript enquanto seu aplicativo está em segundo plano. Pode ser usado, por exemplo, para sincronizar dados atualizados, lidar com notificações push, ou tocar música.
+This is a way to run tasks in JavaScript while your app is in the background. It can be used, for example, to sync fresh data, handle push notifications, or play music.
 
-**Parâmetros:**
+**Parameters:**
 
-| Nome                                                                           | Tipo                                     | Descrição                                                                                                                                                                                                                        |
-| ------------------------------------------------------------------------------ | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| taskKey <div className="label basic required two-lines">Obrigatório</div>      | string                                   | O id nativo para esta instância de task que foi usado quando startHeadlessTask foi chamado.                                                                                                                                      |
-| taskProvider <div className="label basic required two-lines">Obrigatório</div> | [TaskProvider](appregistry#taskprovider) | Uma função que retorna uma promise e recebe alguns dados passados do lado nativo como único argumento. Quando a promise é resolvida ou rejeitada, o lado nativo é notificado deste evento e pode decidir destruir o contexto JS. |
+| Name                                                                        | Type                                     | Description                                                                                                                                                                                                                         |
+| --------------------------------------------------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| taskKey <div className="label basic required two-lines">Required</div>      | string                                   | The native id for this task instance that was used when startHeadlessTask was called.                                                                                                                                               |
+| taskProvider <div className="label basic required two-lines">Required</div> | [TaskProvider](appregistry#taskprovider) | A promise returning function that takes some data passed from the native side as the only argument. When the promise is resolved or rejected the native side is notified of this event and it may decide to destroy the JS context. |
 
 ---
 
@@ -173,12 +172,12 @@ Esta é uma maneira de executar tarefas em JavaScript enquanto seu aplicativo es
 static registerRunnable(appKey: string, func: Runnable): string;
 ```
 
-**Parâmetros:**
+**Parameters:**
 
-| Nome                                                           | Tipo     |
-| -------------------------------------------------------------- | -------- |
-| appKey <div className="label basic required">Obrigatório</div> | string   |
-| run <div className="label basic required">Obrigatório</div>    | function |
+| Name                                                        | Type     |
+| ----------------------------------------------------------- | -------- |
+| appKey <div className="label basic required">Required</div> | string   |
+| run <div className="label basic required">Required</div>    | function |
 
 ---
 
@@ -191,12 +190,12 @@ static registerSection(
 );
 ```
 
-**Parâmetros:**
+**Parameters:**
 
-| Nome                                                              | Tipo              |
-| ----------------------------------------------------------------- | ----------------- |
-| appKey <div className="label basic required">Obrigatório</div>    | string            |
-| component <div className="label basic required">Obrigatório</div> | ComponentProvider |
+| Name                                                           | Type              |
+| -------------------------------------------------------------- | ----------------- |
+| appKey <div className="label basic required">Required</div>    | string            |
+| component <div className="label basic required">Required</div> | ComponentProvider |
 
 ---
 
@@ -206,14 +205,14 @@ static registerSection(
 static runApplication(appKey: string, appParameters: any): void;
 ```
 
-Carrega o bundle JavaScript e executa o aplicativo.
+Loads the JavaScript bundle and runs the app.
 
-**Parâmetros:**
+**Parameters:**
 
-| Nome                                                                  | Tipo   |
-| --------------------------------------------------------------------- | ------ |
-| appKey <div className="label basic required">Obrigatório</div>        | string |
-| appParameters <div className="label basic required">Obrigatório</div> | any    |
+| Name                                                               | Type   |
+| ------------------------------------------------------------------ | ------ |
+| appKey <div className="label basic required">Required</div>        | string |
+| appParameters <div className="label basic required">Required</div> | any    |
 
 ---
 
@@ -225,20 +224,20 @@ static setComponentProviderInstrumentationHook(
 );
 ```
 
-**Parâmetros:**
+**Parameters:**
 
-| Nome                                                         | Tipo     |
-| ------------------------------------------------------------ | -------- |
-| hook <div className="label basic required">Obrigatório</div> | function |
+| Name                                                      | Type     |
+| --------------------------------------------------------- | -------- |
+| hook <div className="label basic required">Required</div> | function |
 
-Uma função `hook` válida aceita o seguinte como argumentos:
+A valid `hook` function accepts the following as arguments:
 
-| Nome                                                                            | Tipo               |
-| ------------------------------------------------------------------------------- | ------------------ |
-| component <div className="label basic required">Obrigatório</div>               | ComponentProvider  |
-| scopedPerformanceLogger <div className="label basic required">Obrigatório</div> | IPerformanceLogger |
+| Name                                                                         | Type               |
+| ---------------------------------------------------------------------------- | ------------------ |
+| component <div className="label basic required">Required</div>               | ComponentProvider  |
+| scopedPerformanceLogger <div className="label basic required">Required</div> | IPerformanceLogger |
 
-A função também deve retornar um Component React.
+The function must also return a React Component.
 
 ---
 
@@ -250,11 +249,11 @@ static setWrapperComponentProvider(
 );
 ```
 
-**Parâmetros:**
+**Parameters:**
 
-| Nome                                                             | Tipo              |
-| ---------------------------------------------------------------- | ----------------- |
-| provider <div className="label basic required">Obrigatório</div> | ComponentProvider |
+| Name                                                          | Type              |
+| ------------------------------------------------------------- | ----------------- |
+| provider <div className="label basic required">Required</div> | ComponentProvider |
 
 ---
 
@@ -268,15 +267,15 @@ static startHeadlessTask(
 );
 ```
 
-Chamado apenas do código nativo. Inicia uma headless task.
+Only called from native code. Starts a headless task.
 
-**Parâmetros:**
+**Parameters:**
 
-| Nome                                                            | Tipo   | Descrição                                                             |
-| --------------------------------------------------------------- | ------ | --------------------------------------------------------------------- |
-| taskId <div className="label basic required">Obrigatório</div>  | number | O id nativo para esta instância de task para acompanhar sua execução. |
-| taskKey <div className="label basic required">Obrigatório</div> | string | A chave para a task a ser iniciada.                                   |
-| data <div className="label basic required">Obrigatório</div>    | any    | Os dados para passar para a task.                                     |
+| Name                                                         | Type   | Description                                                          |
+| ------------------------------------------------------------ | ------ | -------------------------------------------------------------------- |
+| taskId <div className="label basic required">Required</div>  | number | The native id for this task instance to keep track of its execution. |
+| taskKey <div className="label basic required">Required</div> | string | The key for the task to start.                                       |
+| data <div className="label basic required">Required</div>    | any    | The data to pass to the task.                                        |
 
 ---
 
@@ -286,99 +285,99 @@ Chamado apenas do código nativo. Inicia uma headless task.
 static unmountApplicationComponentAtRootTag(rootTag: number);
 ```
 
-Para um aplicativo quando uma view deve ser destruída.
+Stops an application when a view should be destroyed.
 
-**Parâmetros:**
+**Parameters:**
 
-| Nome                                                            | Tipo   |
-| --------------------------------------------------------------- | ------ |
-| rootTag <div className="label basic required">Obrigatório</div> | number |
+| Name                                                         | Type   |
+| ------------------------------------------------------------ | ------ |
+| rootTag <div className="label basic required">Required</div> | number |
 
-## Definições de Tipo {#type-definitions}
+## Type Definitions
 
 ### AppConfig
 
-Configuração de aplicativo para o método `registerConfig`.
+Application configuration for the `registerConfig` method.
 
-| Tipo   |
+| Type   |
 | ------ |
 | object |
 
-**Propriedades:**
+**Properties:**
 
-| Nome                                                           | Tipo              |
-| -------------------------------------------------------------- | ----------------- |
-| appKey <div className="label basic required">Obrigatório</div> | string            |
-| component                                                      | ComponentProvider |
-| run                                                            | function          |
-| section                                                        | boolean           |
+| Name                                                        | Type              |
+| ----------------------------------------------------------- | ----------------- |
+| appKey <div className="label basic required">Required</div> | string            |
+| component                                                   | ComponentProvider |
+| run                                                         | function          |
+| section                                                     | boolean           |
 
 :::note
-Espera-se que cada configuração defina ou `component` ou a função `run`.
+Every config is expected to set either `component` or `run` function.
 :::
 
 ### Registry
 
-| Tipo   |
+| Type   |
 | ------ |
 | object |
 
-**Propriedades:**
+**Properties:**
 
-| Nome      | Tipo                                       |
+| Name      | Type                                       |
 | --------- | ------------------------------------------ |
-| runnables | array de [Runnables](appregistry#runnable) |
-| sections  | array de strings                           |
+| runnables | array of [Runnables](appregistry#runnable) |
+| sections  | array of strings                           |
 
 ### Runnable
 
-| Tipo   |
+| Type   |
 | ------ |
 | object |
 
-**Propriedades:**
+**Properties:**
 
-| Nome      | Tipo              |
+| Name      | Type              |
 | --------- | ----------------- |
 | component | ComponentProvider |
 | run       | function          |
 
 ### Runnables
 
-Um objeto com chave de `appKey` e valor do tipo [`Runnable`](appregistry#runnable).
+An object with key of `appKey` and value of type of [`Runnable`](appregistry#runnable).
 
-| Tipo   |
+| Type   |
 | ------ |
 | object |
 
 ### Task
 
-Uma `Task` é uma função que aceita quaisquer dados como argumento e retorna uma Promise que resolve para `undefined`.
+A `Task` is a function that accepts any data as argument and returns a Promise that resolves to `undefined`.
 
-| Tipo     |
+| Type     |
 | -------- |
 | function |
 
 ### TaskCanceller
 
-Um `TaskCanceller` é uma função que não aceita argumentos e retorna void.
+A `TaskCanceller` is a function that accepts no argument and returns void.
 
-| Tipo     |
+| Type     |
 | -------- |
 | function |
 
 ### TaskCancelProvider
 
-Um `TaskCancelProvider` válido é uma função que retorna um [`TaskCanceller`](appregistry#taskcanceller).
+A valid `TaskCancelProvider` is a function that returns a [`TaskCanceller`](appregistry#taskcanceller).
 
-| Tipo     |
+| Type     |
 | -------- |
 | function |
 
 ### TaskProvider
 
-Um `TaskProvider` válido é uma função que retorna uma [`Task`](appregistry#task).
+A valid `TaskProvider` is a function that returns a [`Task`](appregistry#task).
 
-| Tipo     |
+| Type     |
 | -------- |
 | function |

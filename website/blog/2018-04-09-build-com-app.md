@@ -4,7 +4,7 @@ title: Construído com React Native - O App Build.com
 author: Garrett McCullough
 authorTitle: Senior Mobile Engineer
 authorURL: 'https://twitter.com/gwmccull'
-authorImageURL: 'https://pbs.twimg.com/profile_images/955503100785172486/UrMKkQXc_400x400.jpg'
+authorImageURL: 'https://github.com/gwmccull.png'
 authorTwitter: gwmccull
 tags: [showcase]
 ---

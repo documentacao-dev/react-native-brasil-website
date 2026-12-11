@@ -1,6 +1,5 @@
 ---
-ia-translated: true
-title: Usando TypeScript com React Native
+title: Using TypeScript with React Native
 author: Ash Furrow
 authorTitle: Software Engineer at Artsy
 authorURL: 'https://github.com/ashfurrow'
@@ -9,46 +8,46 @@ authorTwitter: ashfurrow
 tags: [engineering]
 ---
 
-JavaScript! Todos nós amamos. Mas alguns de nós também amamos [tipos](https://en.wikipedia.org/wiki/Data_type). Felizmente, existem opções para adicionar tipos mais fortes ao JavaScript. Minha favorita é [TypeScript](https://www.typescriptlang.org), mas React Native suporta [Flow](https://flow.org) out of the box. Qual você prefere é uma questão de preferência, cada um tem sua própria abordagem de como adicionar a mágica dos tipos ao JavaScript. Hoje, vamos ver como usar TypeScript em apps React Native.
+JavaScript! We all love it. But some of us also love [types](https://en.wikipedia.org/wiki/Data_type). Luckily, options exist to add stronger types to JavaScript. My favourite is [TypeScript](https://www.typescriptlang.org), but React Native supports [Flow](https://flow.org) out of the box. Which you prefer is a matter of preference, they each have their own approach on how to add the magic of types to JavaScript. Today, we're going to look at how to use TypeScript in React Native apps.
 
-Este post usa o repositório [TypeScript-React-Native-Starter](https://github.com/Microsoft/TypeScript-React-Native-Starter) da Microsoft como um guia.
+This post uses Microsoft's [TypeScript-React-Native-Starter](https://github.com/Microsoft/TypeScript-React-Native-Starter) repo as a guide.
 
-**Atualização**: Desde que este blog post foi escrito, as coisas ficaram ainda mais fáceis. Você pode substituir toda a configuração descrita neste blog post executando apenas um comando:
+**Update**: Since this blog post was written, things have gotten even easier. You can replace all the set up described in this blog post by running just one command:
 
 ```sh
 npx react-native init MyAwesomeProject --template react-native-template-typescript
 ```
 
-No entanto, _existem_ algumas limitações ao suporte do Babel ao TypeScript, sobre as quais o blog post acima entra em detalhes. Os passos descritos _neste_ post ainda funcionam, e a Artsy ainda está usando [react-native-typescript-transformer](https://github.com/ds300/react-native-typescript-transformer) em produção, mas a maneira mais rápida de começar com React Native e TypeScript é usando o comando acima. Você sempre pode mudar depois se precisar.
+However, there _are_ some limitations to Babel's TypeScript support, which the blog post above goes into in detail. The steps outlined in _this_ post still work, and Artsy is still using [react-native-typescript-transformer](https://github.com/ds300/react-native-typescript-transformer) in production, but the fastest way to get up and running with React Native and TypeScript is using the above command. You can always switch later if you have to.
 
-Em todo caso, divirta-se! O blog post original continua abaixo.
+In any case, have fun! The original blog post continues below.
 
-## Pré-requisitos {#prerequisites}
+## Prerequisites
 
-Como você pode estar desenvolvendo em uma de várias plataformas diferentes, visando vários tipos diferentes de dispositivos, a configuração básica pode ser envolvente. Você deve primeiro garantir que pode executar um app React Native simples sem TypeScript. Siga [as instruções no site do React Native para começar](/docs/getting-started). Quando você conseguir fazer deploy para um dispositivo ou emulador, estará pronto para começar um app React Native TypeScript.
+Because you might be developing on one of several different platforms, targeting several different types of devices, basic setup can be involved. You should first ensure that you can run a plain React Native app without TypeScript. Follow [the instructions on the React Native website to get started](/docs/getting-started). When you've managed to deploy to a device or emulator, you'll be ready to start a TypeScript React Native app.
 
-Você também precisará de [Node.js](https://nodejs.org/en/), [npm](https://www.npmjs.com) e [Yarn](https://yarnpkg.com/lang/en).
+You will also need [Node.js](https://nodejs.org/en/), [npm](https://www.npmjs.com), and [Yarn](https://yarnpkg.com/lang/en).
 
-## Inicialização {#initializing}
+## Initializing
 
-Uma vez que você tenha tentado criar um projeto React Native comum, você estará pronto para começar a adicionar TypeScript. Vamos em frente e fazer isso.
+Once you've tried scaffolding out an ordinary React Native project, you'll be ready to start adding TypeScript. Let's go ahead and do that.
 
 ```sh
 react-native init MyAwesomeProject
 cd MyAwesomeProject
 ```
 
-## Adicionando TypeScript {#adding-typescript}
+## Adding TypeScript
 
-O próximo passo é adicionar TypeScript ao seu projeto. Os seguintes comandos irão:
+The next step is to add TypeScript to your project. The following commands will:
 
-- adicionar TypeScript ao seu projeto
-- adicionar [React Native TypeScript Transformer](https://github.com/ds300/react-native-typescript-transformer) ao seu projeto
-- inicializar um arquivo de configuração TypeScript vazio, que configuraremos a seguir
-- adicionar um arquivo de configuração React Native TypeScript Transformer vazio, que configuraremos a seguir
-- adiciona [typings](https://github.com/DefinitelyTyped/DefinitelyTyped) para React e React Native
+- add TypeScript to your project
+- add [React Native TypeScript Transformer](https://github.com/ds300/react-native-typescript-transformer) to your project
+- initialize an empty TypeScript config file, which we'll configure next
+- add an empty React Native TypeScript Transformer config file, which we'll configure next
+- adds [typings](https://github.com/DefinitelyTyped/DefinitelyTyped) for React and React Native
 
-Ok, vamos em frente e executar esses.
+Okay, let's go ahead and run these.
 
 ```sh
 yarn add --dev typescript
@@ -58,7 +57,7 @@ touch rn-cli.config.js
 yarn add --dev @types/react @types/react-native
 ```
 
-O arquivo `tsconfig.json` contém todas as configurações para o compilador TypeScript. Os padrões criados pelo comando acima são em sua maioria bons, mas abra o arquivo e descomente a seguinte linha:
+The `tsconfig.json` file contains all the settings for the TypeScript compiler. The defaults created by the command above are mostly fine, but open the file and uncomment the following line:
 
 ```js
 {
@@ -67,7 +66,7 @@ O arquivo `tsconfig.json` contém todas as configurações para o compilador Typ
 }
 ```
 
-O `rn-cli.config.js` contém as configurações para o React Native TypeScript Transformer. Abra-o e adicione o seguinte:
+The `rn-cli.config.js` contains the settings for the React Native TypeScript Transformer. Open it and add the following:
 
 ```js
 module.exports = {
@@ -80,11 +79,11 @@ module.exports = {
 };
 ```
 
-## Migrando para TypeScript {#migrating-to-typescript}
+## Migrating to TypeScript
 
-Renomeie os arquivos `App.js` e `__tests_/App.js` gerados para `App.tsx`. `index.js` precisa usar a extensão `.js`. Todos os novos arquivos devem usar a extensão `.tsx` (ou `.ts` se o arquivo não contiver JSX).
+Rename the generated `App.js` and `__tests_/App.js` files to `App.tsx`. `index.js` needs to use the `.js` extension. All new files should use the `.tsx` extension (or `.ts` if the file doesn't contain any JSX).
 
-Se você tentasse executar o app agora, receberia um erro como `object prototype may only be an object or null`. Isso é causado por uma falha ao importar o export padrão do React, bem como um export nomeado na mesma linha. Abra `App.tsx` e modifique o import no topo do arquivo:
+If you tried to run the app now, you'd get an error like `object prototype may only be an object or null`. This is caused by a failure to import the default export from React as well as a named export on the same line. Open `App.tsx` and modify the import at the top of the file:
 
 ```diff
 -import React, { Component } from 'react';
@@ -92,19 +91,19 @@ Se você tentasse executar o app agora, receberia um erro como `object prototype
 +import { Component } from 'react';
 ```
 
-Parte disso tem a ver com diferenças em como Babel e TypeScript interoperam com módulos CommonJS. No futuro, os dois irão se estabilizar no mesmo comportamento.
+Some of this has to do with differences in how Babel and TypeScript interoperate with CommonJS modules. In the future, the two will stabilize on the same behaviour.
 
-Neste ponto, você deve ser capaz de executar o app React Native.
+At this point, you should be able to run the React Native app.
 
-## Adicionando Infraestrutura de Teste TypeScript {#adding-typescript-testing-infrastructure}
+## Adding TypeScript Testing Infrastructure
 
-React Native vem com [Jest](https://github.com/facebook/jest), então para testar um app React Native com TypeScript, queremos adicionar [ts-jest](https://www.npmjs.com/package/ts-jest) às nossas `devDependencies`.
+React Native ships with [Jest](https://github.com/jestjs/jest), so for testing a React Native app with TypeScript, we'll want to add [ts-jest](https://www.npmjs.com/package/ts-jest) to our `devDependencies`.
 
 ```sh
 yarn add --dev ts-jest
 ```
 
-Então, abriremos nosso `package.json` e substituiremos o campo `jest` pelo seguinte:
+Then, we'll open up our `package.json` and replace the `jest` field with the following:
 
 ```js
 {
@@ -129,25 +128,25 @@ Então, abriremos nosso `package.json` e substituiremos o campo `jest` pelo segu
 }
 ```
 
-Isso configurará o Jest para executar arquivos `.ts` e `.tsx` com `ts-jest`.
+This will configure Jest to run `.ts` and `.tsx` files with `ts-jest`.
 
-## Instalando Declarações de Tipo de Dependência {#installing-dependency-type-declarations}
+## Installing Dependency Type Declarations
 
-Para obter a melhor experiência em TypeScript, queremos que o verificador de tipos entenda a forma e API de nossas dependências. Algumas bibliotecas publicarão seus pacotes com arquivos `.d.ts` (arquivos de declaração de tipo/definição de tipo), que podem descrever a forma do JavaScript subjacente. Para outras bibliotecas, precisaremos instalar explicitamente o pacote apropriado no escopo npm `@types/`.
+To get the best experience in TypeScript, we want the type-checker to understand the shape and API of our dependencies. Some libraries will publish their packages with `.d.ts` files (type declaration/type definition files), which can describe the shape of the underlying JavaScript. For other libraries, we'll need to explicitly install the appropriate package in the `@types/` npm scope.
 
-Por exemplo, aqui precisaremos de tipos para Jest, React e React Native, e React Test Renderer.
+For example, here we'll need types for Jest, React, and React Native, and React Test Renderer.
 
 ```ts
 yarn add --dev @types/jest @types/react @types/react-native @types/react-test-renderer
 ```
 
-Salvamos esses pacotes de arquivo de declaração em nossas dependências de _dev_ porque este é um _app_ React Native que usa essas dependências apenas durante o desenvolvimento e não durante o runtime. Se estivéssemos publicando uma biblioteca no NPM, poderíamos ter que adicionar algumas dessas dependências de tipo como dependências regulares.
+We saved these declaration file packages to our _dev_ dependencies because this is a React Native _app_ that only uses these dependencies during development and not during runtime. If we were publishing a library to NPM, we might have to add some of these type dependencies as regular dependencies.
 
-Você pode ler mais [aqui sobre obter arquivos `.d.ts`](https://www.typescriptlang.org/docs/handbook/declaration-files/consumption.html).
+You can read more [here about getting `.d.ts` files](https://www.typescriptlang.org/docs/handbook/declaration-files/consumption.html).
 
-## Ignorando Mais Arquivos {#ignoring-more-files}
+## Ignoring More Files
 
-Para seu controle de código-fonte, você vai querer começar a ignorar a pasta `.jest`. Se você está usando git, podemos apenas adicionar entradas ao nosso arquivo `.gitignore`.
+For your source control, you'll want to start ignoring the `.jest` folder. If you're using git, we can just add entries to our `.gitignore` file.
 
 ```config
 # Jest
@@ -155,7 +154,7 @@ Para seu controle de código-fonte, você vai querer começar a ignorar a pasta 
 .jest/
 ```
 
-Como um checkpoint, considere commitar seus arquivos no controle de versão.
+As a checkpoint, consider committing your files into version control.
 
 ```sh
 git init
@@ -164,11 +163,11 @@ git add .
 git commit -am "Initial commit."
 ```
 
-## Adicionando um Componente {#adding-a-component}
+## Adding a Component
 
-Vamos adicionar um componente ao nosso app. Vamos em frente e criar um componente `Hello.tsx`. É um componente pedagógico, não algo que você realmente escreveria em um app, mas algo não trivial que mostra como usar TypeScript em React Native.
+Let's add a component to our app. Let's go ahead and create a `Hello.tsx` component. It's a pedagogical component, not something that you'd actually write in an app, but something nontrivial that shows off how to use TypeScript in React Native.
 
-Crie um diretório `components` e adicione o seguinte exemplo.
+Create a `components` directory and add the following example.
 
 ```ts
 // components/Hello.tsx
@@ -267,22 +266,22 @@ const styles = StyleSheet.create({
 });
 ```
 
-Uau! Isso é muito, mas vamos decompor:
+Whoa! That's a lot, but let's break it down:
 
-- Em vez de renderizar elementos HTML como `div`, `span`, `h1`, etc., estamos renderizando componentes como `View` e `Button`. Esses são componentes nativos que funcionam em diferentes plataformas.
-- O estilo é especificado usando a função `StyleSheet.create` que o React Native nos fornece. As stylesheets do React nos permitem controlar nosso layout usando Flexbox, e estilizar usando outros constructos similares aos do CSS.
+- Instead of rendering HTML elements like `div`, `span`, `h1`, etc., we're rendering components like `View` and `Button`. These are native components that work across different platforms.
+- Styling is specified using the `StyleSheet.create` function that React Native gives us. React's stylesheets allow us to control our layout using Flexbox, and style using other constructs similar to those in CSS.
 
-## Adicionando um Teste de Componente {#adding-a-component-test}
+## Adding a Component Test
 
-Agora que temos um componente, vamos tentar testá-lo.
+Now that we've got a component, let's try testing it.
 
-Já temos o Jest instalado como test runner. Vamos escrever testes snapshot para nossos componentes, vamos adicionar o add-on necessário para testes snapshot:
+We already have Jest installed as a test runner. We're going to write snapshot tests for our components, let's add the required add-on for snapshot tests:
 
 ```sh
 yarn add --dev react-addons-test-utils
 ```
 
-Agora vamos criar uma pasta `__tests__` no diretório `components` e adicionar um teste para `Hello.tsx`:
+Now let's create a `__tests__` folder in the `components` directory and add a test for `Hello.tsx`:
 
 ```ts
 // components/__tests__/Hello.tsx
@@ -299,10 +298,10 @@ it('renders correctly with defaults', () => {
 });
 ```
 
-A primeira vez que o teste é executado, ele criará um snapshot do componente renderizado e o armazenará no arquivo `components/__tests__/__snapshots__/Hello.tsx.snap`. Quando você modificar seu componente, precisará atualizar os snapshots e revisar a atualização para mudanças inadvertidas. Você pode ler mais sobre testar componentes React Native [aqui](https://facebook.github.io/jest/docs/en/tutorial-react-native.html).
+The first time the test is run, it will create a snapshot of the rendered component and store it in the `components/__tests__/__snapshots__/Hello.tsx.snap` file. When you modify your component, you'll need to update the snapshots and review the update for inadvertent changes. You can read more about testing React Native components [here](https://jestjs.io/docs/tutorial-react-native).
 
-## Próximos Passos {#next-steps}
+## Next Steps
 
-Confira o [tutorial oficial do React](https://reactjs.org/tutorial/tutorial.html) e a biblioteca de gerenciamento de estado [Redux](https://redux.js.org). Esses recursos podem ser úteis ao escrever apps React Native. Além disso, você pode querer olhar para [ReactXP](https://microsoft.github.io/reactxp/), uma biblioteca de componentes escrita inteiramente em TypeScript que suporta tanto React na web quanto React Native.
+Check out the official [React tutorial](https://reactjs.org/tutorial/tutorial.html) and state-management library [Redux](https://redux.js.org). These resources can be helpful when writing React Native apps. Additionally, you may want to look at [ReactXP](https://microsoft.github.io/reactxp/), a component library written entirely in TypeScript that supports both React on the web as well as React Native.
 
-Divirta-se em um ambiente de desenvolvimento React Native mais type-safe!
+Have fun in a more type-safe React Native development environment!

@@ -7,7 +7,7 @@ title: Referência de Cores
 Componentes no React Native são [estilizados usando JavaScript](style). Propriedades de cores geralmente funcionam da mesma forma que [CSS funciona na web](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value). Guias gerais sobre o uso de cores em cada plataforma podem ser encontrados abaixo:
 
 - [Android](https://material.io/design/color/color-usage.html)
-- [iOS](https://developer.apple.com/design/human-interface-guidelines/ios/visual-design/color/)
+- [iOS](https://developer.apple.com/design/human-interface-guidelines/color)
 
 ## APIs de Cores {#color-apis}
 

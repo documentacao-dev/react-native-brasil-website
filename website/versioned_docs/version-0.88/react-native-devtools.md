@@ -58,7 +58,7 @@ Breakpoints são uma ferramenta fundamental em seu kit de debugging!
 - Use uma declaração `debugger;` para rapidamente definir um breakpoint do seu editor de texto. Isso chegará ao dispositivo imediatamente via Fast Refresh.
 - Existem múltiplos tipos de breakpoints! Por exemplo, [Conditional Breakpoints e Logpoints](https://developer.chrome.com/docs/devtools/javascript/breakpoints#overview).
 
-### Network <div className="label primary">Since 0.83</div>
+### Network
 
 ![Uma requisição de rede no painel Network do React Native DevTools](/docs/assets/debugging-rndt-network.jpg)
 
@@ -105,7 +105,7 @@ Se você estiver inspecionando um grande volume de dados de resposta, saiba que 
 - Use a aba Initiator para ver a call stack do ponto em que uma requisição de rede foi iniciada no seu app.
 - Eventos de rede também aparecem na faixa Network do painel Performance.
 
-### Performance <div className="label primary">Since 0.83</div>
+### Performance
 
 ![Um trace de performance no painel Performance do React Native DevTools](/docs/assets/debugging-rndt-performance.jpg)
 

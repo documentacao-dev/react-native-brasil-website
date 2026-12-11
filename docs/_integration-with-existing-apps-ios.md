@@ -1,5 +1,3 @@
-<!-- ia-translated: true -->
-
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import ThemedImage from '@theme/ThemedImage';
@@ -8,41 +6,41 @@ import CodeBlock from '@theme/CodeBlock';
 import RNTemplateRepoLink from '@site/core/RNTemplateRepoLink';
 import {getTemplateBranchNameForCurrentVersion} from '@site/src/getTemplateBranchNameForCurrentVersion';
 
-## Conceitos Chave {#key-concepts}
+## Key Concepts
 
-As chaves para integrar componentes React Native em sua aplicação iOS são:
+The keys to integrating React Native components into your iOS application are to:
 
-1. Configurar a estrutura de diretórios correta.
-2. Instalar as dependências NPM necessárias.
-3. Adicionar React Native à configuração do Podfile.
-4. Escrever o código TypeScript para sua primeira tela React Native.
-5. Integrar React Native com seu código iOS usando um `RCTRootView`.
-6. Testar sua integração executando o bundler e vendo sua aplicação em ação.
+1. Set up the correct directory structure.
+2. Install the necessary NPM dependencies.
+3. Adding React Native to your Podfile configuration.
+4. Writing the TypeScript code for your first React Native screen.
+5. Integrate React Native with your iOS code using a `RCTRootView`.
+6. Testing your integration by running the bundler and seeing your app in action.
 
-## Usando o Template da Comunidade {#using-the-community-template}
+## Using the Community Template
 
-Enquanto você segue este guia, sugerimos que use o [React Native Community Template](https://github.com/react-native-community/template/) como referência. O template contém uma **aplicação iOS mínima** e ajudará você a entender como integrar React Native em uma aplicação iOS existente.
+While you follow this guide, we suggest you to use the [React Native Community Template](https://github.com/react-native-community/template/) as reference. The template contains a **minimal iOS app** and will help you understanding how to integrate React Native into an existing iOS app.
 
-## Pré-requisitos {#prerequisites}
+## Prerequisites
 
-Siga o guia sobre [configurar seu ambiente de desenvolvimento](set-up-your-environment) e usar [React Native sem um framework](getting-started-without-a-framework) para configurar seu ambiente de desenvolvimento para construir aplicações React Native para iOS.
-Este guia também assume que você está familiarizado com os conceitos básicos de desenvolvimento iOS, como criar um `UIViewController` e editar o arquivo `Podfile`.
+Follow the guide on [setting up your development environment](set-up-your-environment) and using [React Native without a framework](getting-started-without-a-framework) to configure your development environment for building React Native apps for iOS.
+This guide also assumes you're familiar with the basics of iOS development such as creating a `UIViewController` and editing the `Podfile` file.
 
-### 1. Configurar a estrutura de diretórios {#1-set-up-directory-structure}
+### 1. Set up directory structure
 
-Para garantir uma experiência suave, crie uma nova pasta para seu projeto React Native integrado e então **mova seu projeto iOS existente** para a subpasta `/ios`.
+To ensure a smooth experience, create a new folder for your integrated React Native project, then **move your existing iOS project** to the `/ios` subfolder.
 
-## 2. Instalar dependências NPM {#2-install-npm-dependencies}
+## 2. Install NPM dependencies
 
-Vá para o diretório raiz e execute o seguinte comando:
+Go to the root directory and run the following command:
 
 <CodeBlock language="bash" title="shell">
 {`curl -O https://raw.githubusercontent.com/react-native-community/template/refs/heads/${getTemplateBranchNameForCurrentVersion()}/template/package.json`}
 </CodeBlock>
 
-Isso copiará o arquivo `package.json` <RNTemplateRepoLink href="template/package.json">do template da Comunidade</RNTemplateRepoLink> para seu projeto.
+This will copy the `package.json` <RNTemplateRepoLink href="template/package.json">file from the Community template</RNTemplateRepoLink> to your project.
 
-Em seguida, instale os pacotes NPM executando:
+Next, install the NPM packages by running:
 
 <Tabs groupId="package-manager" queryString defaultValue={constants.defaultPackageManager} values={constants.packageManagers}>
 <TabItem value="npm">
@@ -61,15 +59,15 @@ yarn install
 </TabItem>
 </Tabs>
 
-O processo de instalação criou uma nova pasta `node_modules`. Esta pasta armazena todas as dependências JavaScript necessárias para construir seu projeto.
+Installation process has created a new `node_modules` folder. This folder stores all the JavaScript dependencies required to build your project.
 
-Adicione `node_modules/` ao seu arquivo `.gitignore` (aqui está o <RNTemplateRepoLink href="template/_gitignore">padrão da Comunidade</RNTemplateRepoLink>).
+Add `node_modules/` to your `.gitignore` file (here the <RNTemplateRepoLink href="template/_gitignore">Community default one</RNTemplateRepoLink>).
 
-### 3. Instalar ferramentas de desenvolvimento {#3-install-development-tools}
+### 3. Install Development tools
 
-### Command Line Tools para Xcode {#command-line-tools-for-xcode}
+### Command Line Tools for Xcode
 
-Instale o Command Line Tools. Escolha **Settings... (ou Preferences...)** no menu do Xcode. Vá para o painel Locations e instale as ferramentas selecionando a versão mais recente no dropdown Command Line Tools.
+Install the Command Line Tools. Choose **Settings... (or Preferences...)** in the Xcode menu. Go to the Locations panel and install the tools by selecting the most recent version in the Command Line Tools dropdown.
 
 <ThemedImage
 alt="Xcode Command Line Tools configuration"
@@ -81,33 +79,33 @@ sources={{
 
 ### CocoaPods
 
-[CocoaPods](https://cocoapods.org) é uma ferramenta de gerenciamento de pacotes para desenvolvimento iOS e macOS. Nós a usamos para adicionar o código do framework React Native localmente ao seu projeto atual.
+[CocoaPods](https://cocoapods.org) is a package management tool for iOS and macOS development. We use it to add the actual React Native framework code locally into your current project.
 
-Recomendamos instalar CocoaPods usando [Homebrew](https://brew.sh/):
+We recommend installing CocoaPods using [Homebrew](https://brew.sh/):
 
 ```shell
 brew install cocoapods
 ```
 
-## 4. Adicionando React Native à sua aplicação {#4-adding-react-native-to-your-app}
+## 4. Adding React Native to your app
 
-### Configurando CocoaPods {#configuring-cocoapods}
+### Configuring CocoaPods
 
-Para configurar CocoaPods, precisamos de dois arquivos:
+To configure CocoaPods, we need two files:
 
-- Um **Gemfile** que define quais dependências Ruby precisamos.
-- Um **Podfile** que define como instalar nossas dependências corretamente.
+- A **Gemfile** that defines which Ruby dependencies we need.
+- A **Podfile** that defines how to properly install our dependencies.
 
-Para o **Gemfile**, vá para o diretório raiz do seu projeto e execute este comando
+For the **Gemfile**, go to the root directory of your project and run this command
 
 <CodeBlock language="bash" title="shell">
 {`curl -O https://raw.githubusercontent.com/react-native-community/template/refs/heads/${getTemplateBranchNameForCurrentVersion()}/template/Gemfile`}
 </CodeBlock>
 
-Isso fará o download do Gemfile do template.
+This will download the Gemfile from the template.
 
 :::note
-Se você criou seu projeto com Xcode 16, você precisa atualizar o Gemfile da seguinte forma:
+If you created your project with Xcode 16, you need to update the Gemfile as it follows:
 
 ```diff
 -gem 'cocoapods', '>= 1.13', '!= 1.15.0', '!= 1.15.1'
@@ -117,44 +115,44 @@ gem 'activesupport', '>= 6.1.7.5', '!= 7.1.0'
 +gem 'xcodeproj', '1.27.0'
 ```
 
-Xcode 16 gera um projeto de forma ligeiramente diferente das versões anteriores do Xcode, e você precisa das gems CocoaPods e Xcodeproj mais recentes para fazê-lo funcionar corretamente.
+Xcode 16 generates a project in a slightly different ways from previous versions of Xcode, and you need the latest CocoaPods and Xcodeproj gems to make it work properly.
 :::
 
-Da mesma forma, para o **Podfile**, vá para a pasta `ios` do seu projeto e execute
+Similarly, for the **Podfile**, go to the `ios` folder of your project and run
 
 <CodeBlock language="bash" title="shell">
 {`curl -O https://raw.githubusercontent.com/react-native-community/template/refs/heads/${getTemplateBranchNameForCurrentVersion()}/template/ios/Podfile`}
 </CodeBlock>
 
-Por favor, use o Template da Comunidade como ponto de referência para o <RNTemplateRepoLink href="template/Gemfile">Gemfile</RNTemplateRepoLink> e para o <RNTemplateRepoLink href="template/ios/Podfile">Podfile</RNTemplateRepoLink>.
+Please use the Community Template as a reference point for the <RNTemplateRepoLink href="template/Gemfile">Gemfile</RNTemplateRepoLink> and for the <RNTemplateRepoLink href="template/ios/Podfile">Podfile</RNTemplateRepoLink>.
 
 :::note
-Lembre-se de alterar <RNTemplateRepoLink href="template/ios/Podfile#L17">esta linha</RNTemplateRepoLink>.
+Remember to change <RNTemplateRepoLink href="template/ios/Podfile#L17">this line</RNTemplateRepoLink>.
 :::
 
-Agora, precisamos executar alguns comandos extras para instalar as gems Ruby e os Pods.
-Navegue até a pasta `ios` e execute os seguintes comandos:
+Now, we need to run a couple of extra commands to install the Ruby gems and the Pods.
+Navigate to the `ios` folder and run the following commands:
 
 ```sh
 bundle install
 bundle exec pod install
 ```
 
-O primeiro comando instalará as dependências Ruby e o segundo comando irá realmente integrar o código React Native em sua aplicação para que seus arquivos iOS possam importar os headers React Native.
+The first command will install the Ruby dependencies and the second command will actually integrate the React Native code in your application so that your iOS files can import the React Native headers.
 
-## 5. Escrevendo o código TypeScript {#5-writing-the-typescript-code}
+## 5. Writing the TypeScript Code
 
-Agora vamos realmente modificar a aplicação iOS nativa para integrar React Native.
+Now we will actually modify the native iOS application to integrate React Native.
 
-O primeiro pedaço de código que escreveremos é o código React Native real para a nova tela que será integrada em nossa aplicação.
+The first bit of code we will write is the actual React Native code for the new screen that will be integrated into our application.
 
-### Criar um arquivo `index.js` {#create-a-indexjs-file}
+### Create a `index.js` file
 
-Primeiro, crie um arquivo `index.js` vazio na raiz do seu projeto React Native.
+First, create an empty `index.js` file in the root of your React Native project.
 
-`index.js` é o ponto de partida para aplicações React Native, e é sempre necessário. Ele pode ser um arquivo pequeno que faz `import` de outros arquivos que fazem parte do seu componente ou aplicação React Native, ou pode conter todo o código necessário para isso.
+`index.js` is the starting point for React Native applications, and it is always required. It can be a small file that `import`s other file that are part of your React Native component or application, or it can contain all the code that is needed for it.
 
-Nosso `index.js` deve se parecer com o seguinte (aqui está o <RNTemplateRepoLink href="template/index.js">arquivo do template da Comunidade como referência</RNTemplateRepoLink>):
+Our `index.js` should look as follows (here the <RNTemplateRepoLink href="template/index.js">Community template file as reference</RNTemplateRepoLink>):
 
 ```js
 import {AppRegistry} from 'react-native';
@@ -163,9 +161,9 @@ import App from './App';
 AppRegistry.registerComponent('HelloWorld', () => App);
 ```
 
-### Criar um arquivo `App.tsx` {#create-a-apptsx-file}
+### Create a `App.tsx` file
 
-Vamos criar um arquivo `App.tsx`. Este é um arquivo [TypeScript](https://www.typescriptlang.org/) que pode ter expressões [JSX](<https://en.wikipedia.org/wiki/JSX_(JavaScript)>). Ele contém o componente React Native raiz que integraremos em nossa aplicação iOS (<RNTemplateRepoLink href="template/App.tsx">link</RNTemplateRepoLink>):
+Let's create an `App.tsx` file. This is a [TypeScript](https://www.typescriptlang.org/) file that can have [JSX](<https://en.wikipedia.org/wiki/JSX_(JavaScript)>) expressions. It contains the root React Native component that we will integrate into our iOS application (<RNTemplateRepoLink href="template/App.tsx">link</RNTemplateRepoLink>):
 
 ```tsx
 import {type JSX} from 'react';
@@ -238,39 +236,39 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
-Aqui está o <RNTemplateRepoLink href="template/App.tsx">arquivo do template da Comunidade como referência</RNTemplateRepoLink>.
+Here is the <RNTemplateRepoLink href="template/App.tsx">Community template file as reference</RNTemplateRepoLink>.
 
-## 5. Integrando com seu código iOS {#5-integrating-with-your-ios-code}
+## 5. Integrating with your iOS code
 
-Agora precisamos adicionar algum código nativo para iniciar o runtime React Native e dizer a ele para renderizar nossos componentes React.
+We now need to add some native code in order to start the React Native runtime and tell it to render our React components.
 
-### Requisitos {#requirements}
+### Requirements
 
-A inicialização do React Native agora não está vinculada a nenhuma parte específica de uma aplicação iOS.
+React Native initialization is now unbound to any specific part of an iOS app.
 
-React Native pode ser inicializado usando uma classe chamada `RCTReactNativeFactory`, que cuida de gerenciar o ciclo de vida do React Native para você.
+React Native can be initialized using a class called `RCTReactNativeFactory`, that takes care of handling the React Native lifecycle for you.
 
-:::note[`RCTAppDelegate` está obsoleto]
-`RCTAppDelegate` está obsoleto e será removido em uma versão futura do React Native. Novas aplicações devem iniciar a partir de um `SceneDelegate` próprio da aplicação (veja [Inicialização com SceneDelegate](#6-bootstrapping-with-scenedelegate)). Aplicações existentes que estendem `RCTAppDelegate` devem migrar diretamente para `RCTReactNativeFactory`.
+:::note[`RCTAppDelegate` is deprecated]
+`RCTAppDelegate` is deprecated and will be removed in a future version of React Native. New apps should bootstrap from an app-owned `SceneDelegate` (see [Bootstrapping with SceneDelegate](#6-bootstrapping-with-scenedelegate)). Existing apps that subclass `RCTAppDelegate` should migrate to `RCTReactNativeFactory` directly.
 :::
 
-Depois que a classe é inicializada, você pode:
+Once the class is initialized, you can either:
 
-- inicializar uma aplicação completa a partir do seu `SceneDelegate` (veja [Inicialização com SceneDelegate](#6-bootstrapping-with-scenedelegate)), ou
-- gerar uma `UIView` a partir da factory e carregá-la em qualquer `UIViewController` (a abordagem abaixo).
+- bootstrap a full app from your `SceneDelegate` (see [Bootstrapping with SceneDelegate](#6-bootstrapping-with-scenedelegate)), or
+- generate a `UIView` from the factory and load it in any `UIViewController` (the approach below).
 
-No exemplo a seguir, criaremos um ViewController que pode carregar uma view React Native como sua `view`.
+In the following example, we will create a ViewController that can load a React Native view as its `view`.
 
-#### Criar o ReactViewController {#create-the-reactviewcontroller}
+#### Create the ReactViewController
 
-Crie um novo arquivo a partir do template (<kbd>⌘</kbd>+<kbd>N</kbd>) e escolha o template Cocoa Touch Class.
+Create a new file from template (<kbd>⌘</kbd>+<kbd>N</kbd>) and choose the Cocoa Touch Class template.
 
-Certifique-se de selecionar `UIViewController` como o campo "Subclass of".
+Make sure to select `UIViewController` as the "Subclass of" field.
 
 <Tabs groupId="ios-language" queryString defaultValue={constants.defaultAppleLanguage} values={constants.appleLanguages}>
 <TabItem value="objc">
 
-Agora abra o arquivo `ReactViewController.m` e aplique as seguintes alterações
+Now open the `ReactViewController.m` file and apply the following changes
 
 ```diff title="ReactViewController.m"
 #import "ReactViewController.h"
@@ -327,7 +325,7 @@ Agora abra o arquivo `ReactViewController.m` e aplique as seguintes alterações
 </TabItem>
 <TabItem value="swift">
 
-Agora abra o arquivo `ReactViewController.swift` e aplique as seguintes alterações
+Now open the `ReactViewController.swift` file and apply the following changes
 
 ```diff title="ReactViewController.swift"
 import UIKit
@@ -368,10 +366,10 @@ class ReactViewController: UIViewController {
 </TabItem>
 </Tabs>
 
-#### Apresentando uma view React Native em um rootViewController {#presenting-a-react-native-view-in-a-rootviewcontroller}
+#### Presenting a React Native view in a rootViewController
 
-Finalmente, podemos apresentar nossa view React Native. Para fazer isso, precisamos de um novo View Controller que possa hospedar uma view na qual podemos carregar o conteúdo JS.
-Já temos o `ViewController` inicial, e podemos fazê-lo apresentar o `ReactViewController`. Existem várias maneiras de fazer isso, dependendo da sua aplicação. Para este exemplo, assumimos que você tem um botão que apresenta React Native modalmente.
+Finally, we can present our React Native view. To do so, we need a new View Controller that can host a view in which we can load the JS content.
+We already have the initial `ViewController`, and we can make it present the `ReactViewController`. There are several ways to do so, depending on your app. For this example, we assume that you have a button that presents React Native modally.
 
 <Tabs groupId="ios-language" queryString defaultValue={constants.defaultAppleLanguage} values={constants.appleLanguages}>
 <TabItem value="objc">
@@ -462,33 +460,33 @@ class ViewController: UIViewController {
 </TabItem>
 </Tabs>
 
-Certifique-se de desabilitar o Sandbox scripting. Para isso, no Xcode, clique na sua aplicação, depois em build settings. Filtre por script e defina o `User Script Sandboxing` para `NO`. Este passo é necessário para alternar corretamente entre as versões Debug e Release do [Hermes engine](https://github.com/facebook/hermes/blob/main/README.md) que enviamos com React Native.
+Make sure to disable the Sandbox scripting. To achieve this, in Xcode, click on your app, then on build settings. Filter for script and set the `User Script Sandboxing` to `NO`. This step is needed to properly switch between the Debug and Release version of the [Hermes engine](https://github.com/meta/hermes/blob/main/README.md) that we ship with React Native.
 
 ![Disable Sandboxing](/docs/assets/disable-sandboxing.png)
 
-Finalmente, certifique-se de adicionar a chave `UIViewControllerBasedStatusBarAppearance` no seu arquivo `Info.plist`, com valor de `NO`.
+Finally, make sure to add the `UIViewControllerBasedStatusBarAppearance` key into your `Info.plist` file, with value of `NO`.
 
 ![Disable UIViewControllerBasedStatusBarAppearance](/docs/assets/disable-UIViewControllerBasedStatusBarAppearance.png)
 
-## 6. Inicialização com SceneDelegate {#6-bootstrapping-with-scenedelegate}
+## 6. Bootstrapping with SceneDelegate
 
-:::info[Requer React Native 0.88 ou superior]
-As APIs de `SceneDelegate` descritas nesta seção exigem React Native 0.88 ou superior. Versões anteriores não oferecem as sobrecargas `connectionOptions:` de `startReactNative` nem os métodos de `SceneDelegate` em `RCTLinkingManager`.
+:::info[Requires React Native 0.88 or later]
+The `SceneDelegate` APIs described in this section require React Native 0.88 or later. Earlier releases do not provide the `connectionOptions:` overloads of `startReactNative` nor the `SceneDelegate` methods on `RCTLinkingManager`.
 :::
 
-Se sua aplicação usa o ciclo de vida UIScene (o padrão para aplicações criadas com versões recentes do Xcode), a inicialização do React Native acontece no `SceneDelegate` da sua aplicação. Seu `AppDelegate` continua sendo o ponto de entrada do processo (`@main`) e trata os callbacks em nível de `UIApplication`, como notificações push.
+If your app uses the UIScene lifecycle (the default for apps created with recent versions of Xcode), React Native bootstrap happens in your app-owned `SceneDelegate`. Your `AppDelegate` stays as the process entry point (`@main`) and handles `UIApplication`-level callbacks such as push notifications.
 
-Para inicializar o React Native com o SceneDelegate:
+To bootstrap React Native with SceneDelegate:
 
-1. Declare `UIApplicationSceneManifest` no `Info.plist` e aponte para a sua classe `SceneDelegate`.
-2. Mantenha `UIApplicationSupportsMultipleScenes` como `false`. O React Native ainda não oferece suporte a aplicações com múltiplas janelas ou múltiplas instâncias.
-3. Herde de `RCTDefaultReactNativeFactoryDelegate`, implemente `UIWindowSceneDelegate`, crie um `RCTReactNativeFactory` e chame `startReactNativeWithModuleName:inWindow:connectionOptions:` dentro de `scene:willConnectToSession:options:`.
-4. Encaminhe os deep links do seu `SceneDelegate` para o `RCTLinkingManager`.
-5. Mantenha as notificações push e os demais callbacks de `UIApplicationDelegate` no seu `AppDelegate`.
+1. Declare `UIApplicationSceneManifest` in `Info.plist` and point it at your `SceneDelegate` class.
+2. Keep `UIApplicationSupportsMultipleScenes` set to `false`. React Native does not support multi-window / multi-instance apps yet.
+3. Subclass `RCTDefaultReactNativeFactoryDelegate`, conform to `UIWindowSceneDelegate`, create an `RCTReactNativeFactory`, and call `startReactNativeWithModuleName:inWindow:connectionOptions:` from `scene:willConnectToSession:options:`.
+4. Forward deep links from your `SceneDelegate` to `RCTLinkingManager`.
+5. Keep push notifications and other `UIApplicationDelegate` callbacks on your `AppDelegate`.
 
 ### Info.plist
 
-Adicione um scene manifest semelhante ao do Community Template. No mínimo, você precisa de:
+Add a scene manifest similar to the Community Template. At minimum you need:
 
 ```xml
 <key>UIApplicationSceneManifest</key>
@@ -510,14 +508,14 @@ Adicione um scene manifest semelhante ao do Community Template. No mínimo, voc�
 </dict>
 ```
 
-Para aplicações Objective-C, use diretamente o nome da sua classe SceneDelegate no lugar de `$(PRODUCT_MODULE_NAME).SceneDelegate`.
+For Objective-C apps, use your SceneDelegate class name directly instead of `$(PRODUCT_MODULE_NAME).SceneDelegate`.
 
-### Criar o SceneDelegate {#create-the-scenedelegate}
+### Create the SceneDelegate
 
 <Tabs groupId="ios-language" queryString defaultValue={constants.defaultAppleLanguage} values={constants.appleLanguages}>
 <TabItem value="objc">
 
-Crie `SceneDelegate.h`:
+Create `SceneDelegate.h`:
 
 ```objc title="SceneDelegate.h"
 #import <RCTDefaultReactNativeFactoryDelegate.h>
@@ -532,7 +530,7 @@ Crie `SceneDelegate.h`:
 @end
 ```
 
-Crie `SceneDelegate.m`:
+Create `SceneDelegate.m`:
 
 ```objc title="SceneDelegate.m"
 #import "SceneDelegate.h"
@@ -587,7 +585,7 @@ Crie `SceneDelegate.m`:
 </TabItem>
 <TabItem value="swift">
 
-Crie `SceneDelegate.swift`:
+Create `SceneDelegate.swift`:
 
 ```swift title="SceneDelegate.swift"
 import React
@@ -640,9 +638,9 @@ class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate
 </TabItem>
 </Tabs>
 
-### Responsabilidades do AppDelegate {#application-delegate-responsibilities}
+### Application delegate responsibilities
 
-Seu `AppDelegate` pode continuar mínimo e tratar apenas os callbacks que pertencem ao objeto da aplicação, como notificações push:
+Your `AppDelegate` can remain minimal and only handle callbacks that belong to the application object, such as push notifications:
 
 <Tabs groupId="ios-language" queryString defaultValue={constants.defaultAppleLanguage} values={constants.appleLanguages}>
 <TabItem value="objc">
@@ -682,33 +680,33 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 </Tabs>
 
 :::note
-O React Native atualmente oferece suporte a uma única instância por processo, então múltiplas cenas não são suportadas. Mantenha `UIApplicationSupportsMultipleScenes` como `false`.
+React Native currently supports a single instance per process, so multiple scenes are not supported. Keep `UIApplicationSupportsMultipleScenes` set to `false`.
 :::
 
-:::tip[Campo `reactNativeFactory`]
-Guarde o `RCTReactNativeFactory` em uma propriedade do seu `SceneDelegate` para que ele seja mantido durante toda a vida da cena. Se ele fosse mantido apenas por uma variável local, seria desalocado assim que `scene:willConnectToSession:options:` retornasse, e o React Native seria encerrado junto com ele.
+:::tip[`reactNativeFactory` field]
+Store the `RCTReactNativeFactory` in a property on your `SceneDelegate` so that it is retained for the lifetime of the scene. If it is only held by a local variable, it is deallocated as soon as `scene:willConnectToSession:options:` returns and React Native tears down with it.
 :::
 
-## 7. Testar sua integração {#7-test-your-integration}
+## 7. Test your integration
 
-Você completou todos os passos básicos para integrar React Native com sua aplicação. Agora vamos iniciar o [Metro bundler](https://metrobundler.dev/) para construir seu código TypeScript em um bundle. O servidor HTTP do Metro compartilha o bundle de `localhost` no seu ambiente de desenvolvimento para um simulador ou dispositivo. Isso permite o [hot reloading](https://reactnative.dev/blog/2016/03/24/introducing-hot-reloading).
+You have completed all the basic steps to integrate React Native with your application. Now we will start the [Metro bundler](https://metrobundler.dev/) to build your TypeScript application code into a bundle. Metro's HTTP server shares the bundle from `localhost` on your developer environment to a simulator or device. This allows for [hot reloading](https://reactnative.dev/blog/2016/03/24/introducing-hot-reloading).
 
-Primeiro, você precisa criar um arquivo `metro.config.js` na raiz do seu projeto da seguinte forma:
+First, you need to create a `metro.config.js` file in the root of your project as follows:
 
 ```js
 const {getDefaultConfig} = require('@react-native/metro-config');
 module.exports = getDefaultConfig(__dirname);
 ```
 
-Você pode verificar o <RNTemplateRepoLink href="template/metro.config.js">arquivo `metro.config.js`</RNTemplateRepoLink> do arquivo do template da Comunidade como referência.
+You can checkout the <RNTemplateRepoLink href="template/metro.config.js">`metro.config.js` file</RNTemplateRepoLink> from the Community template file as reference.
 
-Então, você precisa criar um arquivo `.watchmanconfig` na raiz do seu projeto. O arquivo deve conter um objeto json vazio:
+Then, you need to create a `.watchmanconfig` file in the root of your project. The file must contain an empty json object:
 
 ```sh
 echo {} > .watchmanconfig
 ```
 
-Uma vez que você tem o arquivo de configuração no lugar, você pode executar o bundler. Execute o seguinte comando no diretório raiz do seu projeto:
+Once you have the configuration file in place, you can run the bundler. Run the following command in the root directory of your project:
 
 <Tabs groupId="package-manager" queryString defaultValue={constants.defaultPackageManager} values={constants.packageManagers}>
 <TabItem value="npm">
@@ -727,21 +725,21 @@ yarn start
 </TabItem>
 </Tabs>
 
-Agora construa e execute sua aplicação iOS normalmente.
+Now build and run your iOS app as normal.
 
-Uma vez que você alcançar sua Activity com React dentro da aplicação, ela deve carregar o código JavaScript do servidor de desenvolvimento e exibir:
+Once you reach your React-powered Activity inside the app, it should load the JavaScript code from the development server and display:
 
 <center><img src="/docs/assets/EmbeddedAppIOS078.gif" width="300" /></center>
 
-### Criando um build de release no Xcode {#creating-a-release-build-in-xcode}
+### Creating a release build in Xcode
 
-Você também pode usar Xcode para criar seus builds de release! O único passo adicional é adicionar um script que é executado quando a aplicação é construída para empacotar seu JS e imagens na aplicação iOS.
+You can use Xcode to create your release builds too! The only additional step is to add a script that is executed when the app is built to package your JS and images into the iOS application.
 
-1. No Xcode, selecione sua aplicação
-2. Clique em `Build Phases`
-3. Clique no `+` no canto superior esquerdo e selecione `New Run Script Phase`
-4. Clique na linha `Run Script` e renomeie o Script para `Bundle React Native code and images`
-5. Cole na caixa de texto o seguinte script
+1. In Xcode, select your application
+2. Click on `Build Phases`
+3. Click on the `+` in the top left corner and select `New Run Script Phase`
+4. Click on the `Run Script` line and rename the Script to `Bundle React Native code and images`
+5. Paste in the text box the following script
 
 ```sh title="Build React Native code and image"
 set -e
@@ -752,19 +750,19 @@ REACT_NATIVE_XCODE="$REACT_NATIVE_PATH/scripts/react-native-xcode.sh"
 /bin/sh -c "$WITH_ENVIRONMENT $REACT_NATIVE_XCODE"
 ```
 
-6. Arraste e solte o script antes daquele chamado `[CP] Embed Pods Frameworks`.
+6. Drag and drop the script before the one called `[CP] Embed Pods Frameworks`.
 
-Agora, se você construir sua aplicação para Release, ela funcionará como esperado.
+Now, if you build your app for Release, it will work as expected.
 
-## 8. Passando props iniciais para a view React Native {#8-passing-initial-props-to-the-react-native-view}
+## 8. Passing initial props to the React Native view
 
-Em alguns casos, você gostaria de passar algumas informações da aplicação nativa para JavaScript. Por exemplo, você pode querer passar o id do usuário atualmente logado para React Native, junto com um token que pode ser usado para recuperar informações de um banco de dados.
+In some case, you'd like to pass some information from the Native app to JavaScript. For example, you might want to pass the user id of the currently logged user to React Native, together with a token that can be used to retrieve information from a database.
 
-Isso é possível usando o parâmetro `initialProperties` da sobrecarga `view(withModuleName:initialProperty)` da classe `RCTReactNativeFactory`. Os passos a seguir mostram como fazer isso.
+This is possible by using the `initialProperties` parameter of the `view(withModuleName:initialProperty)` overload of the `RCTReactNativeFactory` class. The following steps shows you how to do it.
 
-### Atualizar o arquivo App.tsx para ler as propriedades iniciais. {#update-the-apptsx-file-to-read-the-initial-properties}
+### Update the App.tsx file to read the initial properties.
 
-Abra o arquivo `App.tsx` e adicione o seguinte código:
+Open the `App.tsx` file and add the following code:
 
 ```diff title="App.tsx"
 import {
@@ -830,16 +828,16 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
-Essas alterações dirão ao React Native que seu componente App agora está aceitando algumas propriedades. O `RCTreactNativeFactory` cuidará de passá-las para o componente quando ele for renderizado.
+These changes will tell React Native that your App component is now accepting some properties. The `RCTreactNativeFactory` will take care of passing them to the component when it's rendered.
 
-### Atualizar o código nativo para passar as propriedades iniciais para JavaScript. {#update-the-native-code-to-pass-the-initial-properties-to-javascript}
+### Update the Native code to pass the initial properties to JavaScript.
 
-#### Inicialização com SceneDelegate {#scenedelegate-bootstrap}
+#### SceneDelegate bootstrap
 
 <Tabs groupId="ios-language" queryString defaultValue={constants.defaultAppleLanguage} values={constants.appleLanguages}>
 <TabItem value="objc">
 
-Modifique o `SceneDelegate.m` para passar as propriedades iniciais ao iniciar o React Native:
+Modify `SceneDelegate.m` to pass initial properties when starting React Native:
 
 ```diff title="SceneDelegate.m"
   [self.reactNativeFactory startReactNativeWithModuleName:@"HelloWorld"
@@ -854,7 +852,7 @@ Modifique o `SceneDelegate.m` para passar as propriedades iniciais ao iniciar o 
 </TabItem>
 <TabItem value="swift">
 
-Modifique o `SceneDelegate.swift` para passar as propriedades iniciais ao iniciar o React Native:
+Modify `SceneDelegate.swift` to pass initial properties when starting React Native:
 
 ```diff title="SceneDelegate.swift"
     reactNativeFactory?.startReactNative(
@@ -871,12 +869,12 @@ Modifique o `SceneDelegate.swift` para passar as propriedades iniciais ao inicia
 </TabItem>
 </Tabs>
 
-#### View controller embutido {#embedded-view-controller}
+#### Embedded view controller
 
 <Tabs groupId="ios-language" queryString defaultValue={constants.defaultAppleLanguage} values={constants.appleLanguages}>
 <TabItem value="objc">
 
-Modifique o `ReactViewController.mm` para passar as propriedades iniciais para JavaScript.
+Modify the `ReactViewController.mm` to pass the initial properties to JavaScript.
 
 ```diff title="ReactViewController.mm"
  - (void)viewDidLoad {
@@ -897,7 +895,7 @@ Modifique o `ReactViewController.mm` para passar as propriedades iniciais para J
 </TabItem>
 <TabItem value="swift">
 
-Modifique o `ReactViewController.swift` para passar as propriedades iniciais para a view React Native.
+Modify the `ReactViewController.swift` to pass the initial properties to the React Native view.
 
 ```diff title="ReactViewController.swift"
   override func viewDidLoad() {
@@ -918,12 +916,12 @@ Modifique o `ReactViewController.swift` para passar as propriedades iniciais par
 </TabItem>
 </Tabs>
 
-3. Execute sua aplicação mais uma vez. Você deve ver a seguinte tela depois de apresentar o `ReactViewController`:
+3. Run your app once again. You should see the following screen after you present the `ReactViewController`:
 
 <center>
   <img src="/docs/assets/brownfield-with-initial-props.png" width="30%" height="30%"/>
 </center>
 
-## E agora? {#now-what}
+## Now what?
 
-Neste ponto você pode continuar desenvolvendo sua aplicação normalmente. Consulte nossa documentação sobre [debugging](debugging) e [deployment](running-on-device) para aprender mais sobre trabalhar com React Native.
+At this point you can continue developing your app as usual. Refer to our [debugging](debugging) and [deployment](running-on-device) docs to learn more about working with React Native.
