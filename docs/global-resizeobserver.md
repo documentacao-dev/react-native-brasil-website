@@ -1,4 +1,5 @@
 ---
+ia-translated: true
 id: global-resizeobserver
 title: ResizeObserver 🧪
 ---
@@ -7,11 +8,11 @@ import CanaryAPIWarning from './\_canary-channel-api-warning.mdx';
 
 <CanaryAPIWarning />
 
-The global [`ResizeObserver`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver) interface, as defined in Web specifications. It reports changes to the dimensions of an element's content box or border box.
+A interface global [`ResizeObserver`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver), conforme definida nas especificações Web. Ela informa mudanças nas dimensões da content box ou da border box de um elemento.
 
-Unlike the `onLayout` prop, `ResizeObserver` lets you observe any [element](element-nodes) from outside the component that renders it, choose which box to observe, and observe multiple elements with a single observer.
+Diferente da prop `onLayout`, o `ResizeObserver` permite observar qualquer [elemento](element-nodes) de fora do componente que o renderiza, escolher qual caixa observar e observar vários elementos com um único observer.
 
-Notifications are delivered asynchronously, after the task that changed the layout and its microtasks have finished. Callbacks run before that layout change is painted on screen.
+As notificações são entregues de forma assíncrona, depois que a tarefa que alterou o layout e suas microtasks terminarem. Os callbacks são executados antes de essa mudança de layout ser pintada na tela.
 
 ```tsx
 function MyComponent() {
@@ -47,9 +48,9 @@ function MyComponent() {
 
 ### `ResizeObserver()`
 
-See [documentation in MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/ResizeObserver).
+Veja a [documentação no MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/ResizeObserver).
 
-Creates a new `ResizeObserver` object which will execute a specified callback function when the size of any of the observed elements changes.
+Cria um novo objeto `ResizeObserver` que executará uma função de callback especificada quando o tamanho de qualquer um dos elementos observados mudar.
 
 ```ts
 new ResizeObserver(callback);
@@ -59,47 +60,47 @@ new ResizeObserver(callback);
 
 **`callback`**
 
-A function which is called when the size of an observed element changes. It is also called with the initial size of each element you start observing, and with a size of 0 when an observed element is removed or hidden with `display: 'none'`. The callback receives two parameters:
+Uma função chamada quando o tamanho de um elemento observado muda. Ela também é chamada com o tamanho inicial de cada elemento que você começa a observar, e com tamanho 0 quando um elemento observado é removido ou ocultado com `display: 'none'`. O callback recebe dois parâmetros:
 
-- `entries`: An array of [`ResizeObserverEntry`](global-resizeobserverentry) objects, one for each observed element whose size changed.
-- `observer`: The `ResizeObserver` instance which invoked the callback.
+- `entries`: Um array de objetos [`ResizeObserverEntry`](global-resizeobserverentry), um para cada elemento observado cujo tamanho mudou.
+- `observer`: A instância de `ResizeObserver` que invocou o callback.
 
 ## Instance methods
 
 ### `disconnect()`
 
-See [documentation in MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/disconnect).
+Veja a [documentação no MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/disconnect).
 
-Stops the `ResizeObserver` object from observing any target.
+Interrompe a observação de qualquer alvo pelo objeto `ResizeObserver`.
 
 ### `observe()`
 
-See [documentation in MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/observe).
+Veja a [documentação no MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/observe).
 
-Tells the `ResizeObserver` to begin observing a target [element](element-nodes).
+Faz o `ResizeObserver` começar a observar um [elemento](element-nodes) alvo.
 
 ```ts
 observe(target, options?)
 ```
 
-Calling `observe()` again for the same target with the same `box` option has no effect. Calling it with a different `box` option replaces the previous observation.
+Chamar `observe()` de novo para o mesmo alvo, com a mesma opção `box`, não tem efeito. Chamá-lo com uma opção `box` diferente substitui a observação anterior.
 
-#### Parameters
+#### Parameters {#parameters-1}
 
 **`target`**
 
-The [element](element-nodes) to observe.
+O [elemento](element-nodes) a ser observado.
 
-**`options`** (optional)
+**`options`** (opcional)
 
-An optional object with the following properties:
+Um objeto opcional com as seguintes propriedades:
 
-| Name  | Type   | Description                                                                                                                                                             |
-| ----- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `box` | string | Which box model changes to observe. Possible values are `"content-box"`, `"border-box"` and `"device-pixel-content-box"`. Defaults to `"content-box"` if not specified. |
+| Name  | Type   | Description                                                                                                                                                                                                 |
+| ----- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `box` | string | Quais mudanças do modelo de caixa observar. Os valores possíveis são `"content-box"`, `"border-box"` e `"device-pixel-content-box"`. O padrão é `"content-box"` se não for especificado. |
 
 ### `unobserve()`
 
-See [documentation in MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/unobserve).
+Veja a [documentação no MDN](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/unobserve).
 
-Tells the `ResizeObserver` to stop observing a particular target element.
+Faz o `ResizeObserver` parar de observar um elemento alvo específico.

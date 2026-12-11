@@ -21,15 +21,15 @@ A versão estável é semeada a partir de `docs/` por
 
 ## Progresso
 
-- Páginas traduzidas: **591 / 606** (97.5%)
-- Linhas pendentes (aprox.): 2497
+- Páginas traduzidas: **597 / 606** (98.5%)
+- Linhas pendentes (aprox.): 2116
 
 | Seção | Traduzidas | Total |
 |---|---:|---:|
-| `docs` | 213 | 218 |
+| `docs` | 218 | 218 |
 | `docs/legacy` | 8 | 8 |
 | `docs/the-new-architecture` | 15 | 15 |
-| `website/versioned_docs/version-0.89` | 213 | 214 |
+| `website/versioned_docs/version-0.89` | 214 | 214 |
 | `website/versioned_docs/version-0.89/legacy` | 8 | 8 |
 | `website/versioned_docs/version-0.89/the-new-architecture` | 15 | 15 |
 | `website/architecture` | 10 | 10 |
@@ -39,7 +39,7 @@ A versão estável é semeada a partir de `docs/` por
 
 ## Páginas por seção
 
-### `docs` (213/218)
+### `docs` (218/218)
 
 - [x] `docs/_canary-channel-api-warning.mdx` (8 linhas)
 - [x] `docs/_experimental-api-warning.mdx` (7 linhas)
@@ -98,7 +98,7 @@ A versão estável é semeada a partir de `docs/` por
 - [x] `docs/fast-refresh.md` (48 linhas)
 - [x] `docs/flatlist.md` (870 linhas)
 - [x] `docs/flexbox.md` (2889 linhas)
-- [ ] `docs/flushsync.md` (126 linhas)
+- [x] `docs/flushsync.md` (127 linhas)
 - [x] `docs/gesture-responder-system.md` (67 linhas)
 - [x] `docs/get-started-without-a-framework.md` (123 linhas)
 - [x] `docs/getting-started.md` (50 linhas)
@@ -141,9 +141,9 @@ A versão estável é semeada a partir de `docs/` por
 - [x] `docs/global-queueMicrotask.md` (11 linhas)
 - [x] `docs/global-requestAnimationFrame.md` (11 linhas)
 - [x] `docs/global-requestIdleCallback.md` (11 linhas)
-- [ ] `docs/global-resizeobserver.md` (105 linhas)
-- [ ] `docs/global-resizeobserverentry.md` (48 linhas)
-- [ ] `docs/global-resizeobserversize.md` (30 linhas)
+- [x] `docs/global-resizeobserver.md` (106 linhas)
+- [x] `docs/global-resizeobserverentry.md` (49 linhas)
+- [x] `docs/global-resizeobserversize.md` (31 linhas)
 - [x] `docs/global-self.md` (9 linhas)
 - [x] `docs/global-setInterval.md` (11 linhas)
 - [x] `docs/global-setTimeout.md` (11 linhas)
@@ -184,7 +184,7 @@ A versão estável é semeada a partir de `docs/` por
 - [x] `docs/nodes.md` (19 linhas)
 - [x] `docs/optimizing-flatlist-configuration.md` (155 linhas)
 - [x] `docs/optimizing-javascript-loading.md` (222 linhas)
-- [ ] `docs/other-debugging-features.md` (36 linhas)
+- [x] `docs/other-debugging-features.md` (37 linhas)
 - [x] `docs/out-of-tree-platforms.md` (49 linhas)
 - [x] `docs/panresponder.md` (180 linhas)
 - [x] `docs/performance.md` (93 linhas)
@@ -233,7 +233,7 @@ A versão estável é semeada a partir de `docs/` por
 - [x] `docs/text-nodes.md` (87 linhas)
 - [x] `docs/text-style-props.md` (974 linhas)
 - [x] `docs/text.md` (846 linhas)
-- [x] `docs/textinput.md` (1257 linhas)
+- [x] `docs/textinput.md` (1256 linhas)
 - [x] `docs/timepickerandroid.md` (9 linhas)
 - [x] `docs/timers.md` (25 linhas)
 - [x] `docs/toastandroid.md` (163 linhas)
@@ -289,7 +289,7 @@ A versão estável é semeada a partir de `docs/` por
 - [x] `docs/the-new-architecture/using-codegen.mdx` (237 linhas)
 - [x] `docs/the-new-architecture/what-is-codegen.mdx` (17 linhas)
 
-### `website/versioned_docs/version-0.89` (213/214)
+### `website/versioned_docs/version-0.89` (214/214)
 
 - [x] `website/versioned_docs/version-0.89/_canary-channel-api-warning.mdx` (8 linhas)
 - [x] `website/versioned_docs/version-0.89/_experimental-api-warning.mdx` (7 linhas)
@@ -430,7 +430,7 @@ A versão estável é semeada a partir de `docs/` por
 - [x] `website/versioned_docs/version-0.89/nodes.md` (19 linhas)
 - [x] `website/versioned_docs/version-0.89/optimizing-flatlist-configuration.md` (155 linhas)
 - [x] `website/versioned_docs/version-0.89/optimizing-javascript-loading.md` (222 linhas)
-- [ ] `website/versioned_docs/version-0.89/other-debugging-features.md` (36 linhas)
+- [x] `website/versioned_docs/version-0.89/other-debugging-features.md` (37 linhas)
 - [x] `website/versioned_docs/version-0.89/out-of-tree-platforms.md` (49 linhas)
 - [x] `website/versioned_docs/version-0.89/panresponder.md` (180 linhas)
 - [x] `website/versioned_docs/version-0.89/performance.md` (93 linhas)

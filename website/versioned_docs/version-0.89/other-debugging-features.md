@@ -1,36 +1,37 @@
 ---
+ia-translated: true
 id: other-debugging-features
-title: Other Debugging Features
+title: Outros recursos de depuração
 ---
 
 import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; import constants from '@site/core/TabsConstants';
 
-This page covers additional debugging features, plus legacy JavaScript debugging methods. If you are getting started with a new React Native or Expo app, we recommend using [React Native DevTools](./react-native-devtools).
+Esta página aborda recursos adicionais de depuração, além de métodos legados de depuração de JavaScript. Se você está começando com um app novo de React Native ou Expo, recomendamos usar o [React Native DevTools](./react-native-devtools).
 
-## Performance Monitor
+## Monitor de Desempenho {#performance-monitor}
 
-On Android and iOS, an in-app performance overlay can be toggled during development by selecting **"Perf Monitor"** in the Dev Menu. Learn more about this feature [here](/docs/performance).
+No Android e no iOS, uma sobreposição de desempenho dentro do app pode ser ativada durante o desenvolvimento selecionando **"Perf Monitor"** no Dev Menu. Saiba mais sobre esse recurso [aqui](/docs/performance).
 
-![The Performance Monitor overlay on iOS and Android](/docs/assets/debugging-performance-monitor.jpg)
+![Sobreposição do Monitor de Desempenho no iOS e no Android](/docs/assets/debugging-performance-monitor.jpg)
 
 :::info
-The Performance Monitor runs in-app and is a guide. We recommend investigating the native tooling under Android Studio and Xcode for accurate performance measurements.
+O Monitor de Desempenho roda dentro do app e serve como um guia. Recomendamos investigar as ferramentas nativas do Android Studio e do Xcode para medições de desempenho precisas.
 :::
 
-## Safari Developer Tools (direct JSC debugging)
+## Ferramentas de Desenvolvedor do Safari (depuração direta com JSC) {#safari-developer-tools-direct-jsc-debugging}
 
-You can use Safari to debug the iOS version of your app when using [JavaScriptCore](https://trac.webkit.org/wiki/JavaScriptCore) (JSC) as your app's runtime.
+Você pode usar o Safari para depurar a versão iOS do seu app quando estiver usando o [JavaScriptCore](https://trac.webkit.org/wiki/JavaScriptCore) (JSC) como runtime do app.
 
-1. **Physical devices only**: Open the Settings app, and navigate to Safari > Advanced, and make sure "Web Inspector" is turned on.
-2. On your Mac, open Safari and enable the Develop menu. This can be found under Safari > Settings..., then the Advanced tab, then selecting "Show features for web developers".
-3. Find your device under the Develop menu, and select the "JSContext" item from the submenu. This will open Safari's Web Inspector, which includes Console and Sources panels similar to Chrome DevTools.
+1. **Somente dispositivos físicos**: abra o app Settings, navegue até Safari > Advanced e certifique-se de que "Web Inspector" esteja ativado.
+2. No seu Mac, abra o Safari e habilite o menu Develop. Ele fica em Safari > Settings..., depois na aba Advanced, e então selecione "Show features for web developers".
+3. Encontre seu dispositivo no menu Develop e selecione o item "JSContext" no submenu. Isso abrirá o Web Inspector do Safari, que inclui os painéis Console e Sources, semelhantes ao Chrome DevTools.
 
-![Opening Safari Web Inspector](/docs/assets/debugging-safari-developer-tools.jpg)
+![Abrindo o Web Inspector do Safari](/docs/assets/debugging-safari-developer-tools.jpg)
 
 :::tip
-While source maps may not be enabled by default, you can follow [this guide](https://blog.nparashuram.com/2019/10/debugging-react-native-ios-apps-with.html) or [video](https://www.youtube.com/watch?v=GrGqIIz51k4) to enable them and set break points at the right places in the source code.
+Embora source maps possam não estar habilitados por padrão, você pode seguir [este guia](https://blog.nparashuram.com/2019/10/debugging-react-native-ios-apps-with.html) ou [este vídeo](https://www.youtube.com/watch?v=GrGqIIz51k4) para habilitá-los e definir breakpoints nos lugares certos do código-fonte.
 :::
 
 :::tip
-Every time the app is reloaded, a new JSContext is created. Choosing "Automatically Show Web Inspectors for JSContexts" saves you from having to select the latest JSContext manually.
+Toda vez que o app é recarregado, um novo JSContext é criado. Escolher "Automatically Show Web Inspectors for JSContexts" poupa você de selecionar manualmente o JSContext mais recente.
 :::

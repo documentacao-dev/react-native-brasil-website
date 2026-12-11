@@ -1,4 +1,5 @@
 ---
+ia-translated: true
 id: flushsync
 title: flushSync 🧪
 ---
@@ -9,11 +10,11 @@ import CanaryAPIWarning from './\_canary-channel-api-warning.mdx';
 
 :::warning
 
-Using `flushSync` is uncommon and can hurt the performance of your app. Prefer letting React schedule updates whenever possible.
+Usar `flushSync` é incomum e pode prejudicar o desempenho do seu app. Prefira deixar o React agendar as atualizações sempre que possível.
 
 :::
 
-`flushSync` lets you force React to apply the updates inside a callback synchronously. It has the same behavior as [`flushSync` from `react-dom`](https://react.dev/reference/react-dom/flushSync).
+`flushSync` permite forçar o React a aplicar, de forma síncrona, as atualizações feitas dentro de um callback. Ele tem o mesmo comportamento do [`flushSync` do `react-dom`](https://react.dev/reference/react-dom/flushSync).
 
 ```tsx
 flushSync(callback);
@@ -21,17 +22,17 @@ flushSync(callback);
 
 ---
 
-## Usage
+## Uso {#usage}
 
-### Reading the layout right after an update
+### Lendo o layout logo após uma atualização {#reading-the-layout-right-after-an-update}
 
-React normally batches state updates and processes them later. Most of the time this is what you want. Sometimes you need the result of an update to be committed right away, for example:
+Normalmente, o React agrupa as atualizações de state e as processa depois. Na maioria das vezes, é isso que você quer. Às vezes, porém, você precisa que o resultado de uma atualização seja confirmado imediatamente, por exemplo:
 
-- You need to read the layout of the updated views synchronously, for example with [`getBoundingClientRect()`](element-nodes).
-- You react to a size change in a [`ResizeObserver`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver) callback, and the update must be shown on the same frame as the size change, so users never see an intermediate state.
-- You integrate with a native API that expects the UI to be updated by the time a callback returns.
+- Você precisa ler o layout das views atualizadas de forma síncrona, por exemplo com [`getBoundingClientRect()`](element-nodes).
+- Você reage a uma mudança de tamanho em um callback de [`ResizeObserver`](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver) e a atualização precisa aparecer no mesmo frame da mudança de tamanho, para que o usuário nunca veja um estado intermediário.
+- Você integra com uma API nativa que espera que a UI esteja atualizada quando um callback retornar.
 
-Wrap the updates in `flushSync` so React commits them before the call returns:
+Envolva as atualizações em `flushSync` para que o React as aplique antes de a chamada retornar:
 
 ```tsx
 import {useRef, useState} from 'react';
@@ -58,9 +59,9 @@ function ExpandablePanel({children, onExpand}) {
 }
 ```
 
-### Updating the UI in response to a size change
+### Atualizando a UI em resposta a uma mudança de tamanho {#updating-the-ui-in-response-to-a-size-change}
 
-`ResizeObserver` calls its callback after the layout is computed and before the UI is updated on screen. Updates scheduled in the callback are normally applied on a later frame, so users briefly see the old UI at the new size. Wrap them in `flushSync` to show them on the same frame as the size change:
+`ResizeObserver` chama o seu callback depois que o layout é calculado e antes de a UI ser atualizada na tela. Atualizações agendadas no callback normalmente são aplicadas em um frame posterior, então o usuário vê brevemente a UI antiga no novo tamanho. Envolva-as em `flushSync` para exibi-las no mesmo frame da mudança de tamanho:
 
 ```tsx
 import {useEffect, useRef, useState} from 'react';
@@ -93,11 +94,11 @@ function ResponsiveRow({children}) {
 
 ---
 
-## Reference
+## Referência {#reference}
 
 ### `flushSync(callback?)`
 
-Call `flushSync` to force React to process any pending work and update the UI synchronously.
+Chame `flushSync` para forçar o React a processar qualquer trabalho pendente e atualizar a UI de forma síncrona.
 
 ```tsx
 flushSync(() => {
@@ -105,22 +106,22 @@ flushSync(() => {
 });
 ```
 
-#### Parameters
+#### Parâmetros {#parameters}
 
-**`callback`** (optional)
+**`callback`** (opcional)
 
-A function. React calls it immediately and processes any updates it schedules synchronously. React also processes any other pending synchronous work, for example updates scheduled in a discrete event handler, such as `onPress`.
+Uma função. O React a chama imediatamente e processa de forma síncrona as atualizações que ela agendar. O React também processa qualquer outro trabalho síncrono pendente, por exemplo, atualizações agendadas em um handler de evento discreto, como `onPress`.
 
-If you don't pass a callback, React only processes the pending synchronous work.
+Se você não passar um callback, o React processa apenas o trabalho síncrono pendente.
 
-#### Returns
+#### Retorno {#returns}
 
-The value returned by `callback`, or `undefined` if you don't pass a callback.
+O valor retornado por `callback`, ou `undefined` se você não passar um callback.
 
-#### Caveats
+#### Ressalvas {#caveats}
 
-- `flushSync` can significantly hurt performance. Use it sparingly.
-- Updates inside `flushSync` always use the highest priority, even if you call it inside [`startTransition`](https://react.dev/reference/react/startTransition). Updates scheduled after `flushSync` returns keep their original priority.
-- If you call `flushSync` while React is already rendering or committing (for example, from a component body, `useLayoutEffect` or `useEffect`), React can't apply the updates synchronously. It logs an error in development and applies them after the current render instead.
-- `flushSync` may force pending [Suspense](https://react.dev/reference/react/Suspense) boundaries to show their fallback state.
-- `flushSync` only applies to the React Native renderer. Updates to other React roots in the same JavaScript environment (for example, roots created with `react-test-renderer` in tests) aren't affected. In tests, use [`act`](https://react.dev/reference/react/act) instead.
+- `flushSync` pode prejudicar significativamente o desempenho. Use com moderação.
+- Atualizações dentro de `flushSync` sempre usam a prioridade mais alta, mesmo que você a chame dentro de [`startTransition`](https://react.dev/reference/react/startTransition). Atualizações agendadas depois que `flushSync` retorna mantêm a prioridade original.
+- Se você chamar `flushSync` enquanto o React já está renderizando ou fazendo commit (por exemplo, a partir do corpo de um component, de `useLayoutEffect` ou de `useEffect`), o React não consegue aplicar as atualizações de forma síncrona. Ele registra um erro em desenvolvimento e aplica as atualizações depois da renderização atual.
+- `flushSync` pode forçar os limites de [Suspense](https://react.dev/reference/react/Suspense) pendentes a mostrar o estado de fallback.
+- `flushSync` só se aplica ao renderer do React Native. Atualizações em outras raízes do React no mesmo ambiente JavaScript (por exemplo, raízes criadas com `react-test-renderer` em testes) não são afetadas. Nos testes, use [`act`](https://react.dev/reference/react/act).
