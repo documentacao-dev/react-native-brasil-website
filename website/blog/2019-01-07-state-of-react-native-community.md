@@ -27,7 +27,7 @@ Metade do crédito por alcançar essas decisões vai para o outro repositório c
 
 ## [`discussions-and-proposals`](https://github.com/react-native-community/discussions-and-proposals) 🗣
 
-Este repositório, criado em julho, expandiu a ideia de um ambiente mais aberto para conversas sobre React Native. Anteriormente, essa necessidade era tratada por issues rotuladas como [`For Discussion`](https://github.com/facebook/react-native/labels/For%20Discussion) no repositório principal, mas queríamos expandir essa estratégia para uma abordagem RFC que outras bibliotecas têm (por exemplo, React).
+Este repositório, criado em julho, expandiu a ideia de um ambiente mais aberto para conversas sobre React Native. Anteriormente, essa necessidade era tratada por issues rotuladas como [`For Discussion`](https://github.com/react/react-native/labels/For%20Discussion) no repositório principal, mas queríamos expandir essa estratégia para uma abordagem RFC que outras bibliotecas têm (por exemplo, React).
 
 Este experimento imediatamente encontrou seu papel no ciclo de vida do React Native. A equipe do Facebook agora está usando o processo RFC da comunidade para discutir o que poderia [ser melhorado no React Native](https://github.com/react-native-community/discussions-and-proposals/issues/64), e coordenar os esforços em torno do [projeto Lean Core](https://github.com/react-native-community/discussions-and-proposals/issues/6) - entre outras discussões interessantes.
 
@@ -37,7 +37,7 @@ Estamos cientes de que nossa abordagem para comunicar esses esforços não tem s
 
 Se você não está nessa rede social, lembre-se de que você sempre pode acompanhar repositórios via GitHub; este recurso melhorou nos últimos meses com a possibilidade de ser notificado apenas para lançamentos, então você deve considerar usá-lo de qualquer forma.
 
-## O que nos espera pela frente 🎓
+## O que nos espera pela frente 🎓 {#what-awaits-ahead-}
 
 Nos últimos 7-8 meses, os colaboradores principais aprimoraram a [organização GitHub da Comunidade React Native](https://github.com/react-native-community) para assumir mais responsabilidade sobre o desenvolvimento do React Native, e melhorar a colaboração com o Facebook. Mas isso sempre careceu da estrutura formal que projetos similares podem ter em vigor.
 

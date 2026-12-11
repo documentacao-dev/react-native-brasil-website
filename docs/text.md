@@ -11,7 +11,7 @@ Um componente React para exibir texto.
 No exemplo a seguir, o título e o corpo do texto aninhados herdarão o `fontFamily` de `styles.baseText`, mas o título fornece seus próprios estilos adicionais. O título e o corpo serão empilhados um sobre o outro devido às quebras de linha literais:
 
 ```SnackPlayer name=Text%20Function%20Component%20Example
-import React, {useState} from 'react';
+import {useState} from 'react';
 import {Text, StyleSheet} from 'react-native';
 import {SafeAreaView, SafeAreaProvider} from 'react-native-safe-area-context';
 
@@ -60,7 +60,6 @@ export default TextInANest;
 Tanto Android quanto iOS permitem que você exiba texto formatado anotando intervalos de uma string com formatação específica, como negrito ou texto colorido (`NSAttributedString` no iOS, `SpannableString` no Android). Na prática, isso é muito tedioso. Para o React Native, decidimos usar o paradigma web para isso, onde você pode aninhar texto para obter o mesmo efeito.
 
 ```SnackPlayer name=Nested%20Text%20Example
-import React from 'react';
 import {Text, StyleSheet} from 'react-native';
 import {SafeAreaView, SafeAreaProvider} from 'react-native-safe-area-context';
 
@@ -218,7 +217,7 @@ Uma dica de acessibilidade ajuda os usuários a entender o que acontecerá quand
 
 ### `accessibilityLanguage` <div className="label ios">iOS</div>
 
-Um valor indicando qual idioma deve ser usado pelo leitor de tela quando o usuário interagir com o elemento. Deve seguir a [BCP 47 specification](https://www.rfc-editor.org/info/bcp47).
+Um valor indicando qual idioma deve ser usado pelo leitor de tela quando o usuário interagir com o elemento. Deve seguir a [BCP 47 specification](https://www.rfc-editor.org/info/bcp47/).
 
 Veja a [iOS `accessibilityLanguage` doc](https://developer.apple.com/documentation/objectivec/nsobject/1615192-accessibilitylanguage) para mais informações.
 
@@ -242,7 +241,7 @@ Sobrescreve o texto que é lido pelo leitor de tela quando o usuário interage c
 
 Diz ao leitor de tela para tratar o elemento atualmente focado como tendo um papel específico.
 
-No iOS, esses papéis mapeiam para Accessibility Traits correspondentes. Image button tem a mesma funcionalidade como se o trait fosse definido como 'image' e 'button'. Veja o [Accessibility guide](accessibility.md#accessibilitytraits-ios) para mais informações.
+No iOS, esses papéis mapeiam para Accessibility Traits correspondentes. Image button tem a mesma funcionalidade como se o trait fosse definido como 'image' e 'button'. Veja o [Accessibility guide](accessibility.md#accessibilityrole) para mais informações.
 
 No Android, esses papéis têm funcionalidade similar no TalkBack como adicionar Accessibility Traits no Voiceover no iOS
 
@@ -278,7 +277,7 @@ Veja o [Accessibility guide](accessibility.md#accessibility-actions) para mais i
 
 ### `onAccessibilityAction`
 
-Invocada quando o usuário executa as ações de acessibilidade. O único argumento para esta função é um evento contendo o nome da ação a executar.
+Invocada quando o usuário executa uma ação de acessibilidade. O evento inclui o nome da ação. Para a ação `setProgress` no Android, ele também pode incluir o valor numérico solicitado.
 
 Veja o [Accessibility guide](accessibility.md#accessibility-actions) para mais informações.
 
@@ -292,7 +291,7 @@ Veja o [Accessibility guide](accessibility.md#accessibility-actions) para mais i
 
 Quando definido como `true`, indica que a view é um elemento de acessibilidade.
 
-Veja o [Accessibility guide](accessibility#accessible-ios-android) para mais informações.
+Veja o [guia de Accessibility](accessibility.md#accessible) para mais informações.
 
 | Type    | Default |
 | ------- | ------- |
@@ -448,6 +447,26 @@ Usado para localizar esta view a partir do código nativo. Tem precedência sobr
 | Type   |
 | ------ |
 | string |
+
+---
+
+### `lineBreak` <div className="label android">Android</div>
+
+Define a rigidez das regras de quebra de linha, incluindo quais caracteres podem iniciar ou terminar uma linha em textos em chinês e japonês. Disponível no Android 13 (API level 33) e superior; ignorado em versões anteriores do Android.
+
+| Type                                              | Default  |
+| ------------------------------------------------- | -------- |
+| enum(`'auto'`, `'loose'`, `'normal'`, `'strict'`) | `'auto'` |
+
+---
+
+### `lineBreakStrategyIOS` <div className="label ios">iOS</div>
+
+Define a estratégia de quebra de linha no iOS 14+. Valores possíveis são `none`, `standard`, `hangul-word` e `push-out`.
+
+| Type                                                        | Default  |
+| ----------------------------------------------------------- | -------- |
+| enum(`'none'`, `'standard'`, `'hangul-word'`, `'push-out'`) | `'none'` |
 
 ---
 
@@ -623,6 +642,8 @@ Se uma `View` pai quiser evitar que uma `View` filha se torne um responder no in
 
 Invocada na mudança de layout do Text.
 
+O evento chega depois que o texto é desenhado. Para ler as linhas antes do primeiro frame ser desenhado, chame [`getTextLayout()`](text#gettextlayout) em um layout effect.
+
 | Type                                                 |
 | ---------------------------------------------------- |
 | ([`TextLayoutEvent`](text#textlayoutevent)) => mixed |
@@ -644,6 +665,8 @@ Quando a scroll view está desabilitada, isso define o quão longe seu toque pod
 Um setter de ref que será atribuído a um [element node](element-nodes) quando montado.
 
 Note que componentes `Text` não fornecem nós de texto, da mesma forma que elementos de parágrafo (`<p>`) na Web são nós de elemento em vez de nós de texto. Nós de texto podem ser encontrados como seus nós filhos.
+
+Um `Text` que não está aninhado em outro `Text` também adiciona o método [`getTextLayout()`](text#gettextlayout) a este nó de elemento.
 
 ---
 
@@ -715,13 +738,52 @@ Define a estratégia de quebra de texto no Android API Level 23+, valores possí
 
 ---
 
-### `lineBreakStrategyIOS` <div className="label ios">iOS</div>
+### `wordBreak` <div className="label android">Android</div>
 
-Define a estratégia de quebra de linha no iOS 14+. Valores possíveis são `none`, `standard`, `hangul-word` e `push-out`.
+Define a quebra de linha baseada em palavras. O valor `'auto-phrase'` quebra textos em japonês nos limites de frases. Depende do idioma do dispositivo e não tem efeito quando esse idioma não oferece suporte à quebra baseada em frases. Disponível no Android 13 (API level 33) e superior; ignorado em versões anteriores.
 
-| Type                                                        | Default  |
-| ----------------------------------------------------------- | -------- |
-| enum(`'none'`, `'standard'`, `'hangul-word'`, `'push-out'`) | `'none'` |
+| Type                              | Default    |
+| --------------------------------- | ---------- |
+| enum(`'normal'`, `'auto-phrase'`) | `'normal'` |
+
+## Methods
+
+### `getTextLayout()`
+
+```tsx
+getTextLayout(): {lines: TextLayout[]};
+```
+
+Retorna o último layout do texto de forma síncrona. O resultado tem o mesmo formato do `nativeEvent` de [`onTextLayout`](text#ontextlayout): `lines` contém um [`TextLayout`](text#textlayout) para cada linha renderizada.
+
+`onTextLayout` chega depois que o texto é desenhado, então uma UI que depende das linhas pode mostrar o layout errado por alguns frames. Chame `getTextLayout()` em um [`useLayoutEffect`](https://react.dev/reference/react/useLayoutEffect) para ler as linhas antes do primeiro frame ser desenhado.
+
+```tsx
+function Caption({text}) {
+  const textRef = useRef(null);
+  const [lineCount, setLineCount] = useState(0);
+
+  useLayoutEffect(() => {
+    const layout = textRef.current?.getTextLayout?.();
+    setLineCount(layout?.lines.length ?? 0);
+  }, [text]);
+
+  return (
+    <Text ref={textRef} onTextLayout={() => {}}>
+      {text}
+    </Text>
+  );
+}
+```
+
+:::note
+
+- O método só está disponível quando você passa um `ref` para um `Text` que não está aninhado em outro `Text`.
+- O texto precisa ter um handler [`onTextLayout`](text#ontextlayout). Sem ele, `lines` fica vazio.
+- `lines` também fica vazio enquanto o conteúdo novo ainda não foi posicionado, por exemplo, enquanto o texto está oculto.
+- O `text` de cada linha depende da plataforma, como em `onTextLayout`. Ele pode ser diferente do texto desenhado. Por exemplo, uma linha truncada não termina com reticências em todas as plataformas.
+
+:::
 
 ## Type Definitions
 
@@ -738,6 +800,7 @@ O objeto `TextLayout` é parte do callback [`TextLayoutEvent`](text#textlayoutev
     descender: 4,
     width: 28.224,
     height: 18.624,
+    text: 'Hello',
     xHeight: 6.048,
     x: 0,
     y: 0
@@ -746,22 +809,23 @@ O objeto `TextLayout` é parte do callback [`TextLayoutEvent`](text#textlayoutev
 
 #### Properties
 
-| Name      | Type   | Optional | Description                                                                  |
-| --------- | ------ | -------- | ---------------------------------------------------------------------------- |
-| ascender  | number | No       | A altura do ascendente da linha após as mudanças de layout do texto.        |
-| capHeight | number | No       | Altura da letra maiúscula acima da linha de base.                           |
-| descender | number | No       | A altura do descendente da linha após as mudanças de layout do texto.       |
-| height    | number | No       | Altura da linha após as mudanças de layout do texto.                        |
-| width     | number | No       | Largura da linha após as mudanças de layout do texto.                       |
-| x         | number | No       | Coordenada X da linha dentro do componente Text.                            |
-| xHeight   | number | No       | Distância entre a linha de base e a mediana da linha (tamanho do corpo).    |
-| y         | number | No       | Coordenada Y da linha dentro do componente Text.                            |
+| Name      | Type   | Optional | Description                                                                      |
+| --------- | ------ | -------- | -------------------------------------------------------------------------------- |
+| ascender  | number | No       | A altura do ascendente da linha após as mudanças de layout do texto.             |
+| capHeight | number | No       | Altura da letra maiúscula acima da linha de base.                                |
+| descender | number | No       | A altura do descendente da linha após as mudanças de layout do texto.            |
+| height    | number | No       | Altura da linha após as mudanças de layout do texto.                             |
+| text      | string | No       | Texto da linha. Específico da plataforma: pode ser diferente do texto desenhado. |
+| width     | number | No       | Largura da linha após as mudanças de layout do texto.                            |
+| x         | number | No       | Coordenada X da linha dentro do componente Text.                                 |
+| xHeight   | number | No       | Distância entre a linha de base e a mediana da linha (tamanho do corpo).         |
+| y         | number | No       | Coordenada Y da linha dentro do componente Text.                                 |
 
 ### TextLayoutEvent
 
 O objeto `TextLayoutEvent` é retornado no callback como resultado de uma mudança de layout do componente. Ele contém uma chave chamada `lines` com um valor que é um array contendo objetos [`TextLayout`](text#textlayout) correspondentes a cada linha de texto renderizada.
 
-#### Example
+#### Example {#example-1}
 
 ```js
 {
@@ -774,9 +838,9 @@ O objeto `TextLayoutEvent` é retornado no callback como resultado de uma mudan�
 }
 ```
 
-#### Properties
+#### Properties {#properties-1}
 
-| Name   | Type                                    | Optional | Description                                                |
-| ------ | --------------------------------------- | -------- | ---------------------------------------------------------- |
-| lines  | array of [TextLayout](text#textlayout)s | No       | Fornece os dados TextLayout para cada linha renderizada.   |
-| target | number                                  | No       | O node id do elemento.                                     |
+| Name   | Type                                    | Optional | Description                                              |
+| ------ | --------------------------------------- | -------- | -------------------------------------------------------- |
+| lines  | array of [TextLayout](text#textlayout)s | No       | Fornece os dados TextLayout para cada linha renderizada. |
+| target | number                                  | No       | O node id do elemento.                                   |

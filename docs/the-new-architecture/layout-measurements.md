@@ -1,4 +1,5 @@
 <!-- ia-translated: true -->
+
 # Medindo o Layout
 
 Às vezes, você precisa medir o layout atual para aplicar algumas mudanças no layout geral ou para tomar decisões e chamar alguma lógica específica.
@@ -10,20 +11,21 @@ A melhor maneira de invocar esses métodos é em um hook `useLayoutEffect`: isso
 Um código típico será assim:
 
 ```tsx
-function AComponent(children) {
-  const targetRef = React.useRef(null)
+function AComponent({children}) {
+  const targetRef = useRef(null);
 
-  useLayoutEffect(() => {
-    targetRef.current?.measure((x, y, width, height, pageX, pageY) => {
-      //do something with the measurements
-    });
-  }, [ /* add dependencies here */]);
-
-  return (
-    <View ref={targetRef}>
-     {children}
-    <View />
+  useLayoutEffect(
+    () => {
+      targetRef.current?.measure(
+        (x, y, width, height, pageX, pageY) => {
+          //do something with the measurements
+        },
+      );
+    },
+    [/* add dependencies here */],
   );
+
+  return <View ref={targetRef}>{children}</View>;
 }
 ```
 

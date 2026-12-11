@@ -41,7 +41,7 @@ Hot reloading está disponível a partir da versão 0.22, você pode habilitá-l
 - Abra o menu de desenvolvedor
 - Toque em "Enable Hot Reloading"
 
-## Implementação em resumo
+## Implementação em resumo {#implementation-in-a-nutshell}
 
 Agora que vimos por que queremos isso e como usá-lo, a parte divertida começa: como realmente funciona.
 
@@ -121,7 +121,7 @@ Para `log` captar as mudanças de `time`, precisaremos limpar suas exports em ca
 
 ## HMR API
 
-HMR no React Native estende o sistema de módulos introduzindo o objeto `hot`. Esta API é baseada na do [webpack](https://webpack.github.io/hot-module-replacement.md). O objeto `hot` expõe uma função chamada `accept` que permite definir um callback que será executado quando o módulo precisar ser hot swapped. Por exemplo, se alterássemos o código de `time` da seguinte forma, toda vez que salvássemos time, veríamos "time changed" no console:
+HMR no React Native estende o sistema de módulos introduzindo o objeto `hot`. Esta API é baseada na do [webpack](https://webpack.js.org/concepts/hot-module-replacement/). O objeto `hot` expõe uma função chamada `accept` que permite definir um callback que será executado quando o módulo precisar ser hot swapped. Por exemplo, se alterássemos o código de `time` da seguinte forma, toda vez que salvássemos time, veríamos "time changed" no console:
 
 ```
 // time.js
@@ -168,13 +168,13 @@ Para percorrer a árvore de dependências, o runtime recebe a árvore de depend�
 
 ## React Components
 
-React components são um pouco mais difíceis de fazer funcionar com Hot Reloading. O problema é que não podemos simplesmente substituir o código antigo pelo novo, pois perderíamos o estado do componente. Para aplicações web React, [Dan Abramov](https://twitter.com/dan_abramov) implementou uma [transform](https://gaearon.github.io/react-hot-loader/) babel que usa a API HMR do webpack para resolver este problema. Em resumo, sua solução funciona criando um proxy para cada componente React no _transform time_. Os proxies mantêm o estado do componente e delegam os métodos de ciclo de vida aos componentes reais, que são os que fazemos hot reload:
+React components são um pouco mais difíceis de fazer funcionar com Hot Reloading. O problema é que não podemos simplesmente substituir o código antigo pelo novo, pois perderíamos o estado do componente. Para aplicações web React, [Dan Abramov](https://bsky.app/profile/danabra.mov) implementou uma [transform](https://gaearon.github.io/react-hot-loader/) babel que usa a API HMR do webpack para resolver este problema. Em resumo, sua solução funciona criando um proxy para cada componente React no _transform time_. Os proxies mantêm o estado do componente e delegam os métodos de ciclo de vida aos componentes reais, que são os que fazemos hot reload:
 
 ![](/blog/assets/hmr-proxy.png)
 
 Além de criar o componente proxy, a transform também define a função `accept` com um pedaço de código para forçar o React a re-renderizar o componente. Dessa forma, podemos fazer hot reload do código de renderização sem perder nenhum estado do aplicativo.
 
-O [transformer](https://github.com/facebook/react-native/blob/master/packager/transformer.js#L92-L95) padrão que vem com React Native usa o `babel-preset-react-native`, que está [configurado](https://github.com/facebook/react-native/blob/master/babel-preset/configs/hmr.js#L24-L31) para usar `react-transform` da mesma forma que você usaria em um projeto web React que usa webpack.
+O [transformer](https://github.com/react/react-native/blob/master/packager/transformer.js#L92-L95) padrão que vem com React Native usa o `babel-preset-react-native`, que está [configurado](https://github.com/react/react-native/blob/master/babel-preset/configs/hmr.js#L24-L31) para usar `react-transform` da mesma forma que você usaria em um projeto web React que usa webpack.
 
 ## Redux Stores
 
@@ -206,8 +206,8 @@ export default function configureStore(initialState) {
 
 Quando você altera um reducer, o código para aceitar esse reducer será enviado ao cliente. Então o cliente perceberá que o reducer não sabe como se aceitar, então ele procurará todos os módulos que se referem a ele e tentará aceitá-los. Eventualmente, o fluxo chegará à store única, o módulo `configureStore`, que aceitará a atualização HMR.
 
-## Conclusão
+## Conclusão {#conclusion}
 
-Se você está interessado em ajudar a melhorar o hot reloading, eu encorajo você a ler [o post de Dan Abramov sobre o futuro do hot reloading](https://medium.com/@dan_abramov/hot-reloading-in-react-1140438583bf#.jmivpvmz4) e a contribuir. Por exemplo, Johny Days vai [fazê-lo funcionar com vários clientes conectados](https://github.com/facebook/react-native/pull/6179). Estamos contando com todos vocês para manter e melhorar este recurso.
+Se você está interessado em ajudar a melhorar o hot reloading, eu encorajo você a ler [o post de Dan Abramov sobre o futuro do hot reloading](https://medium.com/@dan_abramov/hot-reloading-in-react-1140438583bf#.jmivpvmz4) e a contribuir. Por exemplo, Johny Days vai [fazê-lo funcionar com vários clientes conectados](https://github.com/react/react-native/pull/6179). Estamos contando com todos vocês para manter e melhorar este recurso.
 
 Com React Native, temos a oportunidade de repensar a maneira como construímos aplicativos para tornar isso uma ótima experiência para desenvolvedores. Hot reloading é apenas uma peça do quebra-cabeça, que outros hacks malucos podemos fazer para melhorar?

@@ -1,19 +1,22 @@
 ---
 ia-translated: true
 id: imagebackground
-title: ImageBackground
+title: '🗑️ ImageBackground'
 ---
 
-Uma solicitação de recurso comum de desenvolvedores familiarizados com a web é `background-image`. Para lidar com este caso de uso, você pode usar o componente `<ImageBackground>`, que possui os mesmos props que `<Image>`, e adicionar quaisquer children que você desejar para sobrepor em cima dele.
+:::warning[Descontinuado]
+Use uma [`View`](view.md) com o estilo [`backgroundImage`](view-style-props.md#backgroundimage) e a função `url()` no lugar.
+:::
 
-Você pode não querer usar `<ImageBackground>` em alguns casos, já que a implementação é básica. Consulte o [código-fonte](https://github.com/facebook/react-native/blob/main/packages/react-native/Libraries/Image/ImageBackground.js) do `<ImageBackground>` para mais informações e crie seu próprio componente customizado quando necessário.
+Uma solicitação de recurso comum de desenvolvedores familiarizados com a web é `background-image`. Para lidar com este caso de uso, você pode usar o componente `<ImageBackground>`, que tem as mesmas props que `<Image>`, e adicionar quaisquer children que você desejar para sobrepor em cima dele.
+
+Você pode não querer usar `<ImageBackground>` em alguns casos, já que a implementação é básica. Consulte o [código-fonte](https://github.com/react/react-native/blob/main/packages/react-native/Libraries/Image/ImageBackground.js) do `<ImageBackground>` para mais informações e crie seu próprio componente customizado quando necessário.
 
 Note que você deve especificar alguns atributos de estilo de largura e altura.
 
-## Exemplo
+## Exemplo {#example}
 
 ```SnackPlayer name=ImageBackground
-import React from 'react';
 import {ImageBackground, StyleSheet, Text} from 'react-native';
 import {SafeAreaView, SafeAreaProvider} from 'react-native-safe-area-context';
 
@@ -52,7 +55,7 @@ export default App;
 
 ---
 
-# Referência
+# Referência {#reference}
 
 ## Props
 

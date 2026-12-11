@@ -21,7 +21,7 @@ DynamicColorIOS({
 
 Em runtime, o sistema escolherá qual das cores exibir dependendo da aparência atual do sistema e das configurações de acessibilidade. Cores dinâmicas são úteis para cores de marca ou outras cores específicas do aplicativo que ainda respondem automaticamente às mudanças de configuração do sistema.
 
-#### Notas do desenvolvedor
+#### Notas do desenvolvedor {#developer-notes}
 
 <Tabs groupId="guide" queryString defaultValue="web" values={constants.getDevNotesTabs(["ios", "web"])}>
 
@@ -35,13 +35,13 @@ Se você está familiarizado com `@media (prefers-color-scheme: dark)` em CSS, i
 <TabItem value="ios">
 
 :::info
-A função `DynamicColorIOS` é similar aos métodos nativos do iOS [`UIColor colorWithDynamicProvider:`](https://developer.apple.com/documentation/uikit/uicolor/3238040-colorwithdynamicprovider).
+A função `DynamicColorIOS` é similar aos métodos nativos do iOS [`UIColor colorWithDynamicProvider:`](<https://developer.apple.com/documentation/uikit/uicolor/init(dynamicprovider:)>).
 :::
 
 </TabItem>
 </Tabs>
 
-## Exemplo
+## Exemplo {#example}
 
 ```tsx
 import {DynamicColorIOS} from 'react-native';

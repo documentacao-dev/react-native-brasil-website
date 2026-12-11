@@ -24,7 +24,7 @@ Tentando diminuir a barreira de entrada para desenvolvedores abraçando React Na
 - Lançará SDK 21 em breve, que adiciona suporte para react-native 0.48.3 e várias correções de bugs/melhorias de confiabilidade/novos recursos no Expo SDK, incluindo gravação de vídeo, uma nova API de splash screen, suporte para `react-native-gesture-handler` e manipulação de erros melhorada.
 - Re: [react-native-gesture-handler](https://github.com/kmagiera/react-native-gesture-handler), [Krzysztof Magiera](https://github.com/kmagiera) da [Software Mansion](https://swmansion.com/) continua avançando isso e temos ajudado ele com testes e financiando parte de seu tempo de desenvolvimento. Ter isso integrado na Expo no SDK21 permitirá que as pessoas brinquem com isso facilmente no Snack, então estamos animados para ver o que as pessoas criarão.
 - Re: logging/manipulação de erros melhorados - veja [este gist de um PR interno da Expo](https://gist.github.com/brentvatne/00407710a854627aa021fdf90490b958) para detalhes sobre logging, (em particular, "Problem 2"), e [este commit](https://github.com/expo/xdl/commit/1d62eca293dfb867fc0afc920c3dad94b7209987) para uma mudança que lida com tentativas falhadas de importar módulos de biblioteca padrão npm. Há muita oportunidade para melhorar mensagens de erro upstream no React Native desta forma e trabalharemos em PRs upstream de acompanhamento. Seria ótimo para a comunidade se envolver também.
-- [native.directory](https://native.directory/) continua crescendo, você pode adicionar seus projetos no [repositório GitHub](https://github.com/react-community/native-directory).
+- [React Native Directory](https://reactnative.directory/) continua crescendo, você pode adicionar seus projetos no [repositório GitHub](https://github.com/react-community/native-directory).
 - Visitamos hackathons pela América do Norte, incluindo [PennApps](https://pennapps.com/), [Hack The North](https://hackthenorth.com/), [HackMIT](https://hackmit.org/), e em breve [MHacks](https://mhacks.org/).
 
 ### Facebook
@@ -37,6 +37,6 @@ Tentando diminuir a barreira de entrada para desenvolvedores abraçando React Na
 - Lançou recurso de Code Signing para CodePush. Desenvolvedores React Native agora podem assinar seus bundles de aplicativo no CodePush. O anúncio pode ser encontrado [aqui](https://microsoft.github.io/code-push/articles/CodeSigningAnnouncement.html)
 - Trabalhando em completar a integração do CodePush ao Mobile Center. Considerando integração de teste/crash também.
 
-## Próxima sessão
+## Próxima sessão {#next-session}
 
 A próxima sessão está agendada para quarta-feira, 10 de outubro de 2017. Como esta foi apenas nossa quarta reunião, gostaríamos de saber como essas notas beneficiam a comunidade React Native. Sinta-se à vontade para me contatar [no Twitter](https://twitter.com/grabbou) se você tiver alguma sugestão sobre como devemos melhorar o resultado da reunião.
