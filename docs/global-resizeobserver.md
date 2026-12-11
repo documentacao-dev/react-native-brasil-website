@@ -95,8 +95,8 @@ O [elemento](element-nodes) a ser observado.
 
 Um objeto opcional com as seguintes propriedades:
 
-| Name  | Type   | Description                                                                                                                                                                                                 |
-| ----- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name  | Type   | Description                                                                                                                                                                              |
+| ----- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `box` | string | Quais mudanças do modelo de caixa observar. Os valores possíveis são `"content-box"`, `"border-box"` e `"device-pixel-content-box"`. O padrão é `"content-box"` se não for especificado. |
 
 ### `unobserve()`
