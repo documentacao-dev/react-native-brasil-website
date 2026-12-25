@@ -9,7 +9,7 @@ authorTwitter: peterargany
 tags: [engineering]
 ---
 
-## Motivação
+## Motivação {#motivation}
 
 Três anos atrás, uma issue no GitHub foi aberta para suportar input accessory view do React Native.
 
@@ -41,7 +41,7 @@ Aqui, a entrada de texto é na verdade parte do próprio input accessory view. I
 
 Quem possui o `<InputAccessoryView>` neste exemplo? Pode ser o `UITextView` ou `UITextField` novamente? A entrada de texto está _dentro_ do input accessory view, isso parece uma dependência circular. Resolver este problema sozinho é [outro blog post](https://derpturkey.com/uitextfield-docked-like-ios-messenger/) por si só. Spoilers: o proprietário é uma subclasse genérica `UIView` que manualmente dizemos para [becomeFirstResponder](https://developer.apple.com/documentation/uikit/uiresponder/1621113-becomefirstresponder?language=objc).
 
-## Design da API
+## Design da API {#api-design}
 
 Agora sabemos o que é um `<InputAccessoryView>`, e como queremos usá-lo. O próximo passo é projetar uma API que faça sentido para ambos os casos de uso, e funcione bem com componentes React Native existentes como `<TextInput>`.
 
@@ -56,11 +56,11 @@ Podemos alcançar #1 usando um conceito similar aos [React portals](https://reac
 
 `- (void)insertReactSubview:(UIView *)subview atIndex:(NSInteger)atIndex`
 
-e canalizar todas as subviews para uma nova hierarquia UIView. Para #2, configuramos um novo [RCTTouchHandler](https://github.com/facebook/react-native/blob/master/React/Base/RCTTouchHandler.h) para o `<InputAccessoryView>`. Atualizações de estado são alcançadas usando callbacks de evento regulares. Para #3 e #4, usamos o campo [nativeID](https://github.com/facebook/react-native/blob/master/React/Views/UIView%2BReact.h#L28) para localizar a hierarquia UIView do accessory view em código nativo durante a criação de um componente `<TextInput>`. Esta função usa a propriedade `.inputAccessoryView` da entrada de texto nativa subjacente. Fazer isso vincula efetivamente `<InputAccessoryView>` a `<TextInput>` em suas implementações ObjC.
+e canalizar todas as subviews para uma nova hierarquia UIView. Para #2, configuramos um novo [RCTTouchHandler](https://github.com/react/react-native/blob/master/React/Base/RCTTouchHandler.h) para o `<InputAccessoryView>`. Atualizações de estado são alcançadas usando callbacks de evento regulares. Para #3 e #4, usamos o campo [nativeID](https://github.com/react/react-native/blob/master/React/Views/UIView%2BReact.h#L28) para localizar a hierarquia UIView do accessory view em código nativo durante a criação de um componente `<TextInput>`. Esta função usa a propriedade `.inputAccessoryView` da entrada de texto nativa subjacente. Fazer isso vincula efetivamente `<InputAccessoryView>` a `<TextInput>` em suas implementações ObjC.
 
 Suportar sticky text inputs (cenário 2) adiciona mais algumas restrições. Para este design, o input accessory view tem uma entrada de texto como filho, então vincular via nativeID não é uma opção. Em vez disso, definimos o `.inputAccessoryView` de uma `UIView` genérica fora da tela para nossa hierarquia nativa `<InputAccessoryView>`. Ao manualmente dizer a esta `UIView` genérica para se tornar first responder, a hierarquia é montada pela infraestrutura de responder. Este conceito é explicado minuciosamente no blog post mencionado anteriormente.
 
-## Armadilhas
+## Armadilhas {#pitfalls}
 
 É claro que nem tudo foi tranquilo ao construir esta API. Aqui estão algumas armadilhas que encontramos, junto com como as corrigimos.
 
@@ -76,11 +76,11 @@ Outro bug complicado que encontramos foi evitar a home pill no iPhone X. Você p
 
 <img src="/blog/assets/input-accessory-5.gif" style={{float: 'left', paddingRight: 70, paddingTop: 20}} />
 
-O input accessory view evita com sucesso a home pill, mas agora o conteúdo atrás da área não segura está visível. A solução está neste [radar](https://www.openradar.me/34411433). Envolvi a hierarquia nativa `<InputAccessoryView>` em um container que não está em conformidade com as restrições `safeAreaLayoutGuide`. O container nativo cobre o conteúdo na área não segura, enquanto o `<InputAccessoryView>` permanece dentro dos limites da área segura.
+O input accessory view evita com sucesso a home pill, mas agora o conteúdo atrás da área não segura está visível. A solução está neste [radar](https://openradar.appspot.com/34411433). Envolvi a hierarquia nativa `<InputAccessoryView>` em um container que não está em conformidade com as restrições `safeAreaLayoutGuide`. O container nativo cobre o conteúdo na área não segura, enquanto o `<InputAccessoryView>` permanece dentro dos limites da área segura.
 
 <hr style={{clear: 'both', marginBottom: 20}} />
 
-## Exemplo de Uso
+## Exemplo de Uso {#example-usage}
 
 Aqui está um exemplo que constrói um botão de barra de ferramentas do teclado para resetar o state do `<TextInput>`.
 
@@ -120,10 +120,10 @@ class TextInputAccessoryViewExample extends React.Component<
 }
 ```
 
-Outro exemplo para [Sticky Text Inputs pode ser encontrado no repositório](https://github.com/facebook/react-native/blob/84ef7bc372ad870127b3e1fb8c13399fe09ecd4d/RNTester/js/InputAccessoryViewExample.js).
+Outro exemplo para [Sticky Text Inputs pode ser encontrado no repositório](https://github.com/react/react-native/blob/84ef7bc372ad870127b3e1fb8c13399fe09ecd4d/RNTester/js/InputAccessoryViewExample.js).
 
-## Quando poderei usar isso?
+## Quando poderei usar isso? {#when-will-i-be-able-to-use-this}
 
-O commit completo para esta implementação de recurso está [aqui](https://github.com/facebook/react-native/commit/38197c8230657d567170cdaf8ff4bbb4aee732b8). [`<InputAccessoryView>`](/docs/next/inputaccessoryview) estará disponível no próximo lançamento v0.55.0.
+O commit completo para esta implementação de recurso está [aqui](https://github.com/react/react-native/commit/38197c8230657d567170cdaf8ff4bbb4aee732b8). [`<InputAccessoryView>`](/docs/next/inputaccessoryview) estará disponível no próximo lançamento v0.55.0.
 
 Happy keyboarding :)

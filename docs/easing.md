@@ -10,7 +10,7 @@ O módulo `Easing` implementa funções de easing comuns. Este módulo é usado 
 
 Você pode encontrar uma visualização de algumas funções de easing comuns em https://easings.net/
 
-### Animações predefinidas
+### Animações predefinidas {#predefined-animations}
 
 O módulo `Easing` fornece várias animações predefinidas através dos seguintes métodos:
 
@@ -19,7 +19,7 @@ O módulo `Easing` fornece várias animações predefinidas através dos seguint
 - [`ease`](easing.md#ease) fornece uma animação inercial básica
 - [`elastic`](easing.md#elastic) fornece uma interação de mola básica
 
-### Funções padrão
+### Funções padrão {#standard-functions}
 
 Três funções de easing padrão são fornecidas:
 
@@ -29,7 +29,7 @@ Três funções de easing padrão são fornecidas:
 
 A função [`poly`](easing.md#poly) pode ser usada para implementar funções quárticas, quínticas e outras funções de potência superior.
 
-### Funções adicionais
+### Funções adicionais {#additional-functions}
 
 Funções matemáticas adicionais são fornecidas pelos seguintes métodos:
 
@@ -44,13 +44,13 @@ Os seguintes auxiliares são usados para modificar outras funções de easing.
 - [`inOut`](easing.md#inout) torna qualquer função de easing simétrica
 - [`out`](easing.md#out) executa uma função de easing para trás
 
-## Exemplo
+## Exemplo {#example}
 
 <Tabs groupId="language" queryString defaultValue={constants.defaultSnackLanguage} values={constants.snackLanguages}>
 <TabItem value="javascript">
 
 ```SnackPlayer name=Easing%20Demo&ext=js
-import React, {useRef} from 'react';
+import {useRef} from 'react';
 import {
   Animated,
   Easing,
@@ -210,7 +210,7 @@ export default App;
 <TabItem value="typescript">
 
 ```SnackPlayer name=Easing%20Demo&ext=tsx
-import React, {useRef} from 'react';
+import {useRef} from 'react';
 import {
   Animated,
   Easing,
@@ -372,9 +372,9 @@ export default App;
 
 ---
 
-# Referência
+# Referência {#reference}
 
-## Métodos
+## Métodos {#methods}
 
 ### `step0()`
 
@@ -447,7 +447,7 @@ https://easings.net/#easeInCubic
 ### `poly()`
 
 ```tsx
-static poly(n: number);
+static poly(n: number): EasingFunction;
 ```
 
 Uma função de potência. A posição é igual à enésima potência do tempo decorrido.
@@ -495,7 +495,7 @@ https://easings.net/#easeInExpo
 ### `elastic()`
 
 ```tsx
-static elastic(bounciness: number);
+static elastic(bounciness?: number): EasingFunction;
 ```
 
 Uma interação elástica básica, semelhante a uma mola oscilando para frente e para trás.
@@ -509,7 +509,7 @@ https://easings.net/#easeInElastic
 ### `back()`
 
 ```tsx
-static back(s)
+static back(s?: number): EasingFunction;
 ```
 
 Use com `Animated.parallel()` para criar um efeito básico onde o objeto anima ligeiramente para trás quando a animação começa.
@@ -531,7 +531,7 @@ https://easings.net/#easeInBounce
 ### `bezier()`
 
 ```tsx
-static bezier(x1: number, y1: number, x2: number, y2: number);
+static bezier(x1: number, y1: number, x2: number, y2: number): EasingFunction;
 ```
 
 Fornece uma curva de Bézier cúbica, equivalente ao `transition-timing-function` das Transições CSS.
@@ -543,7 +543,7 @@ Uma ferramenta útil para visualizar curvas de Bézier cúbicas pode ser encontr
 ### `in()`
 
 ```tsx
-static in(easing: number);
+static in(easing: EasingFunction): EasingFunction;
 ```
 
 Executa uma função de easing para frente.
@@ -553,7 +553,7 @@ Executa uma função de easing para frente.
 ### `out()`
 
 ```tsx
-static out(easing: number);
+static out(easing: EasingFunction): EasingFunction;
 ```
 
 Executa uma função de easing para trás.
@@ -563,7 +563,17 @@ Executa uma função de easing para trás.
 ### `inOut()`
 
 ```tsx
-static inOut(easing: number);
+static inOut(easing: EasingFunction): EasingFunction;
 ```
 
 Torna qualquer função de easing simétrica. A função de easing será executada para frente durante metade da duração e depois para trás durante o restante da duração.
+
+## Definições de tipos {#type-definitions}
+
+### EasingFunction
+
+Uma função que mapeia o progresso de uma animação, `t`, para um valor suavizado. É o tipo dos valores retornados pelos métodos de `Easing` e da opção `easing` de [`Animated.timing()`](animated#timing).
+
+```tsx
+type EasingFunction = (t: number) => number;
+```

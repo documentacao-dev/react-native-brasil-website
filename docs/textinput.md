@@ -9,13 +9,13 @@ Um componente fundamental para inserir texto no aplicativo através de um teclad
 O caso de uso mais básico é colocar um `TextInput` e se inscrever nos eventos `onChangeText` para ler a entrada do usuário. Existem também outros eventos, como `onSubmitEditing` e `onFocus` que podem ser assinados. Um exemplo mínimo:
 
 ```SnackPlayer name=TextInput%20Example
-import React from 'react';
+import {useState} from 'react';
 import {StyleSheet, TextInput} from 'react-native';
 import {SafeAreaView, SafeAreaProvider} from 'react-native-safe-area-context';
 
 const TextInputExample = () => {
-  const [text, onChangeText] = React.useState('Useless Text');
-  const [number, onChangeNumber] = React.useState('');
+  const [text, onChangeText] = useState('Useless Text');
+  const [number, onChangeNumber] = useState('');
 
   return (
     <SafeAreaProvider>
@@ -51,15 +51,15 @@ export default TextInputExample;
 
 Dois métodos expostos através do elemento nativo são `.focus()` e `.blur()` que focam ou desfocam o TextInput programaticamente.
 
-Note que algumas props estão disponíveis apenas com `multiline={true/false}`. Além disso, estilos de borda que se aplicam a apenas um lado do elemento (por exemplo, `borderBottomColor`, `borderLeftWidth`, etc.) não serão aplicados se `multiline=true`. Para alcançar o mesmo efeito, você pode envolver seu `TextInput` em uma `View`:
+Note que algumas props estão disponíveis apenas com `multiline={true/false}`:
 
 ```SnackPlayer name=Multiline%20TextInput%20Example
-import React from 'react';
+import {useState} from 'react';
 import {TextInput, StyleSheet} from 'react-native';
 import {SafeAreaView, SafeAreaProvider} from 'react-native-safe-area-context';
 
 const MultilineTextInputExample = () => {
-  const [value, onChangeText] = React.useState('Useless Multiline Placeholder');
+  const [value, onChangeText] = useState('Useless Multiline Placeholder');
 
   // If you type something in the text box that is a color,
   // the background will change to that color.
@@ -190,7 +190,14 @@ Os seguintes valores funcionam apenas no iOS:
 
 Os seguintes valores funcionam apenas no Android:
 
+- `2fa-app-otp`
+- `email-otp`
+- `flight-confirmation-code`
+- `flight-number`
+- `gift-card-number`
+- `gift-card-pin`
 - `gender`
+- `loyalty-account-number`
 - `name-family`
 - `name-given`
 - `name-middle`
@@ -201,19 +208,24 @@ Os seguintes valores funcionam apenas no Android:
 - `password-new`
 - `postal-address`
 - `postal-address-country`
+- `postal-address-dependent-locality`
 - `postal-address-extended`
 - `postal-address-extended-postal-code`
 - `postal-address-locality`
 - `postal-address-region`
+- `postal-address-unit`
+- `promo-code`
 - `sms-otp`
 - `tel-country-code`
 - `tel-device`
 - `tel-national`
+- `upi-vpa`
 - `username-new`
+- `wifi-password`
 
-| Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| enum('additional-name', 'address-line1', 'address-line2', 'birthdate-day', 'birthdate-full', 'birthdate-month', 'birthdate-year', 'cc-csc', 'cc-exp', 'cc-exp-day', 'cc-exp-month', 'cc-exp-year', 'cc-number', 'country', 'current-password', 'email', 'family-name', 'given-name', 'honorific-prefix', 'honorific-suffix', 'name', 'new-password', 'off', 'one-time-code', 'postal-code', 'street-address', 'tel', 'username', 'cc-family-name', 'cc-given-name', 'cc-middle-name', 'cc-name', 'cc-type', 'nickname', 'organization', 'organization-title', 'url', 'gender', 'name-family', 'name-given', 'name-middle', 'name-middle-initial', 'name-prefix', 'name-suffix', 'password', 'password-new', 'postal-address', 'postal-address-country', 'postal-address-extended', 'postal-address-extended-postal-code', 'postal-address-locality', 'postal-address-region', 'sms-otp', 'tel-country-code', 'tel-device', 'tel-national', 'username-new') |
+| Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| enum('additional-name', 'address-line1', 'address-line2', 'birthdate-day', 'birthdate-full', 'birthdate-month', 'birthdate-year', 'cc-csc', 'cc-exp', 'cc-exp-day', 'cc-exp-month', 'cc-exp-year', 'cc-number', 'country', 'current-password', 'email', 'family-name', 'given-name', 'honorific-prefix', 'honorific-suffix', 'name', 'new-password', 'off', 'one-time-code', 'postal-code', 'street-address', 'tel', 'username', 'cc-family-name', 'cc-given-name', 'cc-middle-name', 'cc-name', 'cc-type', 'nickname', 'organization', 'organization-title', 'url', 'gender', 'name-family', 'name-given', 'name-middle', 'name-middle-initial', 'name-prefix', 'name-suffix', 'password', 'password-new', 'postal-address', 'postal-address-country', 'postal-address-extended', 'postal-address-extended-postal-code', 'postal-address-locality', 'postal-address-region', 'sms-otp', 'tel-country-code', 'tel-device', 'tel-national', 'username-new', '2fa-app-otp', 'email-otp', 'flight-confirmation-code', 'flight-number', 'gift-card-number', 'gift-card-pin', 'loyalty-account-number', 'postal-address-dependent-locality', 'postal-address-unit', 'promo-code', 'upi-vpa', 'wifi-password') |
 
 ---
 
@@ -230,20 +242,6 @@ Se `false`, desativa a correção automática. O valor padrão é `true`.
 ### `autoFocus`
 
 Se `true`, foca o input. O valor padrão é `false`.
-
-| Type |
-| ---- |
-| bool |
-
----
-
-### `blurOnSubmit`
-
-:::warning Deprecated
-Note que `submitBehavior` agora toma o lugar de `blurOnSubmit` e substituirá qualquer comportamento definido por `blurOnSubmit`. Veja [submitBehavior](textinput#submitbehavior).
-:::
-
-Se `true`, o campo de texto ficará desfocado quando enviado. O valor padrão é true para campos de linha única e false para campos multilinha. Note que para campos multilinha, definir `blurOnSubmit` como `true` significa que pressionar return desfocará o campo e disparará o evento `onSubmitEditing` em vez de inserir uma nova linha no campo.
 
 | Type |
 | ---- |
@@ -291,6 +289,88 @@ Se `true`, o menu de contexto é oculto. O valor padrão é `false`.
 
 ---
 
+### `conversationContext` <div className="label ios">iOS</div>
+
+Descreve a conversa de mensagem ou e-mail que o usuário está respondendo. O teclado do iOS usa essa informação para sugerir Smart Replies com a Apple Intelligence. Requer iOS 18.4 ou posterior. Em versões anteriores, esta prop não tem efeito.
+
+Defina antes de o teclado aparecer. Quando o app envia ou recebe uma mensagem, passe um novo objeto. Passe `null` para limpar.
+
+O campo `kind` define o tipo de conversa:
+
+- `'message'`: uma conversa de chat. Quando o usuário toca em um Smart Reply, o teclado digita a resposta no input, e `onChange` e `onChangeText` são chamados normalmente.
+- `'mail'`: uma conversa de e-mail. O teclado não digita o Smart Reply no input. Use [`onInsertInputSuggestion`](#oninsertinputsuggestion-ios) para recebê-lo, por exemplo, para escrever uma resposta mais longa.
+- `'base'`: uma conversa geral.
+
+```tsx
+<TextInput
+  conversationContext={{
+    kind: 'message',
+    threadIdentifier: 'thread-1',
+    selfIdentifiers: ['me'],
+    responsePrimaryRecipientIdentifiers: ['maya'],
+    participantNameByIdentifier: {maya: {givenName: 'Maya'}},
+    entries: [
+      {
+        entryIdentifier: 'm1',
+        senderIdentifier: 'maya',
+        primaryRecipientIdentifiers: ['me'],
+        sentDate: Date.now(),
+        text: 'How about 7:30, or should we do 8?',
+        dataKind: 'text',
+        wasSentBySelf: false,
+      },
+    ],
+  }}
+/>
+```
+
+Campos para todos os `kind`:
+
+| Name                                | Type            | Description                                                                                                                                                                                                 |
+| ----------------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| threadIdentifier                    | string          | Um ID único para a conversa. Ele permanece o mesmo durante toda a vida da conversa.                                                                                                                         |
+| selfIdentifiers                     | array of string | Os IDs do usuário do app.                                                                                                                                                                                   |
+| responsePrimaryRecipientIdentifiers | array of string | Os IDs das pessoas que recebem a resposta.                                                                                                                                                                  |
+| participantNameByIdentifier         | object          | Mapeia o ID de cada participante para um objeto de nome. Todos os campos de nome são opcionais: `namePrefix`, `givenName`, `middleName`, `familyName`, `nameSuffix`, `nickname` e `phoneticRepresentation`. |
+| entries                             | array of object | As mensagens da conversa. Veja os campos de cada entrada abaixo.                                                                                                                                            |
+
+Campos extras para `kind: 'message'`:
+
+| Name   | Type | Description                                         |
+| ------ | ---- | --------------------------------------------------- |
+| isJunk | bool | Opcional. `true` se a conversa for lixo, como spam. |
+
+Campos extras para `kind: 'mail'`:
+
+| Name                                  | Type            | Description                                                    |
+| ------------------------------------- | --------------- | -------------------------------------------------------------- |
+| responseSubject                       | string          | O assunto da resposta.                                         |
+| responseHasCustomSignature            | bool            | Opcional. `true` se a resposta tiver assinatura personalizada. |
+| responseSecondaryRecipientIdentifiers | array of string | Os IDs dos destinatários de CC e BCC da resposta.              |
+
+Campos de cada entrada:
+
+| Name                                  | Type                                                                   | Description                                                                                                                                           |
+| ------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| entryIdentifier                       | string                                                                 | Um ID único para a entrada.                                                                                                                           |
+| senderIdentifier                      | string                                                                 | O ID do remetente.                                                                                                                                    |
+| primaryRecipientIdentifiers           | array of string                                                        | Os IDs dos destinatários.                                                                                                                             |
+| sentDate                              | number                                                                 | Quando a entrada foi enviada, como timestamp Unix em milissegundos, por exemplo `Date.now()`. Uma entrada sem número válido é ignorada, com um aviso. |
+| text                                  | string                                                                 | O texto da entrada.                                                                                                                                   |
+| replyThreadIdentifier                 | string                                                                 | Opcional. O `entryIdentifier` da entrada à qual esta responde.                                                                                        |
+| dataKind                              | enum('text', 'attachment', 'other')                                    | Apenas para `kind: 'message'`. O tipo de conteúdo da entrada.                                                                                         |
+| wasSentBySelf                         | bool                                                                   | Apenas para `kind: 'message'`. `true` se o usuário do app enviou a entrada.                                                                           |
+| kind                                  | enum('none', 'personal', 'promotion', 'social', 'transaction', 'news') | Apenas para `kind: 'mail'`. A categoria do e-mail.                                                                                                    |
+| responseSecondaryRecipientIdentifiers | array of string                                                        | Apenas para `kind: 'mail'`. Os IDs dos destinatários de CC e BCC da entrada.                                                                          |
+
+O teclado nem sempre mostra Smart Replies. Por exemplo, em uma conversa de chat, o input precisa estar vazio e a última entrada precisa ser de outra pessoa. Veja o guia da Apple [Adopting Smart Reply in your messaging or email app](https://developer.apple.com/documentation/uikit/adopting-smart-reply-in-your-messaging-or-email-app) para a lista completa.
+
+| Type           |
+| -------------- |
+| object, `null` |
+
+---
+
 ### `dataDetectorTypes` <div className="label ios">iOS</div>
 
 Determina os tipos de dados convertidos em URLs clicáveis no input de texto. Válido apenas se `multiline={true}` e `editable={false}`. Por padrão, nenhum tipo de dado é detectado.
@@ -303,12 +383,15 @@ Valores possíveis para `dataDetectorTypes` são:
 - `'link'`
 - `'address'`
 - `'calendarEvent'`
+- `'trackingNumber'`
+- `'flightNumber'`
+- `'lookupSuggestion'`
 - `'none'`
 - `'all'`
 
-| Type                                                                                                                                                     |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| enum('phoneNumber', 'link', 'address', 'calendarEvent', 'none', 'all'), ,array of enum('phoneNumber', 'link', 'address', 'calendarEvent', 'none', 'all') |
+| Type                                                                                                                                                                                                                                                                 |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| enum('phoneNumber', 'link', 'address', 'calendarEvent', 'trackingNumber', 'flightNumber', 'lookupSuggestion', 'none', 'all'), ,array of enum('phoneNumber', 'link', 'address', 'calendarEvent', 'trackingNumber', 'flightNumber', 'lookupSuggestion', 'none', 'all') |
 
 ---
 
@@ -518,6 +601,7 @@ _iOS Only_
 Os seguintes valores funcionam apenas no iOS:
 
 - `ascii-capable`
+- `ascii-capable-number-pad`
 - `numbers-and-punctuation`
 - `name-phone-pad`
 - `twitter`
@@ -529,9 +613,141 @@ Os seguintes valores funcionam apenas no Android:
 
 - `visible-password`
 
-| Type                                                                                                                                                                                                    |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| enum('default', 'email-address', 'numeric', 'phone-pad', 'ascii-capable', 'numbers-and-punctuation', 'url', 'number-pad', 'name-phone-pad', 'decimal-pad', 'twitter', 'web-search', 'visible-password') |
+| Type                                                                                                                                                                                                                                |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| enum('default', 'email-address', 'numeric', 'phone-pad', 'ascii-capable', 'ascii-capable-number-pad', 'numbers-and-punctuation', 'url', 'number-pad', 'name-phone-pad', 'decimal-pad', 'twitter', 'web-search', 'visible-password') |
+
+#### Exemplo {#example}
+
+```SnackPlayer name=TextInput%20keyboardType&supportedPlatforms=ios,android&ext=tsx
+import {useRef, useState, type ComponentRef} from 'react';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  useColorScheme,
+  type TextInputProps,
+} from 'react-native';
+import {SafeAreaView, SafeAreaProvider} from 'react-native-safe-area-context';
+
+type KeyboardType = NonNullable<TextInputProps['keyboardType']>;
+
+const KEYBOARD_TYPES: {value: KeyboardType; platform?: 'iOS' | 'Android'}[] = [
+  {value: 'default'},
+  {value: 'number-pad'},
+  {value: 'decimal-pad'},
+  {value: 'numeric'},
+  {value: 'email-address'},
+  {value: 'phone-pad'},
+  {value: 'url'},
+  {value: 'ascii-capable', platform: 'iOS'},
+  {value: 'ascii-capable-number-pad', platform: 'iOS'},
+  {value: 'numbers-and-punctuation', platform: 'iOS'},
+  {value: 'name-phone-pad', platform: 'iOS'},
+  {value: 'twitter', platform: 'iOS'},
+  {value: 'web-search', platform: 'iOS'},
+  {value: 'visible-password', platform: 'Android'},
+];
+
+const App = () => {
+  const [keyboardType, setKeyboardType] = useState<KeyboardType>('default');
+  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const isDark = useColorScheme() === 'dark';
+  const textColor = isDark ? 'white' : 'black';
+
+  const select = (value: KeyboardType) => {
+    setKeyboardType(value);
+    // Keep the keyboard open while switching between values.
+    inputRef.current?.focus();
+  };
+
+  return (
+    <SafeAreaProvider>
+      <SafeAreaView
+        style={[
+          styles.container,
+          {backgroundColor: isDark ? 'black' : 'white'},
+        ]}>
+        <Text style={[styles.current, {color: textColor}]}>
+          keyboardType="{keyboardType}"
+        </Text>
+        <TextInput
+          ref={inputRef}
+          style={[styles.input, {color: textColor}]}
+          placeholder="Tap here to open the keyboard"
+          placeholderTextColor="gray"
+          autoCapitalize="none"
+          autoCorrect={false}
+          keyboardType={keyboardType}
+        />
+        <View style={styles.row}>
+          {KEYBOARD_TYPES.map(({value, platform}) => (
+            <Pressable
+              key={value}
+              onPress={() => select(value)}
+              style={[
+                styles.button,
+                keyboardType === value && styles.selected,
+              ]}>
+              <Text
+                style={
+                  keyboardType === value
+                    ? styles.selectedText
+                    : {color: textColor}
+                }>
+                {value}
+                {platform ? ` (${platform})` : ''}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+      </SafeAreaView>
+    </SafeAreaProvider>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 12,
+  },
+  row: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginVertical: 8,
+  },
+  button: {
+    borderWidth: 1,
+    borderColor: 'gray',
+    borderRadius: 8,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+  },
+  selected: {
+    backgroundColor: 'dodgerblue',
+    borderColor: 'dodgerblue',
+  },
+  selectedText: {
+    color: 'white',
+  },
+  current: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginVertical: 8,
+  },
+  input: {
+    height: 40,
+    borderWidth: 1,
+    borderColor: 'gray',
+    padding: 10,
+  },
+});
+
+export default App;
+```
 
 ---
 
@@ -663,6 +879,16 @@ Callback que é chamado quando o input de texto termina.
 
 ---
 
+### `onPress`
+
+Chamado quando um gesto de toque simples é detectado.
+
+| Type                                                   |
+| ------------------------------------------------------ |
+| `md ({nativeEvent: [PressEvent](pressevent)}) => void` |
+
+---
+
 ### `onPressIn`
 
 Callback que é chamado quando um toque é iniciado.
@@ -690,6 +916,33 @@ Callback que é chamado quando o input de texto é focado.
 | Type                                                     |
 | -------------------------------------------------------- |
 | `md ({nativeEvent: [TargetEvent](targetevent)}) => void` |
+
+---
+
+### `onInsertInputSuggestion` <div className="label ios">iOS</div>
+
+Callback chamado quando o usuário toca em uma sugestão do teclado que o app precisa tratar. Requer iOS 18.4 ou posterior.
+
+`nativeEvent.kind` indica o tipo da sugestão:
+
+- `'smartReply'`: um Smart Reply para um [`conversationContext`](#conversationcontext-ios) com `kind: 'mail'`. `nativeEvent.smartReply` contém o texto do Smart Reply. O teclado não o digita no input, então, se esta prop não estiver definida, nada acontece quando o usuário toca em um Smart Reply de e-mail. Smart Replies com `kind: 'message'` são digitados no input e não chamam este callback.
+- `'photoSearch'` (iOS 27 ou posterior): o teclado encontrou um pedido de fotos, por exemplo, quando a última entrada da conversa pede fotos. `whoValues`, `whatValues`, `whereValues` e `whenValues` contêm as pessoas, os assuntos, os lugares e os horários a pesquisar. Para "fotos de Paris no verão passado", `whereValues` é `['Paris']` e `whenValues` é `['last summer']`.
+- `'base'`: outro tipo de sugestão.
+
+```tsx
+<TextInput
+  conversationContext={mailContext}
+  onInsertInputSuggestion={({nativeEvent}) => {
+    if (nativeEvent.kind === 'smartReply') {
+      setDraft(nativeEvent.smartReply);
+    }
+  }}
+/>
+```
+
+| Type                                                                                           |
+| ---------------------------------------------------------------------------------------------- |
+| (`{nativeEvent: {kind, smartReply, whoValues, whatValues, whereValues, whenValues} }`) => void |
 
 ---
 
@@ -820,6 +1073,140 @@ Os seguintes valores funcionam apenas no iOS:
 | Type                                                                                                                              |
 | --------------------------------------------------------------------------------------------------------------------------------- |
 | enum('done', 'go', 'next', 'search', 'send', 'none', 'previous', 'default', 'emergency-call', 'google', 'join', 'route', 'yahoo') |
+
+#### Exemplo {#example-1}
+
+```SnackPlayer name=TextInput%20returnKeyType&supportedPlatforms=ios,android&ext=tsx
+import {useRef, useState, type ComponentRef} from 'react';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  useColorScheme,
+  type TextInputProps,
+} from 'react-native';
+import {SafeAreaView, SafeAreaProvider} from 'react-native-safe-area-context';
+
+type ReturnKeyType = NonNullable<TextInputProps['returnKeyType']>;
+
+const RETURN_KEY_TYPES: {
+  value: ReturnKeyType;
+  platform?: 'iOS' | 'Android';
+}[] = [
+  {value: 'done'},
+  {value: 'go'},
+  {value: 'next'},
+  {value: 'search'},
+  {value: 'send'},
+  {value: 'none', platform: 'Android'},
+  {value: 'previous', platform: 'Android'},
+  {value: 'default', platform: 'iOS'},
+  {value: 'emergency-call', platform: 'iOS'},
+  {value: 'google', platform: 'iOS'},
+  {value: 'join', platform: 'iOS'},
+  {value: 'route', platform: 'iOS'},
+  {value: 'yahoo', platform: 'iOS'},
+];
+
+const App = () => {
+  const [returnKeyType, setReturnKeyType] = useState<ReturnKeyType>('done');
+  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const isDark = useColorScheme() === 'dark';
+  const textColor = isDark ? 'white' : 'black';
+
+  const select = (value: ReturnKeyType) => {
+    setReturnKeyType(value);
+    // Keep the keyboard open while switching between values.
+    inputRef.current?.focus();
+  };
+
+  return (
+    <SafeAreaProvider>
+      <SafeAreaView
+        style={[
+          styles.container,
+          {backgroundColor: isDark ? 'black' : 'white'},
+        ]}>
+        <Text style={[styles.current, {color: textColor}]}>
+          returnKeyType="{returnKeyType}"
+        </Text>
+        <TextInput
+          ref={inputRef}
+          style={[styles.input, {color: textColor}]}
+          placeholder="Tap here to open the keyboard"
+          placeholderTextColor="gray"
+          autoCapitalize="none"
+          autoCorrect={false}
+          returnKeyType={returnKeyType}
+        />
+        <View style={styles.row}>
+          {RETURN_KEY_TYPES.map(({value, platform}) => (
+            <Pressable
+              key={value}
+              onPress={() => select(value)}
+              style={[
+                styles.button,
+                returnKeyType === value && styles.selected,
+              ]}>
+              <Text
+                style={
+                  returnKeyType === value
+                    ? styles.selectedText
+                    : {color: textColor}
+                }>
+                {value}
+                {platform ? ` (${platform})` : ''}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+      </SafeAreaView>
+    </SafeAreaProvider>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 12,
+  },
+  row: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginVertical: 8,
+  },
+  button: {
+    borderWidth: 1,
+    borderColor: 'gray',
+    borderRadius: 8,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+  },
+  selected: {
+    backgroundColor: 'dodgerblue',
+    borderColor: 'dodgerblue',
+  },
+  selectedText: {
+    color: 'white',
+  },
+  current: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginVertical: 8,
+  },
+  input: {
+    height: 40,
+    borderWidth: 1,
+    borderColor: 'gray',
+    padding: 10,
+  },
+});
+
+export default App;
+```
 
 ### `rejectResponderTermination` <div className="label ios">iOS</div>
 
@@ -958,17 +1345,36 @@ Para inputs de linha única e multilinha:
 
 ### `textAlign`
 
-Alinha o texto do input para os lados esquerdo, centro ou direito do campo de input.
+Alinha o texto do input. Os valores `start` e `end` alinham o texto à borda inicial ou final, de acordo com a direção do layout. Diferente de `left` e `right`, esses valores se adaptam a layouts da direita para a esquerda.
 
 Valores possíveis para `textAlign` são:
 
 - `left`
 - `center`
 - `right`
+- `start`
+- `end`
 
-| Type                            |
-| ------------------------------- |
-| enum('left', 'center', 'right') |
+| Type                                            |
+| ----------------------------------------------- |
+| enum('left', 'center', 'right', 'start', 'end') |
+
+---
+
+### `textAlignVertical` <div className="label android">Android</div>
+
+Alinha o texto de entrada no topo, no centro ou na base do campo. O valor padrão é `auto`.
+
+Os valores possíveis para `textAlignVertical` são:
+
+- `auto`
+- `top`
+- `bottom`
+- `center`
+
+| Type                                    |
+| --------------------------------------- |
+| enum('auto', 'top', 'bottom', 'center') |
 
 ---
 
@@ -998,6 +1404,8 @@ Valores possíveis para `textContentType` são:
 - `birthdateDay` (iOS 17+)
 - `birthdateMonth` (iOS 17+)
 - `birthdateYear` (iOS 17+)
+- `cellularEID` (iOS 17.4+)
+- `cellularIMEI` (iOS 17.4+)
 - `countryName`
 - `creditCardExpiration` (iOS 17+)
 - `creditCardExpirationMonth` (iOS 17+)
@@ -1009,8 +1417,10 @@ Valores possíveis para `textContentType` são:
 - `creditCardNumber`
 - `creditCardSecurityCode` (iOS 17+)
 - `creditCardType` (iOS 17+)
+- `dateTime`
 - `emailAddress`
 - `familyName`
+- `flightNumber`
 - `fullStreetAddress`
 - `givenName`
 - `jobTitle`
@@ -1025,6 +1435,7 @@ Valores possíveis para `textContentType` são:
 - `organizationName`
 - `password`
 - `postalCode`
+- `shipmentTrackingNumber`
 - `streetAddressLine1`
 - `streetAddressLine2`
 - `sublocality`
@@ -1032,9 +1443,9 @@ Valores possíveis para `textContentType` são:
 - `URL`
 - `username`
 
-| Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| enum('none', 'addressCity', 'addressCityAndState', 'addressState', 'birthdate', 'birthdateDay', 'birthdateMonth', 'birthdateYear', 'countryName', 'creditCardExpiration', 'creditCardExpirationMonth', 'creditCardExpirationYear', 'creditCardFamilyName', 'creditCardGivenName', 'creditCardMiddleName', 'creditCardName', 'creditCardNumber', 'creditCardSecurityCode', 'creditCardType', 'emailAddress', 'familyName', 'fullStreetAddress', 'givenName', 'jobTitle', 'location', 'middleName', 'name', 'namePrefix', 'nameSuffix', 'newPassword', 'nickname', 'oneTimeCode', 'organizationName', 'password', 'postalCode', 'streetAddressLine1', 'streetAddressLine2', 'sublocality', 'telephoneNumber', 'URL', 'username') |
+| Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| enum('none', 'addressCity', 'addressCityAndState', 'addressState', 'birthdate', 'birthdateDay', 'birthdateMonth', 'birthdateYear', 'cellularEID', 'cellularIMEI', 'countryName', 'creditCardExpiration', 'creditCardExpirationMonth', 'creditCardExpirationYear', 'creditCardFamilyName', 'creditCardGivenName', 'creditCardMiddleName', 'creditCardName', 'creditCardNumber', 'creditCardSecurityCode', 'creditCardType', 'dateTime', 'emailAddress', 'familyName', 'flightNumber', 'fullStreetAddress', 'givenName', 'jobTitle', 'location', 'middleName', 'name', 'namePrefix', 'nameSuffix', 'newPassword', 'nickname', 'oneTimeCode', 'organizationName', 'password', 'postalCode', 'shipmentTrackingNumber', 'streetAddressLine1', 'streetAddressLine2', 'sublocality', 'telephoneNumber', 'URL', 'username') |
 
 ---
 
@@ -1142,6 +1553,6 @@ Retorna `true` se o input estiver atualmente focado; `false` caso contrário.
 
 # Known issues
 
-- [react-native#19096](https://github.com/facebook/react-native/issues/19096): Não suporta o `onKeyPreIme` do Android.
-- [react-native#19366](https://github.com/facebook/react-native/issues/19366): Chamar .focus() após fechar o teclado do Android via botão voltar não abre o teclado novamente.
-- [react-native#26799](https://github.com/facebook/react-native/issues/26799): Não suporta `secureTextEntry` do Android quando `keyboardType="email-address"` ou `keyboardType="phone-pad"`.
+- [react-native#19096](https://github.com/react/react-native/issues/19096): Não suporta o `onKeyPreIme` do Android.
+- [react-native#19366](https://github.com/react/react-native/issues/19366): Chamar .focus() após fechar o teclado do Android via botão voltar não abre o teclado novamente.
+- [react-native#26799](https://github.com/react/react-native/issues/26799): Não suporta `secureTextEntry` do Android quando `keyboardType="email-address"` ou `keyboardType="phone-pad"`.

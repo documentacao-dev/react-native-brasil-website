@@ -14,7 +14,7 @@ A reunião mensal do React Native continua! Vamos ver o que nossas equipes estã
 ### Callstack
 
 - Temos trabalhado no CI do React Native. Mais importante, migramos do Travis para o Circle, deixando o React Native com um único pipeline de CI unificado.
-- Organizamos [Hacktoberfest - edição React Native](https://blog.callstack.io/announcing-hacktoberfest-7313ea5ccf4f) onde, junto com os participantes, tentamos enviar muitos pull requests para projetos open source.
+- Organizamos [Hacktoberfest - edição React Native](https://www.callstack.com/blog/callstack-hacktoberfest) onde, junto com os participantes, tentamos enviar muitos pull requests para projetos open source.
 - Continuamos trabalhando no [Haul](https://github.com/callstack/haul). No mês passado, enviamos dois novos lançamentos, incluindo suporte ao webpack 3. Planejamos adicionar suporte ao [CRNA](https://github.com/react-community/create-react-native-app) e [Expo](https://github.com/expo/expo), bem como trabalhar em melhor HMR. Nosso roadmap é público no rastreador de issues. Se você gostaria de sugerir melhorias ou dar feedback, nos avise!
 
 ### Expo
@@ -43,7 +43,7 @@ A reunião mensal do React Native continua! Vamos ver o que nossas equipes estã
       - border(Left|Right)Width → border(Start|End)Width
       - border(Left|Right)Color → border(Start|End)Color
   - O significado de "left" e "right" foi trocado em RTL para estilos de position, margin, padding e border. Dentro de alguns meses, vamos remover esse comportamento e fazer "left" sempre significar "left", e "right" sempre significar "right". As breaking changes estão ocultas sob uma flag. Use `I18nManager.swapLeftAndRightInRTL(false)` em seus componentes React Native para optar por elas.
-- Trabalhando em tipagem [Flow](https://github.com/facebook/flow) de nossos módulos nativos internos e usando-os para gerar interfaces em Java e protocolos em ObjC que as implementações nativas devem implementar. Esperamos que esta codegen se torne open source no próximo ano, no mais cedo.
+- Trabalhando em tipagem [Flow](https://github.com/meta/flow) de nossos módulos nativos internos e usando-os para gerar interfaces em Java e protocolos em ObjC que as implementações nativas devem implementar. Esperamos que esta codegen se torne open source no próximo ano, no mais cedo.
 
 ### Infinite Red
 
@@ -56,6 +56,6 @@ A reunião mensal do React Native continua! Vamos ver o que nossas equipes estã
 - [Shoutem UI](https://github.com/shoutem/ui) recebeu algumas melhorias de componentes e correções de bugs. Também verificamos compatibilidade com as versões mais recentes do React Native.
 - A plataforma Shoutem recebeu algumas atualizações notáveis, novas integrações estão disponíveis como parte do [projeto de extensões open-source](https://github.com/shoutem/extensions). Estamos realmente animados em ver desenvolvimento ativo em extensões Shoutem de outros desenvolvedores. Ativamente contatamos e oferecemos conselhos e orientação sobre suas extensões.
 
-## Próxima sessão
+## Próxima sessão {#next-session}
 
 A próxima sessão está agendada para quarta-feira, 6 de dezembro de 2017. Sinta-se à vontade para me contatar [no Twitter](https://twitter.com/TomislavTenodi) se você tiver alguma sugestão sobre como devemos melhorar o resultado da reunião.

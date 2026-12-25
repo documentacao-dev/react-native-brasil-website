@@ -16,14 +16,20 @@ Não modifique o valor animado diretamente. Você pode usar o [`useRef` Hook](ht
 
 O exemplo a seguir contém uma `View` que irá aparecer e desaparecer gradualmente com base no valor animado `fadeAnim`
 
-```SnackPlayer name=Animated%20Example
-import React, {useRef} from 'react';
+```SnackPlayer name=Animated%20Example&supportedPlatforms=ios,android
 import {SafeAreaView, SafeAreaProvider} from 'react-native-safe-area-context';
-import {Animated, Text, View, StyleSheet, Button} from 'react-native';
+import {
+  Animated,
+  Text,
+  View,
+  StyleSheet,
+  Button,
+  useAnimatedValue,
+} from 'react-native';
 
 const App = () => {
   // fadeAnim will be used as the value for opacity. Initial Value: 0
-  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const fadeAnim = useAnimatedValue(0);
 
   const fadeIn = () => {
     // Will change fadeAnim value to 1 in 5 seconds
@@ -187,7 +193,8 @@ Por exemplo, ao trabalhar com gestos de rolagem horizontal, você faria o seguin
           x: scrollX
         }
       }
-    }]
+    }],
+    {useNativeEvent: true}
  )}
 ```
 
@@ -211,7 +218,7 @@ Config é um objeto que pode ter as seguintes opções:
 
 - `velocity`: Velocidade inicial. Obrigatório.
 - `deceleration`: Taxa de decaimento. Padrão 0.997.
-- `isInteraction`: Se esta animação cria ou não um "interaction handle" no `InteractionManager`. Padrão true.
+- `isInteraction`: Se esta animação cria ou não um "interaction handle". Padrão true.
 - `useNativeDriver`: Usa o native driver quando true. Obrigatório.
 
 ---
@@ -229,7 +236,7 @@ Config é um objeto que pode ter as seguintes opções:
 - `duration`: Duração da animação (milissegundos). Padrão 500.
 - `easing`: Função de easing para definir a curva. Padrão é `Easing.inOut(Easing.ease)`.
 - `delay`: Iniciar a animação após o atraso (milissegundos). Padrão 0.
-- `isInteraction`: Se esta animação cria ou não um "interaction handle" no `InteractionManager`. Padrão true.
+- `isInteraction`: Se esta animação cria ou não um "interaction handle". Padrão true.
 - `useNativeDriver`: Usa o native driver quando true. Obrigatório.
 
 ---
@@ -246,7 +253,7 @@ Config é um objeto que pode ter as seguintes opções.
 
 Observe que você pode definir apenas uma das opções bounciness/speed, tension/friction, ou stiffness/damping/mass, mas não mais de uma:
 
-As opções friction/tension ou bounciness/speed correspondem ao modelo de mola em [`Facebook Pop`](https://github.com/facebook/pop), [Rebound](https://github.com/facebookarchive/rebound), e [Origami](https://origami.design/).
+As opções friction/tension ou bounciness/speed correspondem ao modelo de mola em [`Facebook Pop`](https://github.com/facebookarchive/pop), [Rebound](https://github.com/facebookarchive/rebound), e [Origami](https://origami.design/).
 
 - `friction`: Controla "bounciness"/overshoot. Padrão 7.
 - `tension`: Controla velocidade. Padrão 40.
@@ -266,7 +273,7 @@ Outras opções de configuração são as seguintes:
 - `restDisplacementThreshold`: O limiar de deslocamento do repouso abaixo do qual a mola deve ser considerada em repouso. Padrão 0.001.
 - `restSpeedThreshold`: A velocidade na qual a mola deve ser considerada em repouso em pixels por segundo. Padrão 0.001.
 - `delay`: Iniciar a animação após o atraso (milissegundos). Padrão 0.
-- `isInteraction`: Se esta animação cria ou não um "interaction handle" no `InteractionManager`. Padrão true.
+- `isInteraction`: Se esta animação cria ou não um "interaction handle". Padrão true.
 - `useNativeDriver`: Usa o native driver quando true. Obrigatório.
 
 ---
@@ -462,8 +469,8 @@ As animações são iniciadas chamando start() em sua animação. start() recebe
 
 **Parameters:**
 
-| Name     | Type                                    | Required | Description                                                                                                                                                                    |
-| -------- | --------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Name     | Type                                    | Required | Description                                                                                                                                                      |
+| -------- | --------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | callback | `(result: {finished: boolean}) => void` | No       | Função que será chamada após a animação terminar de executar normalmente ou quando a animação terminar porque stop() foi chamado nela antes que pudesse terminar |
 
 Exemplo de start com callback:
@@ -512,7 +519,7 @@ Você pode ler mais sobre a API `Animated.ValueXY` na [página](animatedvaluexy)
 
 ---
 
-### `Interpolation`
+### `Interpolation` {#interpolation-1}
 
 Exportado para usar o tipo Interpolation em flow.
 
@@ -533,3 +540,119 @@ Torna qualquer componente React animável. Usado para criar `Animated.View`, etc
 ### `attachNativeEvent`
 
 API imperativa para anexar um valor animado a um evento em uma view. Prefira usar `Animated.event` com `useNativeDriver: true` se possível.
+
+---
+
+## Hooks
+
+Estes hooks criam um valor animado uma única vez e retornam a mesma instância em cada renderização, então você não precisa de `useRef` ou `useMemo`.
+
+### `useAnimatedColor()`
+
+```tsx
+useAnimatedColor(
+  initialValue?: ColorValue | RgbaAnimatedValue | RgbaValue | null,
+  config?: {useNativeDriver: boolean},
+): Animated.Color;
+```
+
+Retorna um `Animated.Color`, um valor que pode ser animado para outro `Animated.Color` com [`timing()`](animated#timing) ou [`spring()`](animated#spring) e usado em props de estilo de cor. `initialValue` é um [`InputValue`](#inputvalue): uma cor (como `'#ff0000'` ou `'rgba(0, 0, 0, 0.5)'`) ou um objeto com os valores `r`, `g`, `b` e `a`.
+
+```tsx
+const backgroundColor = useAnimatedColor('#ffffff');
+
+Animated.timing(backgroundColor, {
+  toValue: new Animated.Color('#000000'),
+  duration: 300,
+  useNativeDriver: false,
+}).start();
+```
+
+---
+
+### `useAnimatedValue()`
+
+```tsx
+useAnimatedValue(initialValue: number, config?: AnimatedConfig): Animated.Value;
+```
+
+Retorna um [`Animated.Value`](animatedvalue) inicializado com `initialValue`.
+
+```tsx
+const opacity = useAnimatedValue(0);
+```
+
+---
+
+### `useAnimatedValueXY()`
+
+```tsx
+useAnimatedValueXY(
+  initialValue: {x: number, y: number},
+  config?: AnimatedConfig,
+): Animated.ValueXY;
+```
+
+Retorna um [`Animated.ValueXY`](animatedvaluexy) inicializado com `initialValue`.
+
+```tsx
+const position = useAnimatedValueXY({x: 0, y: 0});
+```
+
+---
+
+## Type Definitions
+
+### InputValue
+
+O tipo de `initialValue` recebido por [`useAnimatedColor()`](#useanimatedcolor) e pelo construtor de `Animated.Color`. É uma [cor](colors), um objeto com os números `r`, `g`, `b` e `a`, um objeto com os valores animados `r`, `g`, `b` e `a`, ou `null`/`undefined`.
+
+**Exemplo:**
+
+```tsx
+// A color
+useAnimatedColor('rgba(255, 0, 0, 0.5)');
+
+// An RgbaValue
+useAnimatedColor({r: 255, g: 0, b: 0, a: 1});
+
+// An RgbaAnimatedValue
+useAnimatedColor({
+  r: new Animated.Value(255),
+  g: new Animated.Value(0),
+  b: new Animated.Value(0),
+  a: new Animated.Value(1),
+});
+```
+
+**Valores:**
+
+#### `ColorValue`
+
+Qualquer referência de [cor](colors), como uma string de cor (`'#ff0000'`, `'rgba(0, 0, 0, 0.5)'`), um valor [`PlatformColor`](platformcolor) ou [`DynamicColorIOS`](dynamiccolorios).
+
+#### `RgbaValue`
+
+Um objeto com os canais vermelho, verde, azul e alfa de uma cor. Todas as chaves são obrigatórias.
+
+| Key | Type   | Optional |
+| --- | ------ | -------- |
+| `r` | number | No       |
+| `g` | number | No       |
+| `b` | number | No       |
+| `a` | number | No       |
+
+#### `RgbaAnimatedValue`
+
+Um objeto com os canais vermelho, verde, azul e alfa de uma cor, cada um sendo um [`Animated.Value`](animatedvalue). Todas as chaves são obrigatórias.
+
+| Key | Type                            | Optional |
+| --- | ------------------------------- | -------- |
+| `r` | [Animated.Value](animatedvalue) | No       |
+| `g` | [Animated.Value](animatedvalue) | No       |
+| `b` | [Animated.Value](animatedvalue) | No       |
+| `a` | [Animated.Value](animatedvalue) | No       |
+
+#### `null` and `undefined`
+
+Quando nenhum valor é informado, a cor assume preto opaco (`{r: 0, g: 0, b: 0, a: 1}`).

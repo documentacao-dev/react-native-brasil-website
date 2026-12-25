@@ -232,7 +232,7 @@ We now need to add some native code in order to start the React Native runtime a
 
 ### Requirements
 
-React Native intialization is now unbound to any specific part of an iOS app.
+React Native initialization is now unbound to any specific part of an iOS app.
 
 React Native can be initialized using a class called `RCTReactNativeFactory`, that takes care of handling the React Native lifecycle for you.
 
@@ -438,7 +438,7 @@ class ViewController: UIViewController {
 </TabItem>
 </Tabs>
 
-Make sure to disable the Sandbox scripting. To achieve this, in Xcode, click on your app, then on build settings. Filter for script and set the `User Script Sandboxing` to `NO`. This step is needed to properly switch between the Debug and Release version of the [Hermes engine](https://github.com/facebook/hermes/blob/main/README.md) that we ship with React Native.
+Make sure to disable the Sandbox scripting. To achieve this, in Xcode, click on your app, then on build settings. Filter for script and set the `User Script Sandboxing` to `NO`. This step is needed to properly switch between the Debug and Release version of the [Hermes engine](https://github.com/meta/hermes/blob/main/README.md) that we ship with React Native.
 
 ![Disable Sandboxing](/docs/assets/disable-sandboxing.png)
 

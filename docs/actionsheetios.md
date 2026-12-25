@@ -4,12 +4,12 @@ id: actionsheetios
 title: ActionSheetIOS
 ---
 
-Exibe o componente nativo do iOS [Action Sheet](https://developer.apple.com/design/human-interface-guidelines/ios/views/action-sheets/).
+Exibe o componente nativo do iOS [Action Sheet](https://developer.apple.com/design/human-interface-guidelines/action-sheets).
 
-## Exemplo
+## Exemplo {#example}
 
 ```SnackPlayer name=ActionSheetIOS%20Example&supportedPlatforms=ios
-import React, {useState} from 'react';
+import {useState} from 'react';
 import {ActionSheetIOS, Button, StyleSheet, Text} from 'react-native';
 import {SafeAreaView, SafeAreaProvider} from 'react-native-safe-area-context';
 
@@ -59,9 +59,9 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
-# Referência
+# Referência {#reference}
 
-## Métodos
+## Métodos {#methods}
 
 ### `showActionSheetWithOptions()`
 
@@ -72,18 +72,7 @@ static showActionSheetWithOptions: (
 );
 ```
 
-Exibe um action sheet do iOS. O objeto `options` deve conter uma ou mais das seguintes propriedades:
-
-- `options` (array de strings) - uma lista de títulos de botões (obrigatório)
-- `cancelButtonIndex` (int) - índice do botão de cancelamento em `options`
-- `cancelButtonTintColor` (string) - a [cor](colors) usada para alterar a cor do texto do botão de cancelamento
-- `destructiveButtonIndex` (int ou array de ints) - índices dos botões destrutivos em `options`
-- `title` (string) - um título para mostrar acima do action sheet
-- `message` (string) - uma mensagem para mostrar abaixo do título
-- `anchor` (number) - o nó ao qual o action sheet deve ser ancorado (usado para iPad)
-- `tintColor` (string) - a [cor](colors) usada para títulos de botões não destrutivos
-- `disabledButtonIndices` (array de numbers) - uma lista de índices de botões que devem ser desabilitados
-- `userInterfaceStyle` (string) - o estilo de interface usado para o action sheet, pode ser definido como `light` ou `dark`, caso contrário o estilo padrão do sistema será usado
+Exibe um action sheet do iOS. O objeto `options` é um [`ActionSheetIOSOptions`](actionsheetios#actionsheetiosoptions).
 
 A função 'callback' recebe um parâmetro, o índice baseado em zero do item selecionado.
 
@@ -143,3 +132,27 @@ A função 'successCallback' recebe dois parâmetros:
 
 - um valor booleano indicando sucesso ou falha
 - uma string que, em caso de sucesso, indica o método de compartilhamento
+
+## Definições de tipos {#type-definitions}
+
+### ActionSheetIOSOptions
+
+| Type   |
+| ------ |
+| object |
+
+**Propriedades:**
+
+| Name                                                         | Type                       | Description                                                                                |
+| ------------------------------------------------------------ | -------------------------- | ------------------------------------------------------------------------------------------ |
+| options <div className="label basic required">Required</div> | array of strings           | Uma lista de títulos de botões.                                                            |
+| title                                                        | string                     | Um título para mostrar acima do action sheet.                                              |
+| message                                                      | string                     | Uma mensagem para mostrar abaixo do título.                                                |
+| destructiveButtonIndex                                       | number or array of numbers | Índices dos botões destrutivos em `options`.                                               |
+| cancelButtonIndex                                            | number                     | Índice do botão de cancelamento em `options`.                                              |
+| anchor                                                       | number                     | O nó ao qual o action sheet deve ser ancorado (usado para iPad).                           |
+| tintColor                                                    | [color](colors)            | A cor usada para os títulos dos botões não destrutivos.                                    |
+| cancelButtonTintColor                                        | [color](colors)            | A cor usada para o texto do botão de cancelamento.                                         |
+| disabledButtonTintColor                                      | [color](colors)            | A cor usada para o texto dos botões desabilitados.                                         |
+| userInterfaceStyle                                           | string                     | O estilo de interface usado para o action sheet, pode ser definido como `light` ou `dark`. |
+| disabledButtonIndices                                        | array of numbers           | Uma lista de índices dos botões que devem ser desabilitados.                               |

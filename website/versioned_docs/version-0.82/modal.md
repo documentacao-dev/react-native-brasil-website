@@ -8,7 +8,7 @@ The Modal component is a basic way to present content above an enclosing view.
 ## Example
 
 ```SnackPlayer name=Modal&supportedPlatforms=android,ios
-import React, {useState} from 'react';
+import {useState} from 'react';
 import {Alert, Modal, StyleSheet, Text, Pressable, View} from 'react-native';
 import {SafeAreaView, SafeAreaProvider} from 'react-native-safe-area-context';
 
@@ -106,7 +106,7 @@ Inherits [View Props](view.md#props).
 
 ### `animated`
 
-:::warning Deprecated
+:::warning[Deprecated]
 Use the [`animationType`](modal.md#animationtype) prop instead.
 :::
 
@@ -198,7 +198,7 @@ A ref setter that will be assigned an [element node](element-nodes) when mounted
 ### `onRequestClose`
 
 The `onRequestClose` callback is called when the user taps the hardware back button on Android or the menu button on Apple TV. Because of this required prop, be aware that `BackHandler` events will not be emitted as long as the modal is open.
-On iOS, this callback is called when a Modal is being dismissed using a drag gesture when `presentationStyle` is `pageSheet or formSheet`. When `allowSwipeDismissal` is enabled this callback will be called after dismissing the modal.
+On iOS, this callback is called when a Modal is being dismissed using a drag gesture when `presentationStyle` is `pageSheet` or `formSheet`. When `allowSwipeDismissal` is enabled this callback will be called after dismissing the modal.
 
 | Type                                                                                                                                                                                           |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -218,7 +218,7 @@ The `onShow` prop allows passing a function that will be called once the modal h
 
 ### `presentationStyle` <div className="label ios">iOS</div>
 
-The `presentationStyle` prop controls how the modal appears (generally on larger devices such as iPad or plus-sized iPhones). See https://developer.apple.com/reference/uikit/uimodalpresentationstyle for details.
+The `presentationStyle` prop controls how the modal appears (generally on larger devices such as iPad or plus-sized iPhones). See https://developer.apple.com/reference/uikit/uimodalpresentationstyle for details. On iOS, this prop is ignored when [`transparent`](#transparent) is `true`.
 
 Possible values:
 
@@ -259,7 +259,7 @@ When using `presentationStyle` of `pageSheet` or `formSheet`, this property will
 
 ### `transparent`
 
-The `transparent` prop determines whether your modal will fill the entire view. Setting this to `true` will render the modal over a transparent background.
+The `transparent` prop determines whether your modal will fill the entire view. Setting this to `true` will render the modal over a transparent background. On iOS, `transparent={true}` also presents the modal as `overFullScreen`, so the `presentationStyle` prop is ignored.
 
 | Type | Default |
 | ---- | ------- |

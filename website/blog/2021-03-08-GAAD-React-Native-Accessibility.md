@@ -5,9 +5,9 @@ authors: [alexmarlette]
 tags: [announcement]
 ---
 
-## Olá Comunidade React Native,
+## Olá Comunidade React Native, {#hello-react-native-community}
 
-Em maio de 2020, o Facebook foi a primeira empresa a aceitar o [compromisso GAAD](https://diamond.la/GAADPledge/), comprometendo-se a tornar a acessibilidade uma parte central do projeto open source React Native. Desde maio, o Facebook passou esse tempo revisando e documentando cuidadosamente as lacunas de acessibilidade no React Native. Até agora, a análise de lacunas identificou 90 problemas, todos os quais foram convertidos em [issues no GitHub](https://github.com/facebook/react-native/projects/15).
+Em maio de 2020, o Facebook foi a primeira empresa a aceitar o [compromisso GAAD](https://diamond.la/GAADPledge/), comprometendo-se a tornar a acessibilidade uma parte central do projeto open source React Native. Desde maio, o Facebook passou esse tempo revisando e documentando cuidadosamente as lacunas de acessibilidade no React Native. Até agora, a análise de lacunas identificou 90 problemas, todos os quais foram convertidos em [issues no GitHub](https://github.com/react/react-native/projects/15).
 
 No geral, descobrimos que as APIs do React Native fornecem forte suporte para acessibilidade. No entanto, também descobrimos que muitos componentes principais ainda não utilizam completamente as APIs de acessibilidade da plataforma e falta suporte para alguns recursos específicos da plataforma.
 
@@ -17,13 +17,13 @@ Para reconhecer os contribuidores por seu esforço, quando uma issue de acessibi
 
 Por favor, junte-se a nós para tornar o React Native mais acessível para todos.
 
-### Como você pode ajudar:
+### Como você pode ajudar: {#how-you-can-help}
 
-- Novos contribuidores devem ler o [guia de contribuição](https://github.com/facebook/react-native/blob/master/CONTRIBUTING.md) e navegar pela lista de 46 [good first issues](https://github.com/facebook/react-native/issues?q=is%3Aopen+is%3Aissue+label%3A%22Good+first+issue%22+label%3AAccessibility) no GitHub do React Native.
+- Novos contribuidores devem ler o [guia de contribuição](https://github.com/react/react-native/blob/master/CONTRIBUTING.md) e navegar pela lista de 46 [good first issues](https://github.com/react/react-native/issues?q=is%3Aopen+is%3Aissue+label%3A%22Good+first+issue%22+label%3AAccessibility) no GitHub do React Native.
 
-- Contribuidores interessados em issues que requerem um pouco mais de esforço devem visitar [a página do projeto para Acessibilidade Melhorada do React Native](https://github.com/facebook/react-native/projects/15) para ver as issues no GitHub que precisam do seu conhecimento de React Native.
+- Contribuidores interessados em issues que requerem um pouco mais de esforço devem visitar [a página do projeto para Acessibilidade Melhorada do React Native](https://github.com/react/react-native/projects/15) para ver as issues no GitHub que precisam do seu conhecimento de React Native.
 
-- Escritores técnicos interessados em atualizar a documentação do React Native para refletir as lacunas de acessibilidade que estão sendo fechadas devem visitar a [Documentação do React Native](https://github.com/facebook/react-native-website#-overview).
+- Escritores técnicos interessados em atualizar a documentação do React Native para refletir as lacunas de acessibilidade que estão sendo fechadas devem visitar a [Documentação do React Native](https://github.com/react/react-native-website#-overview).
 
 - Compartilhe esta iniciativa com qualquer pessoa que possa ajudar!
 
