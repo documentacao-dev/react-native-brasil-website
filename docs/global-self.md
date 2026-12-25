@@ -1,10 +1,11 @@
 ---
+ia-translated: true
 id: global-self
 title: self
 ---
 
-[`self`](https://developer.mozilla.org/en-US/docs/Web/API/Window/self) is an alias for [`globalThis`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/globalThis), as defined in Web specifications.
+[`self`](https://developer.mozilla.org/en-US/docs/Web/API/Window/self) é um alias para [`globalThis`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/globalThis), como definido nas especificações da Web.
 
-The use of `globalThis` is recommended over `self`.
+O uso de `globalThis` é recomendado em vez de `self`.
 
-`globalThis` (and therefore `self`) is an [`EventTarget`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget), so [`addEventListener()`](global-addEventListener), [`removeEventListener()`](global-removeEventListener), and [`dispatchEvent()`](global-dispatchEvent) are available as globals.
+`globalThis` (e, portanto, `self`) é um [`EventTarget`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget), então [`addEventListener()`](global-addEventListener), [`removeEventListener()`](global-removeEventListener) e [`dispatchEvent()`](global-dispatchEvent) estão disponíveis como globais.

@@ -1074,7 +1074,7 @@ Os seguintes valores funcionam apenas no iOS:
 | --------------------------------------------------------------------------------------------------------------------------------- |
 | enum('done', 'go', 'next', 'search', 'send', 'none', 'previous', 'default', 'emergency-call', 'google', 'join', 'route', 'yahoo') |
 
-#### Example
+#### Example {#example-1}
 
 ```SnackPlayer name=TextInput%20returnKeyType&supportedPlatforms=ios,android&ext=tsx
 import {useRef, useState, type ComponentRef} from 'react';
