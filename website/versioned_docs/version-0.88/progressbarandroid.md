@@ -1,16 +1,15 @@
 ---
-ia-translated: true
 id: progressbarandroid
 title: '🗑️ ProgressBarAndroid'
 ---
 
-:::warning[Descontinuado]
-Use um dos [pacotes da comunidade](https://reactnative.directory/?search=progressbar) em vez disso.
+:::warning[Deprecated]
+Use one of the [community packages](https://reactnative.directory/?search=progressbar) instead.
 :::
 
-Componente React exclusivo para Android usado para indicar que o aplicativo está carregando ou há alguma atividade no aplicativo.
+Android-only React component used to indicate that the app is loading or there is some activity in the app.
 
-### Exemplo {#example}
+### Example
 
 ```SnackPlayer name=ProgressBarAndroid&supportedPlatforms=android
 import {View, StyleSheet, ProgressBarAndroid, Text} from 'react-native';
@@ -62,74 +61,74 @@ export default App;
 
 ---
 
-# Referência {#reference}
+# Reference
 
 ## Props
 
-Herda [View Props](view.md#props).
+Inherits [View Props](view.md#props).
 
 ### `animating`
 
-Se deve mostrar o ProgressBar (true, o padrão) ou ocultá-lo (false).
+Whether to show the ProgressBar (true, the default) or hide it (false).
 
-| Tipo | Obrigatório |
-| ---- | ----------- |
-| bool | Não         |
+| Type | Required |
+| ---- | -------- |
+| bool | No       |
 
 ---
 
 ### `color`
 
-Cor da barra de progresso.
+Color of the progress bar.
 
-| Tipo               | Obrigatório |
-| ------------------ | ----------- |
-| [color](colors.md) | Não         |
+| Type               | Required |
+| ------------------ | -------- |
+| [color](colors.md) | No       |
 
 ---
 
 ### `indeterminate`
 
-Se a barra de progresso mostrará progresso indeterminado. Note que isso só pode ser false se styleAttr for Horizontal, e requer um valor `progress`.
+If the progress bar will show indeterminate progress. Note that this can only be false if styleAttr is Horizontal, and requires a `progress` value.
 
-| Tipo              | Obrigatório |
-| ----------------- | ----------- |
-| indeterminateType | Não         |
+| Type    | Required |
+| ------- | -------- |
+| boolean | No       |
 
 ---
 
 ### `progress`
 
-O valor de progresso (entre 0 e 1).
+The progress value (between 0 and 1).
 
-| Tipo   | Obrigatório |
-| ------ | ----------- |
-| number | Não         |
+| Type   | Required |
+| ------ | -------- |
+| number | No       |
 
 ---
 
 ### `styleAttr`
 
-Estilo do ProgressBar. Um de:
+Style of the ProgressBar. One of:
 
 - Horizontal
-- Normal (padrão)
+- Normal (default)
 - Small
 - Large
 - Inverse
 - SmallInverse
 - LargeInverse
 
-| Tipo                                                                                      | Obrigatório |
-| ----------------------------------------------------------------------------------------- | ----------- |
-| enum('Horizontal', 'Normal', 'Small', 'Large', 'Inverse', 'SmallInverse', 'LargeInverse') | Não         |
+| Type                                                                                      | Required |
+| ----------------------------------------------------------------------------------------- | -------- |
+| enum('Horizontal', 'Normal', 'Small', 'Large', 'Inverse', 'SmallInverse', 'LargeInverse') | No       |
 
 ---
 
 ### `testID`
 
-Usado para localizar esta view em testes end-to-end.
+Used to locate this view in end-to-end tests.
 
-| Tipo   | Obrigatório |
-| ------ | ----------- |
-| string | Não         |
+| Type   | Required |
+| ------ | -------- |
+| string | No       |

@@ -173,7 +173,7 @@ export default defineConfig([
       'case-police/string-check': [
         'warn',
         {
-          ignore: ['sdk', 'uri'],
+          ignore: ['sdk', 'uri', 'unix'],
           dict: {
             'android studio': 'Android Studio',
             'apple developer': 'Apple Developer',

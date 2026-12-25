@@ -301,12 +301,15 @@ Valores possíveis para `dataDetectorTypes` são:
 - `'link'`
 - `'address'`
 - `'calendarEvent'`
+- `'trackingNumber'`
+- `'flightNumber'`
+- `'lookupSuggestion'`
 - `'none'`
 - `'all'`
 
-| Type                                                                                                                                                     |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| enum('phoneNumber', 'link', 'address', 'calendarEvent', 'none', 'all'), ,array of enum('phoneNumber', 'link', 'address', 'calendarEvent', 'none', 'all') |
+| Type                                                                                                                                                                                                                                                                 |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| enum('phoneNumber', 'link', 'address', 'calendarEvent', 'trackingNumber', 'flightNumber', 'lookupSuggestion', 'none', 'all'), ,array of enum('phoneNumber', 'link', 'address', 'calendarEvent', 'trackingNumber', 'flightNumber', 'lookupSuggestion', 'none', 'all') |
 
 ---
 
@@ -516,6 +519,7 @@ _iOS Only_
 Os seguintes valores funcionam apenas no iOS:
 
 - `ascii-capable`
+- `ascii-capable-number-pad`
 - `numbers-and-punctuation`
 - `name-phone-pad`
 - `twitter`
@@ -527,9 +531,9 @@ Os seguintes valores funcionam apenas no Android:
 
 - `visible-password`
 
-| Type                                                                                                                                                                                                    |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| enum('default', 'email-address', 'numeric', 'phone-pad', 'ascii-capable', 'numbers-and-punctuation', 'url', 'number-pad', 'name-phone-pad', 'decimal-pad', 'twitter', 'web-search', 'visible-password') |
+| Type                                                                                                                                                                                                                                |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| enum('default', 'email-address', 'numeric', 'phone-pad', 'ascii-capable', 'ascii-capable-number-pad', 'numbers-and-punctuation', 'url', 'number-pad', 'name-phone-pad', 'decimal-pad', 'twitter', 'web-search', 'visible-password') |
 
 ---
 
@@ -658,6 +662,16 @@ Callback que é chamado quando o input de texto termina.
 | Type     |
 | -------- |
 | function |
+
+---
+
+### `onPress`
+
+Called when a single tap gesture is detected.
+
+| Type                                                   |
+| ------------------------------------------------------ |
+| `md ({nativeEvent: [PressEvent](pressevent)}) => void` |
 
 ---
 
@@ -972,6 +986,23 @@ Valores possíveis para `textAlign` são:
 
 ---
 
+### `textAlignVertical` <div className="label android">Android</div>
+
+Align the input text to the top, center, or bottom of the field. The default value is `auto`.
+
+Possible values for `textAlignVertical` are:
+
+- `auto`
+- `top`
+- `bottom`
+- `center`
+
+| Type                                    |
+| --------------------------------------- |
+| enum('auto', 'top', 'bottom', 'center') |
+
+---
+
 ### `textContentType` <div className="label ios">iOS</div>
 
 Forneça ao teclado e ao sistema informações sobre o significado semântico esperado para o conteúdo que os usuários inserem.
@@ -998,6 +1029,8 @@ Valores possíveis para `textContentType` são:
 - `birthdateDay` (iOS 17+)
 - `birthdateMonth` (iOS 17+)
 - `birthdateYear` (iOS 17+)
+- `cellularEID` (iOS 17.4+)
+- `cellularIMEI` (iOS 17.4+)
 - `countryName`
 - `creditCardExpiration` (iOS 17+)
 - `creditCardExpirationMonth` (iOS 17+)
@@ -1009,8 +1042,10 @@ Valores possíveis para `textContentType` são:
 - `creditCardNumber`
 - `creditCardSecurityCode` (iOS 17+)
 - `creditCardType` (iOS 17+)
+- `dateTime`
 - `emailAddress`
 - `familyName`
+- `flightNumber`
 - `fullStreetAddress`
 - `givenName`
 - `jobTitle`
@@ -1025,6 +1060,7 @@ Valores possíveis para `textContentType` são:
 - `organizationName`
 - `password`
 - `postalCode`
+- `shipmentTrackingNumber`
 - `streetAddressLine1`
 - `streetAddressLine2`
 - `sublocality`
@@ -1032,9 +1068,9 @@ Valores possíveis para `textContentType` são:
 - `URL`
 - `username`
 
-| Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| enum('none', 'addressCity', 'addressCityAndState', 'addressState', 'birthdate', 'birthdateDay', 'birthdateMonth', 'birthdateYear', 'countryName', 'creditCardExpiration', 'creditCardExpirationMonth', 'creditCardExpirationYear', 'creditCardFamilyName', 'creditCardGivenName', 'creditCardMiddleName', 'creditCardName', 'creditCardNumber', 'creditCardSecurityCode', 'creditCardType', 'emailAddress', 'familyName', 'fullStreetAddress', 'givenName', 'jobTitle', 'location', 'middleName', 'name', 'namePrefix', 'nameSuffix', 'newPassword', 'nickname', 'oneTimeCode', 'organizationName', 'password', 'postalCode', 'streetAddressLine1', 'streetAddressLine2', 'sublocality', 'telephoneNumber', 'URL', 'username') |
+| Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| enum('none', 'addressCity', 'addressCityAndState', 'addressState', 'birthdate', 'birthdateDay', 'birthdateMonth', 'birthdateYear', 'cellularEID', 'cellularIMEI', 'countryName', 'creditCardExpiration', 'creditCardExpirationMonth', 'creditCardExpirationYear', 'creditCardFamilyName', 'creditCardGivenName', 'creditCardMiddleName', 'creditCardName', 'creditCardNumber', 'creditCardSecurityCode', 'creditCardType', 'dateTime', 'emailAddress', 'familyName', 'flightNumber', 'fullStreetAddress', 'givenName', 'jobTitle', 'location', 'middleName', 'name', 'namePrefix', 'nameSuffix', 'newPassword', 'nickname', 'oneTimeCode', 'organizationName', 'password', 'postalCode', 'shipmentTrackingNumber', 'streetAddressLine1', 'streetAddressLine2', 'sublocality', 'telephoneNumber', 'URL', 'username') |
 
 ---
 

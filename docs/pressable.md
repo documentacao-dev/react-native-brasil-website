@@ -1,10 +1,11 @@
 ---
-ia-translated: true
 id: pressable
 title: Pressable
 ---
 
-Pressable é um wrapper de Core Component que pode detectar vários estágios de interações de toque em qualquer um de seus filhos definidos.
+import RNRepoLink from '@site/core/RNRepoLink';
+
+Pressable is a Core Component wrapper that can detect various stages of press interactions on any of its defined children.
 
 ```tsx
 <Pressable onPress={onPressFunction}>
@@ -12,41 +13,49 @@ Pressable é um wrapper de Core Component que pode detectar vários estágios de
 </Pressable>
 ```
 
-## Como funciona {#how-it-works}
+## How it works
 
-Em um elemento envolvido por `Pressable`:
+On an element wrapped by `Pressable`:
 
-- [`onPressIn`](#onpressin) é chamado quando um toque é ativado.
-- [`onPressOut`](#onpressout) é chamado quando o gesto de toque é desativado.
+- [`onPressIn`](#onpressin) is called when a press is activated.
 
-Após pressionar [`onPressIn`](#onpressin), uma de duas coisas acontecerá:
+  :::note
+  A `Pressable` inside a `ScrollView` waits 130 milliseconds before calling `onPressIn`. This gives the scroll view time to take over the touch before press feedback appears. The delay does not apply outside a `ScrollView`.
+  :::
 
-1. A pessoa removerá o dedo, disparando [`onPressOut`](#onpressout) seguido por [`onPress`](#onpress).
-2. Se a pessoa deixar o dedo por mais de 500 milissegundos antes de removê-lo, [`onLongPress`](#onlongpress) é disparado. ([`onPressOut`](#onpressout) ainda será disparado quando o dedo for removido.)
+- [`onPressOut`](#onpressout) is called when the press gesture is deactivated.
 
-<img src="/docs/assets/d_pressable_pressing.svg" width="1000" alt="Diagrama dos eventos onPress em sequência." />
+After pressing [`onPressIn`](#onpressin), one of two things will happen:
 
-Dedos não são os instrumentos mais precisos, e é comum que usuários acidentalmente ativem o elemento errado ou percam a área de ativação. Para ajudar, `Pressable` tem um `HitRect` opcional que você pode usar para definir quão longe um toque pode ser registrado a partir do elemento envolvido. Toques podem começar em qualquer lugar dentro de um `HitRect`.
+1. The person will remove their finger, triggering [`onPressOut`](#onpressout) followed by [`onPress`](#onpress).
+2. If the person leaves their finger longer than 500 milliseconds before removing it, [`onLongPress`](#onlongpress) is triggered. ([`onPressOut`](#onpressout) will still fire when they remove their finger.)
 
-`PressRect` permite que toques se movam além do elemento e seu `HitRect` enquanto mantêm a ativação e são elegíveis para um "press"—pense em deslizar seu dedo lentamente para longe de um botão que você está pressionando.
+<img src="/docs/assets/d_pressable_pressing.svg" width="1000" alt="Diagram of the onPress events in sequence." />
+
+Fingers are not the most precise instruments, and it is common for users to accidentally activate the wrong element or miss the activation area. To help, `Pressable` has an optional `HitRect` you can use to define how far a touch can register away from the wrapped element. Presses can start anywhere within a `HitRect`.
+
+`PressRect` allows presses to move beyond the element and its `HitRect` while maintaining activation and being eligible for a "press"—think of sliding your finger slowly away from a button you're pressing down on.
 
 :::note
-A área de toque nunca se estende além dos limites da view pai e o Z-index de views irmãs sempre tem precedência se um toque atingir duas views sobrepostas.
+The touch area never extends past the parent view bounds and the Z-index of sibling views always takes precedence if a touch hits two overlapping views.
 :::
 
 <figure>
-  <img src="/docs/assets/d_pressable_anatomy.svg" width="1000" alt="Diagrama de HitRect e PressRect e como eles funcionam." />
+  <img src="/docs/assets/d_pressable_anatomy.svg" width="1000" alt="Diagram of HitRect and PressRect and how they work." />
   <figcaption>
-    Você pode definir <code>HitRect</code> com <code>hitSlop</code> e definir <code>PressRect</code> com <code>pressRetentionOffset</code>.
+    You can set <code>HitRect</code> with <code>hitSlop</code> and set <code>PressRect</code> with <code>pressRetentionOffset</code>.
   </figcaption>
 </figure>
 
 :::info
-`Pressable` usa a API `Pressability` do React Native. Para mais informações sobre o fluxo da máquina de estados de Pressability e como ela funciona, confira a implementação de [Pressability](https://github.com/react/react-native/blob/main/packages/react-native/Libraries/Pressability/Pressability.js#L350).
-
+`Pressable` uses React Native's `Pressability` API. To apply press handling to an
+existing component without adding a `Pressable` wrapper, see
+[`usePressability`](#usepressability). For more information about the
+Pressability state machine, see its
+<RNRepoLink href="/packages/react-native/Libraries/Pressability/Pressability.js#L342">implementation</RNRepoLink>.
 :::
 
-## Exemplo {#example}
+## Example
 
 ```SnackPlayer name=Pressable
 import {useState} from 'react';
@@ -112,11 +121,96 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
+## Replacing Touchable components
+
+Use `Pressable` to replace the deprecated Touchable components. These examples show common equivalents, adjust the styles and interaction feedback to match your app.
+
+### `TouchableOpacity`
+
+Set the opacity based on the `pressed` state:
+
+```tsx
+<Pressable
+  onPress={onPress}
+  style={({pressed}) => [
+    styles.button,
+    {backgroundColor: '#61DAFB', opacity: pressed ? 0.2 : 1},
+  ]}>
+  <Text>Press me</Text>
+</Pressable>
+```
+
+### `TouchableHighlight`
+
+Change the background color while pressed to create an underlay effect:
+
+```tsx
+<Pressable
+  onPress={onPress}
+  style={({pressed}) => [
+    styles.button,
+    {backgroundColor: pressed ? '#087EA4' : '#61DAFB'},
+  ]}>
+  <Text>Press me</Text>
+</Pressable>
+```
+
+### `TouchableNativeFeedback`
+
+Use `android_ripple` to show a ripple effect on Android:
+
+```tsx
+<Pressable
+  onPress={onPress}
+  android_ripple={{color: '#61DAFB'}}
+  style={styles.button}>
+  <Text>Press me</Text>
+</Pressable>
+```
+
+### `TouchableWithoutFeedback`
+
+Use `Pressable` without a pressed style when you do not want visual feedback:
+
+```tsx
+<Pressable onPress={onPress}>
+  <Text>Press me</Text>
+</Pressable>
+```
+
+## Hooks
+
+### `usePressability`
+
+Use `usePressability` to add press handling directly to an existing host component, such as a `View`, without adding a `Pressable` wrapper.
+For most use cases `Pressable` is sufficient, but sometime using pressability event handlers directly it may be helpful.
+
+```tsx
+import type {PropsWithChildren} from 'react';
+import {usePressability, View} from 'react-native';
+
+function CustomPressable({
+  onPress,
+  children,
+}: PropsWithChildren<{onPress: () => void}>) {
+  const eventHandlers = usePressability({onPress});
+  return <View {...eventHandlers}>{children}</View>;
+}
+```
+
+The hook accepts a [`PressabilityConfig`](pressable#pressabilityconfig) and returns `PressabilityEventHandlers` to spread onto the host component. Both types are exported from `react-native`.
+
+```tsx
+usePressability(config?: PressabilityConfig | null): PressabilityEventHandlers | null;
+```
+
+Pass `null` or `undefined` to defer initialization. The hook returns `null` until initialized. After initialization, it remains active until the component unmounts.
+
 ## Props
 
 ### `android_disableSound` <div className="label android">Android</div>
 
-Se verdadeiro, não reproduz o som do sistema Android ao pressionar.
+If true, doesn't play Android system sound on press.
 
 | Type    | Default |
 | ------- | ------- |
@@ -124,7 +218,7 @@ Se verdadeiro, não reproduz o som do sistema Android ao pressionar.
 
 ### `android_ripple` <div className="label android">Android</div>
 
-Habilita o efeito ripple do Android e configura suas propriedades. O campo `color` aceita tanto cores simples quanto valores de [`PlatformColor`](platformcolor), então você pode referenciar atributos de tema como `?attr/colorAccent`. Quando um `PlatformColor` é usado, o ripple é atualizado automaticamente quando a configuração do sistema muda (por exemplo, ao alternar entre o modo claro e o escuro).
+Enables the Android ripple effect and configures its properties. The `color` field accepts both plain colors and [`PlatformColor`](platformcolor) values, so you can reference theme attributes like `?attr/colorAccent`. When a `PlatformColor` is used, the ripple is automatically updated when the system configuration changes (for example, when switching between light and dark mode).
 
 | Type                                   |
 | -------------------------------------- |
@@ -132,23 +226,15 @@ Habilita o efeito ripple do Android e configura suas propriedades. O campo `colo
 
 ### `children`
 
-Ou children ou uma função que recebe um booleano refletindo se o componente está sendo pressionado no momento.
+Either children or a function that receives a boolean reflecting whether the component is currently pressed.
 
 | Type                     |
 | ------------------------ |
 | [React Node](react-node) |
 
-### `unstable_pressDelay`
-
-Duração (em milissegundos) para aguardar após pressionar antes de chamar `onPressIn`.
-
-| Type   |
-| ------ |
-| number |
-
 ### `delayLongPress`
 
-Duração (em milissegundos) desde `onPressIn` até `onLongPress` ser chamado.
+Duration (in milliseconds) from `onPressIn` before `onLongPress` is called.
 
 | Type   | Default |
 | ------ | ------- |
@@ -156,7 +242,7 @@ Duração (em milissegundos) desde `onPressIn` até `onLongPress` ser chamado.
 
 ### `disabled`
 
-Se o comportamento de toque está desabilitado.
+Whether the press behavior is disabled.
 
 | Type    | Default |
 | ------- | ------- |
@@ -164,7 +250,7 @@ Se o comportamento de toque está desabilitado.
 
 ### `hitSlop`
 
-Define distância adicional fora do elemento na qual um toque pode ser detectado.
+Sets additional distance outside of element in which a press can be detected.
 
 | Type                   |
 | ---------------------- |
@@ -172,7 +258,7 @@ Define distância adicional fora do elemento na qual um toque pode ser detectado
 
 ### `onHoverIn`
 
-Chamado quando o hover é ativado para fornecer feedback visual.
+Called when the hover is activated to provide visual feedback.
 
 | Type                                                                                                      |
 | --------------------------------------------------------------------------------------------------------- |
@@ -180,7 +266,7 @@ Chamado quando o hover é ativado para fornecer feedback visual.
 
 ### `onHoverOut`
 
-Chamado quando o hover é desativado para desfazer o feedback visual.
+Called when the hover is deactivated to undo visual feedback.
 
 | Type                                                                                                      |
 | --------------------------------------------------------------------------------------------------------- |
@@ -188,7 +274,7 @@ Chamado quando o hover é desativado para desfazer o feedback visual.
 
 ### `onLongPress`
 
-Chamado se o tempo após `onPressIn` durar mais de 500 milissegundos. Este período de tempo pode ser customizado com [`delayLongPress`](#delaylongpress).
+Called if the time after `onPressIn` lasts longer than 500 milliseconds. This time period can be customized with [`delayLongPress`](#delaylongpress).
 
 | Type                                                   |
 | ------------------------------------------------------ |
@@ -196,7 +282,7 @@ Chamado se o tempo após `onPressIn` durar mais de 500 milissegundos. Este perí
 
 ### `onPress`
 
-Chamado após `onPressOut`.
+Called after `onPressOut`.
 
 | Type                                                   |
 | ------------------------------------------------------ |
@@ -204,7 +290,7 @@ Chamado após `onPressOut`.
 
 ### `onPressIn`
 
-Chamado imediatamente quando um toque é iniciado, antes de `onPressOut` e `onPress`.
+Called immediately when a touch is engaged, before `onPressOut` and `onPress`.
 
 | Type                                                   |
 | ------------------------------------------------------ |
@@ -212,7 +298,7 @@ Chamado imediatamente quando um toque é iniciado, antes de `onPressOut` e `onPr
 
 ### `onPressMove`
 
-Chamado quando a localização do toque se move.
+Called when the press location moves.
 
 | Type                                                   |
 | ------------------------------------------------------ |
@@ -220,7 +306,7 @@ Chamado quando a localização do toque se move.
 
 ### `onPressOut`
 
-Chamado quando um toque é liberado.
+Called when a touch is released.
 
 | Type                                                   |
 | ------------------------------------------------------ |
@@ -228,7 +314,7 @@ Chamado quando um toque é liberado.
 
 ### `pressRetentionOffset`
 
-Distância adicional fora desta view na qual um toque é considerado um press antes de `onPressOut` ser disparado.
+Additional distance outside of this view in which a touch is considered a press before `onPressOut` is triggered.
 
 | Type                   | Default                                      |
 | ---------------------- | -------------------------------------------- |
@@ -236,7 +322,7 @@ Distância adicional fora desta view na qual um toque é considerado um press an
 
 ### `style`
 
-Ou estilos de view ou uma função que recebe um booleano refletindo se o componente está sendo pressionado no momento e retorna estilos de view.
+Either view styles or a function that receives a boolean reflecting whether the component is currently pressed and returns view styles.
 
 | Type                                                                                            |
 | ----------------------------------------------------------------------------------------------- |
@@ -244,17 +330,25 @@ Ou estilos de view ou uma função que recebe um booleano refletindo se o compon
 
 ### `testOnly_pressed`
 
-Usado apenas para documentação ou testes (por exemplo, snapshot testing).
+Used only for documentation or testing (e.g. snapshot testing).
 
 | Type    | Default |
 | ------- | ------- |
 | boolean | `false` |
 
+### `unstable_pressDelay`
+
+Duration (in milliseconds) to wait after press down before calling `onPressIn`. This prop overrides the default 130-millisecond delay for a `Pressable` inside a `ScrollView` when the scroll view press delay is enabled, set it to `0` to restore previous default bechaviour.
+
+| Type   |
+| ------ |
+| number |
+
 ## Type Definitions
 
 ### RippleConfig
 
-Configuração do efeito ripple para a propriedade `android_ripple`.
+Ripple effect configuration for the `android_ripple` property.
 
 | Type   |
 | ------ |
@@ -262,10 +356,44 @@ Configuração do efeito ripple para a propriedade `android_ripple`.
 
 **Properties:**
 
-| Name       | Type                                              | Required | Description                                                                                                                                                                                                                                                                |
-| ---------- | ------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| color      | [color](colors) ou [PlatformColor](platformcolor) | No       | Define a cor do efeito ripple.                                                                                                                                                                                                                                             |
-| borderless | boolean                                           | No       | Define se o efeito ripple não deve incluir borda.                                                                                                                                                                                                                          |
-| radius     | number                                            | No       | Define o raio do efeito ripple.                                                                                                                                                                                                                                            |
-| foreground | boolean                                           | No       | Defina como true para adicionar o efeito ripple ao primeiro plano da view, em vez do plano de fundo. Isso é útil se uma de suas views filhas tem um plano de fundo próprio, ou se você está, por exemplo, exibindo imagens, e não quer que o ripple seja coberto por elas. |
-| alpha      | number                                            | No       | Controla a opacidade do ripple. Aceita um valor entre `0.0` (totalmente transparente) e `1.0` (totalmente opaco). O valor é aplicado sobre qualquer alpha já presente na cor.                                                                                              |
+| Name       | Type                                              | Description                                                                                                                                                                                                                                                  |
+| ---------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| color      | [color](colors) or [PlatformColor](platformcolor) | Defines the color of the ripple effect.                                                                                                                                                                                                                      |
+| borderless | boolean                                           | Defines if ripple effect should not include border.                                                                                                                                                                                                          |
+| radius     | number                                            | Defines the radius of the ripple effect.                                                                                                                                                                                                                     |
+| foreground | boolean                                           | Set to true to add the ripple effect to the foreground of the view, instead of the background. This is useful if one of your child views has a background of its own, or you're e.g. displaying images, and you don't want the ripple to be covered by them. |
+| alpha      | number                                            | Controls the opacity of the ripple. Accepts a value between `0.0` (fully transparent) and `1.0` (fully opaque). The value is applied on top of any alpha already present in the color.                                                                       |
+
+### PressabilityConfig
+
+Configuration for the [`usePressability`](#usepressability) hook.
+
+| Type   |
+| ------ |
+| object |
+
+**Properties:**
+
+| Name                 | Type                                           | Description                                                                      |
+| -------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------- |
+| android_disableSound | boolean                                        | Disables the Android system sound when `onPress` fires.                          |
+| blockNativeResponder | boolean                                        | Prevents other components from becoming the responder while the press is active. |
+| cancelable           | boolean                                        | Whether a parent gesture, such as a scroll event, can interrupt the press.       |
+| delayHoverIn         | number                                         | Duration to wait after hover in before calling `onHoverIn`.                      |
+| delayHoverOut        | number                                         | Duration to wait after hover out before calling `onHoverOut`.                    |
+| delayLongPress       | number                                         | Duration after `delayPressIn` before a press is considered a long press.         |
+| delayPressIn         | number                                         | Duration to wait after press down before calling `onPressIn`.                    |
+| delayPressOut        | number                                         | Duration to wait after releasing before calling `onPressOut`.                    |
+| disabled             | boolean                                        | Whether to disable initialization of the press gesture.                          |
+| hitSlop              | [Rect](rect) or number                         | Additional distance outside the element where a press can start.                 |
+| minPressDuration     | number                                         | Minimum duration between calling `onPressIn` and `onPressOut`.                   |
+| onBlur               | `md (event: BlurEvent) => unknown`             | Called after the element loses focus.                                            |
+| onFocus              | `md (event: FocusEvent) => unknown`            | Called after the element receives focus.                                         |
+| onHoverIn            | `md (event: MouseEvent) => unknown`            | Called when the hover is activated to provide visual feedback.                   |
+| onHoverOut           | `md (event: MouseEvent) => unknown`            | Called when the hover is deactivated to undo visual feedback.                    |
+| onLongPress          | `md (event: GestureResponderEvent) => unknown` | Called when a long press gesture has been triggered.                             |
+| onPress              | `md (event: GestureResponderEvent) => unknown` | Called when a press gesture has been triggered.                                  |
+| onPressIn            | `md (event: GestureResponderEvent) => unknown` | Called when the press is activated to provide visual feedback.                   |
+| onPressMove          | `md (event: GestureResponderEvent) => unknown` | Called when the press location moves.                                            |
+| onPressOut           | `md (event: GestureResponderEvent) => unknown` | Called when the press is deactivated to undo visual feedback.                    |
+| pressRectOffset      | [Rect](rect) or number                         | Additional distance outside the hit area where a press remains active.           |

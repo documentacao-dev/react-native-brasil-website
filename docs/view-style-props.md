@@ -419,9 +419,9 @@ Se a borda arredondada não estiver visível, tente aplicar `overflow: 'hidden'`
 
 ### `borderTopWidth`
 
-| Type                              |
-| --------------------------------- |
-| number, string (percentage value) |
+| Type   |
+| ------ |
+| number |
 
 ---
 
@@ -539,17 +539,17 @@ Para um controle mais granular sobre o que deve ser mesclado, veja [isolation](l
 - `luminosity`: Cria uma cor com a luminosidade da cor de origem e a matiz e a saturação da cor do fundo. Produz o efeito inverso ao do modo Color.
 - `plus-lighter`: Soma os canais de cor de origem e de destino, limitando cada um ao valor máximo.
 
-| Type                                                                                                                                                                                                                                                   |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| enum(`'normal'`, `'multiply'`, `'screen'`, `'overlay'`, `'darken'`, `'lighten'`, `'color-dodge'`, `'color-burn'`, `'hard-light'`, `'soft-light'`, `'difference'`, `'exclusion'`, `'hue'`, `'saturation'`, `'color'`, `'luminosity'`, `'plus-lighter'`) |
+| Type                                                                                                                                                                                                                                                   | Default    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |
+| enum(`'normal'`, `'multiply'`, `'screen'`, `'overlay'`, `'darken'`, `'lighten'`, `'color-dodge'`, `'color-burn'`, `'hard-light'`, `'soft-light'`, `'difference'`, `'exclusion'`, `'hue'`, `'saturation'`, `'color'`, `'luminosity'`, `'plus-lighter'`) | `'normal'` |
 
 ---
 
 ### `opacity`
 
-| Type   |
-| ------ |
-| number |
+| Type   | Default |
+| ------ | ------- |
+| number | `1.0`   |
 
 ---
 
@@ -589,9 +589,9 @@ Define a quantidade de espaço entre um contorno e os limites de um elemento. N�
 
 Define o estilo do contorno de um elemento. Veja a [documentação web](https://developer.mozilla.org/en-US/docs/Web/CSS/outline-style) para mais detalhes.
 
-| Type                                    |
-| --------------------------------------- |
-| enum(`'solid'`, `'dotted'`, `'dashed'`) |
+| Type                                    | Default   |
+| --------------------------------------- | --------- |
+| enum(`'solid'`, `'dotted'`, `'dashed'`) | `'solid'` |
 
 ---
 

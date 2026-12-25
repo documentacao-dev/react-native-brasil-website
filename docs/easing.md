@@ -1,50 +1,49 @@
 ---
-ia-translated: true
 id: easing
 title: Easing
 ---
 
 import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; import constants from '@site/core/TabsConstants';
 
-O módulo `Easing` implementa funções de easing comuns. Este módulo é usado por [`Animated.timing()`](animated.md#timing) para transmitir movimento fisicamente plausível em animações.
+The `Easing` module implements common easing functions. This module is used by [`Animated.timing()`](animated.md#timing) to convey physically believable motion in animations.
 
-Você pode encontrar uma visualização de algumas funções de easing comuns em https://easings.net/
+You can find a visualization of some common easing functions at https://easings.net/
 
-### Animações predefinidas {#predefined-animations}
+### Predefined animations
 
-O módulo `Easing` fornece várias animações predefinidas através dos seguintes métodos:
+The `Easing` module provides several predefined animations through the following methods:
 
-- [`back`](easing.md#back) fornece uma animação básica onde o objeto volta ligeiramente antes de se mover para frente
-- [`bounce`](easing.md#bounce) fornece uma animação de salto
-- [`ease`](easing.md#ease) fornece uma animação inercial básica
-- [`elastic`](easing.md#elastic) fornece uma interação de mola básica
+- [`back`](easing.md#back) provides a basic animation where the object goes slightly back before moving forward
+- [`bounce`](easing.md#bounce) provides a bouncing animation
+- [`ease`](easing.md#ease) provides a basic inertial animation
+- [`elastic`](easing.md#elastic) provides a basic spring interaction
 
-### Funções padrão {#standard-functions}
+### Standard functions
 
-Três funções de easing padrão são fornecidas:
+Three standard easing functions are provided:
 
 - [`linear`](easing.md#linear)
 - [`quad`](easing.md#quad)
 - [`cubic`](easing.md#cubic)
 
-A função [`poly`](easing.md#poly) pode ser usada para implementar funções quárticas, quínticas e outras funções de potência superior.
+The [`poly`](easing.md#poly) function can be used to implement quartic, quintic, and other higher power functions.
 
-### Funções adicionais {#additional-functions}
+### Additional functions
 
-Funções matemáticas adicionais são fornecidas pelos seguintes métodos:
+Additional mathematical functions are provided by the following methods:
 
-- [`bezier`](easing.md#bezier) fornece uma curva de Bézier cúbica
-- [`circle`](easing.md#circle) fornece uma função circular
-- [`sin`](easing.md#sin) fornece uma função senoidal
-- [`exp`](easing.md#exp) fornece uma função exponencial
+- [`bezier`](easing.md#bezier) provides a cubic bezier curve
+- [`circle`](easing.md#circle) provides a circular function
+- [`sin`](easing.md#sin) provides a sinusoidal function
+- [`exp`](easing.md#exp) provides an exponential function
 
-Os seguintes auxiliares são usados para modificar outras funções de easing.
+The following helpers are used to modify other easing functions.
 
-- [`in`](easing.md#in) executa uma função de easing para frente
-- [`inOut`](easing.md#inout) torna qualquer função de easing simétrica
-- [`out`](easing.md#out) executa uma função de easing para trás
+- [`in`](easing.md#in) runs an easing function forwards
+- [`inOut`](easing.md#inout) makes any easing function symmetrical
+- [`out`](easing.md#out) runs an easing function backwards
 
-## Exemplo {#example}
+## Example
 
 <Tabs groupId="language" queryString defaultValue={constants.defaultSnackLanguage} values={constants.snackLanguages}>
 <TabItem value="javascript">
@@ -372,9 +371,9 @@ export default App;
 
 ---
 
-# Referência {#reference}
+# Reference
 
-## Métodos {#methods}
+## Methods
 
 ### `step0()`
 
@@ -382,7 +381,7 @@ export default App;
 static step0(n: number);
 ```
 
-Uma função de passo, retorna 1 para qualquer valor positivo de `n`.
+A stepping function, returns 1 for any positive value of `n`.
 
 ---
 
@@ -392,7 +391,7 @@ Uma função de passo, retorna 1 para qualquer valor positivo de `n`.
 static step1(n: number);
 ```
 
-Uma função de passo, retorna 1 se `n` for maior ou igual a 1.
+A stepping function, returns 1 if `n` is greater than or equal to 1.
 
 ---
 
@@ -402,7 +401,7 @@ Uma função de passo, retorna 1 se `n` for maior ou igual a 1.
 static linear(t: number);
 ```
 
-Uma função linear, `f(t) = t`. A posição se correlaciona com o tempo decorrido um para um.
+A linear function, `f(t) = t`. Position correlates to elapsed time one to one.
 
 https://cubic-bezier.com/#0,0,1,1
 
@@ -414,7 +413,7 @@ https://cubic-bezier.com/#0,0,1,1
 static ease(t: number);
 ```
 
-Uma interação inercial básica, semelhante a um objeto acelerando lentamente até a velocidade.
+A basic inertial interaction, similar to an object slowly accelerating to speed.
 
 https://cubic-bezier.com/#.42,0,1,1
 
@@ -426,7 +425,7 @@ https://cubic-bezier.com/#.42,0,1,1
 static quad(t: number);
 ```
 
-Uma função quadrática, `f(t) = t * t`. A posição é igual ao quadrado do tempo decorrido.
+A quadratic function, `f(t) = t * t`. Position equals the square of elapsed time.
 
 https://easings.net/#easeInQuad
 
@@ -438,7 +437,7 @@ https://easings.net/#easeInQuad
 static cubic(t: number);
 ```
 
-Uma função cúbica, `f(t) = t * t * t`. A posição é igual ao cubo do tempo decorrido.
+A cubic function, `f(t) = t * t * t`. Position equals the cube of elapsed time.
 
 https://easings.net/#easeInCubic
 
@@ -447,10 +446,10 @@ https://easings.net/#easeInCubic
 ### `poly()`
 
 ```tsx
-static poly(n: number);
+static poly(n: number): EasingFunction;
 ```
 
-Uma função de potência. A posição é igual à enésima potência do tempo decorrido.
+A power function. Position is equal to the Nth power of elapsed time.
 
 n = 4: https://easings.net/#easeInQuart n = 5: https://easings.net/#easeInQuint
 
@@ -462,7 +461,7 @@ n = 4: https://easings.net/#easeInQuart n = 5: https://easings.net/#easeInQuint
 static sin(t: number);
 ```
 
-Uma função senoidal.
+A sinusoidal function.
 
 https://easings.net/#easeInSine
 
@@ -474,7 +473,7 @@ https://easings.net/#easeInSine
 static circle(t: number);
 ```
 
-Uma função circular.
+A circular function.
 
 https://easings.net/#easeInCirc
 
@@ -486,7 +485,7 @@ https://easings.net/#easeInCirc
 static exp(t: number);
 ```
 
-Uma função exponencial.
+An exponential function.
 
 https://easings.net/#easeInExpo
 
@@ -495,12 +494,12 @@ https://easings.net/#easeInExpo
 ### `elastic()`
 
 ```tsx
-static elastic(bounciness: number);
+static elastic(bounciness?: number): EasingFunction;
 ```
 
-Uma interação elástica básica, semelhante a uma mola oscilando para frente e para trás.
+A basic elastic interaction, similar to a spring oscillating back and forth.
 
-O valor padrão de bounciness é 1, que ultrapassa um pouco uma vez. Bounciness 0 não ultrapassa de forma alguma, e bounciness de N > 1 ultrapassará cerca de N vezes.
+Default bounciness is 1, which overshoots a little bit once. 0 bounciness doesn't overshoot at all, and bounciness of N > 1 will overshoot about N times.
 
 https://easings.net/#easeInElastic
 
@@ -509,10 +508,10 @@ https://easings.net/#easeInElastic
 ### `back()`
 
 ```tsx
-static back(s)
+static back(s?: number): EasingFunction;
 ```
 
-Use com `Animated.parallel()` para criar um efeito básico onde o objeto anima ligeiramente para trás quando a animação começa.
+Use with `Animated.parallel()` to create a basic effect where the object animates back slightly as the animation starts.
 
 ---
 
@@ -522,7 +521,7 @@ Use com `Animated.parallel()` para criar um efeito básico onde o objeto anima l
 static bounce(t: number);
 ```
 
-Fornece um efeito básico de salto.
+Provides a basic bouncing effect.
 
 https://easings.net/#easeInBounce
 
@@ -531,39 +530,49 @@ https://easings.net/#easeInBounce
 ### `bezier()`
 
 ```tsx
-static bezier(x1: number, y1: number, x2: number, y2: number);
+static bezier(x1: number, y1: number, x2: number, y2: number): EasingFunction;
 ```
 
-Fornece uma curva de Bézier cúbica, equivalente ao `transition-timing-function` das Transições CSS.
+Provides a cubic bezier curve, equivalent to CSS Transitions' `transition-timing-function`.
 
-Uma ferramenta útil para visualizar curvas de Bézier cúbicas pode ser encontrada em https://cubic-bezier.com/
+A useful tool to visualize cubic bezier curves can be found at https://cubic-bezier.com/
 
 ---
 
 ### `in()`
 
 ```tsx
-static in(easing: number);
+static in(easing: EasingFunction): EasingFunction;
 ```
 
-Executa uma função de easing para frente.
+Runs an easing function forwards.
 
 ---
 
 ### `out()`
 
 ```tsx
-static out(easing: number);
+static out(easing: EasingFunction): EasingFunction;
 ```
 
-Executa uma função de easing para trás.
+Runs an easing function backwards.
 
 ---
 
 ### `inOut()`
 
 ```tsx
-static inOut(easing: number);
+static inOut(easing: EasingFunction): EasingFunction;
 ```
 
-Torna qualquer função de easing simétrica. A função de easing será executada para frente durante metade da duração e depois para trás durante o restante da duração.
+Makes any easing function symmetrical. The easing function will run forwards for half of the duration, then backwards for the rest of the duration.
+
+## Type Definitions
+
+### EasingFunction
+
+A function that maps the progress of an animation, `t`, to an eased value. It is the type of the values returned by the methods of `Easing`, and of the `easing` option of [`Animated.timing()`](animated#timing).
+
+```tsx
+type EasingFunction = (t: number) => number;
+```

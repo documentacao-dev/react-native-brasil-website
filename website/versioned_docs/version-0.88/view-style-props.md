@@ -410,9 +410,9 @@ Se a borda arredondada não estiver visível, tente aplicar `overflow: 'hidden'`
 
 ### `borderTopWidth`
 
-| Type                              |
-| --------------------------------- |
-| number, string (percentage value) |
+| Type   |
+| ------ |
+| number |
 
 ---
 

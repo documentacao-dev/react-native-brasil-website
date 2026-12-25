@@ -1,12 +1,11 @@
 ---
-ia-translated: true
 id: share
 title: Share
 ---
 
 import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; import constants from '@site/core/TabsConstants';
 
-## Exemplo {#example}
+## Example
 
 <Tabs groupId="language" queryString defaultValue={constants.defaultSnackLanguage} values={constants.snackLanguages}>
 <TabItem value="javascript">
@@ -89,9 +88,9 @@ export default ShareExample;
 </TabItem>
 </Tabs>
 
-# Referência {#reference}
+# Reference
 
-## Métodos {#methods}
+## Methods
 
 ### `share()`
 
@@ -99,22 +98,22 @@ export default ShareExample;
 static share(content: ShareContent, options?: ShareOptions);
 ```
 
-Abre um diálogo para compartilhar conteúdo de texto.
+Open a dialog to share text content.
 
-No iOS, retorna uma Promise que será invocada com um objeto contendo `action` e `activityType`. Se o usuário dispensar o diálogo, a Promise ainda será resolvida com action sendo `Share.dismissedAction` e todas as outras chaves sendo undefined. Note que algumas opções de compartilhamento não aparecerão ou funcionarão no simulador iOS.
+In iOS, returns a Promise which will be invoked with an object containing `action` and `activityType`. If the user dismissed the dialog, the Promise will still be resolved with action being `Share.dismissedAction` and all the other keys being undefined. Note that some share options will not appear or work on the iOS simulator.
 
-No Android, retorna uma Promise que sempre será resolvida com action sendo `Share.sharedAction`.
+In Android, returns a Promise which will always be resolved with action being `Share.sharedAction`.
 
-**Propriedades:**
+**Properties:**
 
-| Nome                                                            | Tipo   | Descrição                                                                                                                                                                                                                                                                                                                                                                                        |
-| --------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| content <div className="label basic required">Obrigatório</div> | object | `message` - uma mensagem para compartilhar<br/>`url` - uma URL para compartilhar <div className="label ios">iOS</div><br/>`title` - título da mensagem <div className="label android">Android</div><hr/>Pelo menos um de `url` e `message` é obrigatório.                                                                                                                                        |
-| options                                                         | object | `dialogTitle` <div className="label android">Android</div><br/>`excludedActivityTypes` <div className="label ios">iOS</div><br/>`subject` - um assunto para compartilhar via email <div className="label ios">iOS</div><br/>`tintColor` <div className="label ios">iOS</div><br/>`anchor` - o nó ao qual a action sheet deve ser ancorada (usado para iPad) <div className="label ios">iOS</div> |
+| Name                                                         | Type                               | Description                                                                                                                                                                                                                                                                                                                                                                                  |
+| ------------------------------------------------------------ | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| content <div className="label basic required">Required</div> | [ShareContent](share#sharecontent) | `message` - a message to share<br/>`url` - a URL to share <div className="label ios">iOS</div><br/>`title` - title of the message <div className="label android">Android</div><hr/>At least one of `url` and `message` is required.                                                                                                                                                          |
+| options                                                      | [ShareOptions](share#shareoptions) | `dialogTitle` <div className="label android">Android</div><br/>`excludedActivityTypes` <div className="label ios">iOS</div><br/>`subject` - a subject to share via email <div className="label ios">iOS</div><br/>`tintColor` <div className="label ios">iOS</div><br/>`anchor` - the node to which the action sheet should be anchored (used for iPad) <div className="label ios">iOS</div> |
 
 ---
 
-## Propriedades {#properties}
+## Properties
 
 ### `sharedAction`
 
@@ -122,7 +121,7 @@ No Android, retorna uma Promise que sempre será resolvida com action sendo `Sha
 static sharedAction: 'sharedAction';
 ```
 
-O conteúdo foi compartilhado com sucesso.
+The content was successfully shared.
 
 ---
 
@@ -132,4 +131,48 @@ O conteúdo foi compartilhado com sucesso.
 static dismissedAction: 'dismissedAction';
 ```
 
-O diálogo foi dispensado.
+The dialog has been dismissed.
+
+## Type Definitions
+
+### ShareContent
+
+The object takes one of two shapes: either `message` is required and `url` is optional, or `url` is required and `message` is optional.
+
+| Type   |
+| ------ |
+| object |
+
+**Properties with a required `message`:**
+
+| Name                                                         | Type   |
+| ------------------------------------------------------------ | ------ |
+| message <div className="label basic required">Required</div> | string |
+| title                                                        | string |
+| url                                                          | string |
+
+**Properties with a required `url`:**
+
+| Name                                                     | Type   |
+| -------------------------------------------------------- | ------ |
+| message                                                  | string |
+| title                                                    | string |
+| url <div className="label basic required">Required</div> | string |
+
+---
+
+### ShareOptions
+
+| Type   |
+| ------ |
+| object |
+
+**Properties:**
+
+| Name                  | Type             |
+| --------------------- | ---------------- |
+| dialogTitle           | string           |
+| excludedActivityTypes | array of strings |
+| tintColor             | [color](colors)  |
+| subject               | string           |
+| anchor                | number           |

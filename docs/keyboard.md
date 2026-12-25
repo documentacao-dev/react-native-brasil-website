@@ -1,14 +1,13 @@
 ---
-ia-translated: true
 id: keyboard
 title: Keyboard
 ---
 
-Módulo `Keyboard` para controlar eventos do teclado.
+`Keyboard` module to control keyboard events.
 
-### Uso {#usage}
+### Usage
 
-O módulo Keyboard permite que você escute eventos nativos e reaja a eles, bem como faça alterações no teclado, como descartá-lo.
+The Keyboard module allows you to listen for native events and react to them, as well as make changes to the keyboard, like dismissing it.
 
 ```SnackPlayer name=Keyboard%20Example&supportedPlatforms=ios,android
 import {useState, useEffect} from 'react';
@@ -67,9 +66,9 @@ export default Example;
 
 ---
 
-# Referência {#reference}
+# Reference
 
-## Métodos {#methods}
+## Methods
 
 ### `addListener()`
 
@@ -80,20 +79,20 @@ static addListener: (
 ) => EventSubscription;
 ```
 
-A função `addListener` conecta uma função JavaScript a um evento identificado de notificação nativa do teclado.
+The `addListener` function connects a JavaScript function to an identified native keyboard notification event.
 
-Esta função então retorna a referência ao listener.
+This function then returns an [`EventSubscription`](eventsubscription), the reference to the listener.
 
-**Parâmetros:**
+**Parameters:**
 
-| Nome                                                                     | Tipo     | Descrição                                                                      |
+| Name                                                                     | Type     | Description                                                                    |
 | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------ |
-| eventName <div className="label basic two-lines required">Required</div> | string   | A string que identifica o evento que você está escutando. Veja a lista abaixo. |
-| callback <div className="label basic two-lines required">Required</div>  | function | A função a ser chamada quando o evento é disparado                             |
+| eventName <div className="label basic two-lines required">Required</div> | string   | The string that identifies the event you're listening for. See the list below. |
+| callback <div className="label basic two-lines required">Required</div>  | function | The function to be called when the event fires                                 |
 
 **`eventName`**
 
-Este pode ser qualquer um dos seguintes:
+This can be any of the following:
 
 - `keyboardWillShow`
 - `keyboardDidShow`
@@ -103,7 +102,7 @@ Este pode ser qualquer um dos seguintes:
 - `keyboardDidChangeFrame`
 
 :::note
-Apenas os eventos `keyboardDidShow` e `keyboardDidHide` estão disponíveis no Android. Os eventos não serão disparados ao usar Android 10 ou inferior se sua activity tiver `android:windowSoftInputMode` definido como `adjustResize` ou `adjustNothing`.
+Only `keyboardDidShow` and `keyboardDidHide` events are available on Android. The events will not be fired when using Android 10 or below if your activity has `android:windowSoftInputMode` set to `adjustResize` or `adjustNothing`.
 :::
 
 ---
@@ -114,7 +113,7 @@ Apenas os eventos `keyboardDidShow` e `keyboardDidHide` estão disponíveis no A
 static dismiss();
 ```
 
-Descarta o teclado ativo e remove o foco.
+Dismisses the active keyboard and removes focus.
 
 ---
 
@@ -124,7 +123,7 @@ Descarta o teclado ativo e remove o foco.
 static scheduleLayoutAnimation(event: KeyboardEvent);
 ```
 
-Útil para sincronizar mudanças de tamanho ou posição do TextInput (ou outra view acessória do teclado) com os movimentos do teclado.
+Useful for syncing TextInput (or other keyboard accessory view) size of position changes with keyboard movements.
 
 ---
 
@@ -134,7 +133,7 @@ static scheduleLayoutAnimation(event: KeyboardEvent);
 static isVisible(): boolean;
 ```
 
-Se o teclado é conhecido por estar visível pela última vez.
+Whether the keyboard is last known to be visible.
 
 ---
 
@@ -144,4 +143,4 @@ Se o teclado é conhecido por estar visível pela última vez.
 static metrics(): KeyboardMetrics | undefined;
 ```
 
-Retorna as métricas do teclado virtual se visível.
+Return the metrics of the soft-keyboard if visible.

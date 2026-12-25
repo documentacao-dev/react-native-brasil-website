@@ -1,12 +1,11 @@
 ---
-ia-translated: true
 id: actionsheetios
 title: ActionSheetIOS
 ---
 
-Exibe o componente nativo do iOS [Action Sheet](https://developer.apple.com/design/human-interface-guidelines/action-sheets).
+Displays native to iOS [Action Sheet](https://developer.apple.com/design/human-interface-guidelines/action-sheets) component.
 
-## Exemplo {#example}
+## Example
 
 ```SnackPlayer name=ActionSheetIOS%20Example&supportedPlatforms=ios
 import {useState} from 'react';
@@ -59,9 +58,9 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
-# Referência {#reference}
+# Reference
 
-## Métodos {#methods}
+## Methods
 
 ### `showActionSheetWithOptions()`
 
@@ -72,22 +71,11 @@ static showActionSheetWithOptions: (
 );
 ```
 
-Exibe um action sheet do iOS. O objeto `options` deve conter uma ou mais das seguintes propriedades:
+Display an iOS action sheet. The `options` object is an [`ActionSheetIOSOptions`](actionsheetios#actionsheetiosoptions).
 
-- `options` (array de strings) - uma lista de títulos de botões (obrigatório)
-- `cancelButtonIndex` (int) - índice do botão de cancelamento em `options`
-- `cancelButtonTintColor` (string) - a [cor](colors) usada para alterar a cor do texto do botão de cancelamento
-- `destructiveButtonIndex` (int ou array de ints) - índices dos botões destrutivos em `options`
-- `title` (string) - um título para mostrar acima do action sheet
-- `message` (string) - uma mensagem para mostrar abaixo do título
-- `anchor` (number) - o nó ao qual o action sheet deve ser ancorado (usado para iPad)
-- `tintColor` (string) - a [cor](colors) usada para títulos de botões não destrutivos
-- `disabledButtonIndices` (array de numbers) - uma lista de índices de botões que devem ser desabilitados
-- `userInterfaceStyle` (string) - o estilo de interface usado para o action sheet, pode ser definido como `light` ou `dark`, caso contrário o estilo padrão do sistema será usado
+The 'callback' function takes one parameter, the zero-based index of the selected item.
 
-A função 'callback' recebe um parâmetro, o índice baseado em zero do item selecionado.
-
-Exemplo mínimo:
+Minimal example:
 
 ```tsx
 ActionSheetIOS.showActionSheetWithOptions(
@@ -112,7 +100,7 @@ ActionSheetIOS.showActionSheetWithOptions(
 static dismissActionSheet();
 ```
 
-Descarta o action sheet do iOS mais superior apresentado, se nenhum action sheet estiver presente, um aviso é exibido.
+Dismisses the most upper iOS action sheet presented, if no action sheet is present a warning is displayed.
 
 ---
 
@@ -126,20 +114,44 @@ static showShareActionSheetWithOptions: (
 );
 ```
 
-Exibe a folha de compartilhamento do iOS. O objeto `options` deve conter um ou ambos `message` e `url` e pode adicionalmente ter um `subject` ou `excludedActivityTypes`:
+Display the iOS share sheet. The `options` object should contain one or both of `message` and `url` and can additionally have a `subject` or `excludedActivityTypes`:
 
-- `url` (string) - uma URL para compartilhar
-- `message` (string) - uma mensagem para compartilhar
-- `subject` (string) - um assunto para a mensagem
-- `excludedActivityTypes` (array) - as atividades a serem excluídas do ActionSheet
+- `url` (string) - a URL to share
+- `message` (string) - a message to share
+- `subject` (string) - a subject for the message
+- `excludedActivityTypes` (array) - the activities to exclude from the ActionSheet
 
 :::note
-Se `url` apontar para um arquivo local, ou for uma uri codificada em base64, o arquivo para o qual aponta será carregado e compartilhado diretamente. Dessa forma, você pode compartilhar imagens, vídeos, arquivos PDF, etc. Se `url` apontar para um arquivo ou endereço remoto, deve estar em conformidade com o formato de URL conforme descrito em [RFC 2396](https://www.ietf.org/rfc/rfc2396.txt). Por exemplo, uma URL da web sem um protocolo adequado (HTTP/HTTPS) não será compartilhada.
+If `url` points to a local file, or is a base64-encoded uri, the file it points to will be loaded and shared directly. In this way, you can share images, videos, PDF files, etc. If `url` points to a remote file or address it must conform to URL format as described in [RFC 2396](https://www.ietf.org/rfc/rfc2396.txt). For example, a web URL without a proper protocol (HTTP/HTTPS) will not be shared.
 :::
 
-A função 'failureCallback' recebe um parâmetro, um objeto de erro. A única propriedade definida neste objeto é uma propriedade opcional `stack` do tipo `string`.
+The 'failureCallback' function takes one parameter, an error object. The only property defined on this object is an optional `stack` property of type `string`.
 
-A função 'successCallback' recebe dois parâmetros:
+The 'successCallback' function takes two parameters:
 
-- um valor booleano indicando sucesso ou falha
-- uma string que, em caso de sucesso, indica o método de compartilhamento
+- a boolean value signifying success or failure
+- a string that, in the case of success, indicates the method of sharing
+
+## Type Definitions
+
+### ActionSheetIOSOptions
+
+| Type   |
+| ------ |
+| object |
+
+**Properties:**
+
+| Name                                                         | Type                       | Description                                                                     |
+| ------------------------------------------------------------ | -------------------------- | ------------------------------------------------------------------------------- |
+| options <div className="label basic required">Required</div> | array of strings           | A list of button titles.                                                        |
+| title                                                        | string                     | A title to show above the action sheet.                                         |
+| message                                                      | string                     | A message to show below the title.                                              |
+| destructiveButtonIndex                                       | number or array of numbers | Indices of destructive buttons in `options`.                                    |
+| cancelButtonIndex                                            | number                     | Index of cancel button in `options`.                                            |
+| anchor                                                       | number                     | The node to which the action sheet should be anchored (used for iPad).          |
+| tintColor                                                    | [color](colors)            | The color used for non-destructive button titles.                               |
+| cancelButtonTintColor                                        | [color](colors)            | The color used for the text of the cancel button.                               |
+| disabledButtonTintColor                                      | [color](colors)            | The color used for the text of disabled buttons.                                |
+| userInterfaceStyle                                           | string                     | The interface style used for the action sheet, can be set to `light` or `dark`. |
+| disabledButtonIndices                                        | array of numbers           | A list of button indices which should be disabled.                              |
