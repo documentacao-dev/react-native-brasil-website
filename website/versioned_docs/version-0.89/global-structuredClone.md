@@ -1,9 +1,10 @@
 ---
 id: global-structuredClone
 title: structuredClone
+ia-translated: true
 ---
 
-The global [`structuredClone()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone) function, as defined in Web specifications. It creates a deep copy of a value, including circular references.
+A função global [`structuredClone()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone), conforme definida nas especificações Web. Ela cria uma cópia profunda de um valor, incluindo referências circulares.
 
 ```ts
 structuredClone(value: unknown, options?: {transfer?: Array<unknown>}): unknown;
@@ -20,21 +21,21 @@ copy.self === copy; // true
 
 ---
 
-# Reference
+# Referência {#reference}
 
-## Supported values
+## Valores suportados {#supported-values}
 
-- Primitives, including `bigint` (but not `symbol`).
-- `Boolean`, `Number` and `String` wrapper objects, and `Date`.
-- Plain objects and arrays. Only own enumerable string-keyed properties are copied, and getters are copied as plain values. Symbol keys, prototypes and class methods are dropped.
-- `Map`, `Set` and `RegExp`.
-- `ArrayBuffer`, typed arrays and `DataView`.
-- `Error` and its built-in subclasses.
+- Primitivos, incluindo `bigint` (mas não `symbol`).
+- Objetos wrapper `Boolean`, `Number` e `String`, e também `Date`.
+- Objetos simples e arrays. Apenas propriedades próprias enumeráveis com chave string são copiadas, e getters são copiados como valores simples. Chaves symbol, protótipos e métodos de classe são descartados.
+- `Map`, `Set` e `RegExp`.
+- `ArrayBuffer`, typed arrays e `DataView`.
+- `Error` e suas subclasses integradas.
 
-Passing a function, a `symbol`, or an object such as a `Promise` or a `WeakMap` throws a `DataCloneError` [`DOMException`](https://developer.mozilla.org/en-US/docs/Web/API/DOMException).
+Passar uma função, um `symbol` ou um objeto como uma `Promise` ou um `WeakMap` lança uma [`DOMException`](https://developer.mozilla.org/en-US/docs/Web/API/DOMException) do tipo `DataCloneError`.
 
-## Differences from the Web specification
+## Diferenças em relação à especificação Web {#differences-from-the-web-specification}
 
 :::note
-The `transfer` option is accepted but ignored: transferable objects such as `ArrayBuffer` are copied, not moved, and the original is not detached.
+A opção `transfer` é aceita, mas ignorada: objetos transferíveis, como `ArrayBuffer`, são copiados, não movidos, e o original não é desanexado.
 :::

@@ -128,7 +128,7 @@ De [`Node`](https://developer.mozilla.org/en-US/docs/Web/API/Node):
     - ℹ️ Retornará uma referência para si mesmo se o componente não estiver montado.
   - [`hasChildNodes()`](https://developer.mozilla.org/en-US/docs/Web/API/Node/hasChildNodes)
 
-From [`EventTarget`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget):
+De [`EventTarget`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget):
 
 - Methods
   - [`addEventListener()`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener)

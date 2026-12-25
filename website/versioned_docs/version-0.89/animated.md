@@ -653,6 +653,6 @@ Um objeto com os canais vermelho, verde, azul e alfa de uma cor, cada um sendo u
 | `b` | [Animated.Value](animatedvalue) | No       |
 | `a` | [Animated.Value](animatedvalue) | No       |
 
-#### `null` and `undefined`
+#### `null` e `undefined` {#null-and-undefined}
 
 Quando nenhum valor é informado, a cor assume preto opaco (`{r: 0, g: 0, b: 0, a: 1}`).

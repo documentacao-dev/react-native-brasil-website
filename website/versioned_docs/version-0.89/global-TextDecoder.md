@@ -1,9 +1,10 @@
 ---
 id: global-TextDecoder
 title: TextDecoder
+ia-translated: true
 ---
 
-The global [`TextDecoder`](https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder) class, as defined in Web specifications. It decodes bytes into strings.
+A classe global [`TextDecoder`](https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder), conforme definida nas especificações Web. Ela decodifica bytes em strings.
 
 ```tsx
 const decoder = new TextDecoder();
@@ -12,7 +13,7 @@ decoder.decode(new Uint8Array([104, 195, 169, 121])); // 'héy'
 
 ---
 
-# Reference
+# Referência {#reference}
 
 ## Constructor
 
@@ -20,31 +21,31 @@ decoder.decode(new Uint8Array([104, 195, 169, 121])); // 'héy'
 new TextDecoder(label?: string, options?: {fatal?: boolean, ignoreBOM?: boolean});
 ```
 
-`label` defaults to `'utf-8'`. Labels are matched as defined by the [Encoding Standard](https://encoding.spec.whatwg.org/#names-and-labels), so aliases such as `'utf8'`, `'latin1'` or `'ascii'` work.
+`label` tem como padrão `'utf-8'`. Os labels são comparados conforme definido no [Encoding Standard](https://encoding.spec.whatwg.org/#names-and-labels), então aliases como `'utf8'`, `'latin1'` ou `'ascii'` funcionam.
 
-Unlike in browsers, only these encodings are supported:
+Diferente dos navegadores, apenas estas codificações são suportadas:
 
 - `utf-8`
 - `utf-16le`, `utf-16be`
-- Single-byte encodings: `ibm866`, `iso-8859-2` to `iso-8859-8`, `iso-8859-8-i`, `iso-8859-10`, `iso-8859-13` to `iso-8859-16`, `koi8-r`, `koi8-u`, `macintosh`, `windows-874`, `windows-1250` to `windows-1258` and `x-mac-cyrillic`. The labels `'latin1'`, `'iso-8859-1'` and `'ascii'` resolve to `windows-1252`.
+- Codificações de byte único: `ibm866`, `iso-8859-2` a `iso-8859-8`, `iso-8859-8-i`, `iso-8859-10`, `iso-8859-13` a `iso-8859-16`, `koi8-r`, `koi8-u`, `macintosh`, `windows-874`, `windows-1250` a `windows-1258` e `x-mac-cyrillic`. Os labels `'latin1'`, `'iso-8859-1'` e `'ascii'` resolvem para `windows-1252`.
 
-Multi-byte legacy encodings such as `shift_jis`, `euc-jp`, `euc-kr`, `gbk`, `gb18030` and `big5`, as well as `x-user-defined`, are not supported. Any label that is not supported throws a `RangeError`.
+Codificações legadas multi-byte, como `shift_jis`, `euc-jp`, `euc-kr`, `gbk`, `gb18030` e `big5`, assim como `x-user-defined`, não são suportadas. Qualquer label não suportado lança um `RangeError`.
 
-## Instance properties
+## Propriedades de instância {#instance-properties}
 
 ### `encoding`
 
-The normalized name of the encoding, for example `'windows-1252'` for the label `'latin1'`.
+O nome normalizado da codificação, por exemplo `'windows-1252'` para o label `'latin1'`.
 
 ### `fatal`
 
-`true` if invalid input throws a `TypeError`. By default (`false`), invalid bytes are replaced with U+FFFD.
+`true` se entradas inválidas lançarem um `TypeError`. Por padrão (`false`), bytes inválidos são substituídos por U+FFFD.
 
 ### `ignoreBOM`
 
-`true` if a leading byte order mark is kept in the output. By default (`false`), it is removed.
+`true` se um byte order mark no início for mantido na saída. Por padrão (`false`), ele é removido.
 
-## Instance methods
+## Métodos de instância {#instance-methods}
 
 ### `decode()`
 
@@ -55,4 +56,4 @@ decode(
 ): string;
 ```
 
-Decodes `input` (an `ArrayBuffer`, typed array or `DataView`). With `{stream: true}`, an incomplete multi-byte sequence at the end is kept and completed by the next `decode()` call.
+Decodifica `input` (um `ArrayBuffer`, typed array ou `DataView`). Com `{stream: true}`, uma sequência multi-byte incompleta no fim é mantida e completada pela próxima chamada de `decode()`.

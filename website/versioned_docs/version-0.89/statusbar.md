@@ -298,7 +298,7 @@ O efeito de transição ao mostrar e ocultar a status bar usando a prop `hidden`
 static getVerticalBarEdgeIOS(): 'leading' | 'trailing' | null;
 ```
 
-The edge of the vertical bar that holds the status bar. Returns `'leading'`, `'trailing'`, or `null` when there is no vertical bar, on other platforms, or before iOS 27.1.
+A borda da barra vertical que contém a barra de status. Retorna `'leading'`, `'trailing'` ou `null` quando não há barra vertical, em outras plataformas ou antes do iOS 27.1.
 
 ---
 
@@ -308,7 +308,7 @@ The edge of the vertical bar that holds the status bar. Returns `'leading'`, `'t
 function useVerticalBarEdgeIOS(): 'leading' | 'trailing' | null;
 ```
 
-The edge of the vertical bar that holds the status bar, updated when it changes. Returns `'leading'`, `'trailing'`, or `null` when there is no vertical bar, on other platforms, or before iOS 27.1.
+A borda da barra vertical que contém a barra de status, atualizada quando ela muda. Retorna `'leading'`, `'trailing'` ou `null` quando não há barra vertical, em outras plataformas ou antes do iOS 27.1.
 
 ---
 

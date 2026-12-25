@@ -128,7 +128,7 @@ static addEventListener(
 ): EventSubscription;
 ```
 
-Returns an [`EventSubscription`](eventsubscription).
+Retorna um [`EventSubscription`](eventsubscription).
 
 ---
 

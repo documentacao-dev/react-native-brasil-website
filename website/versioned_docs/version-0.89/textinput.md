@@ -667,7 +667,7 @@ Callback que é chamado quando o input de texto termina.
 
 ### `onPress`
 
-Called when a single tap gesture is detected.
+Chamado quando um gesto de toque simples é detectado.
 
 | Type                                                   |
 | ------------------------------------------------------ |
@@ -988,9 +988,9 @@ Valores possíveis para `textAlign` são:
 
 ### `textAlignVertical` <div className="label android">Android</div>
 
-Align the input text to the top, center, or bottom of the field. The default value is `auto`.
+Alinha o texto de entrada no topo, no centro ou na base do campo. O valor padrão é `auto`.
 
-Possible values for `textAlignVertical` are:
+Os valores possíveis para `textAlignVertical` são:
 
 - `auto`
 - `top`

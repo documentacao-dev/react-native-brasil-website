@@ -4,8 +4,8 @@ id: touchablewithoutfeedback
 title: '🗑️ TouchableWithoutFeedback'
 ---
 
-:::warning[Deprecated]
-`TouchableWithoutFeedback` está obsoleto. Use [Pressable](pressable.md) no lugar.
+:::warning[Descontinuado]
+`TouchableWithoutFeedback` está descontinuado. Use [Pressable](pressable.md) no lugar.
 :::
 
 Não use a menos que você tenha uma razão muito boa. Todos os elementos que respondem a pressão devem ter um feedback visual quando tocados.

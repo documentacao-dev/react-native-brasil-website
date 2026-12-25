@@ -182,7 +182,7 @@ Com o tipo `'login-password'`, o callback e o `onPress` de cada botão recebem u
 | keyboardType                                               | string                                          | O tipo de teclado do primeiro campo de texto (se existir). Um dos [keyboardTypes](textinput#keyboardtype) do TextInput.                                                                                                  |
 | options                                                    | [AlertOptions](alert#alertoptions)              | Uma configuração opcional do Alert.                                                                                                                                                                                      |
 
-#### Example {#example-1}
+#### Exemplo {#example-1}
 
 ```SnackPlayer name=Alert%20Prompt&supportedPlatforms=ios&ext=tsx
 import {useState} from 'react';
@@ -360,7 +360,7 @@ Um estilo de botão de Alert do iOS.
 | `'cancel'`      | Estilo de botão de cancelar. |
 | `'destructive'` | Estilo de botão destrutivo.  |
 
-#### Example {#example-2}
+#### Exemplo {#example-2}
 
 ```SnackPlayer name=Alert%20Button%20Styles&supportedPlatforms=ios&ext=tsx
 import {useState} from 'react';

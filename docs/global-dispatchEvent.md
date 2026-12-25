@@ -1,8 +1,9 @@
 ---
 id: global-dispatchEvent
 title: dispatchEvent
+ia-translated: true
 ---
 
-The global [`dispatchEvent()`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/dispatchEvent) function, as defined in Web specifications.
+A função global [`dispatchEvent()`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/dispatchEvent), conforme definida nas especificações Web.
 
-It is available because [`globalThis`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/globalThis) is an [`EventTarget`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget), like `window` on Web.
+Ela está disponível porque o [`globalThis`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/globalThis) é um [`EventTarget`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget), como o `window` na web.

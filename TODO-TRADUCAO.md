@@ -21,15 +21,15 @@ A versão estável é semeada a partir de `docs/` por
 
 ## Progresso
 
-- Páginas traduzidas: **597 / 616** (96.9%)
-- Linhas pendentes (aprox.): 2397
+- Páginas traduzidas: **607 / 616** (98.5%)
+- Linhas pendentes (aprox.): 2117
 
 | Seção | Traduzidas | Total |
 |---|---:|---:|
-| `docs` | 218 | 225 |
+| `docs` | 225 | 225 |
 | `docs/legacy` | 8 | 8 |
 | `docs/the-new-architecture` | 15 | 15 |
-| `website/versioned_docs/version-0.89` | 214 | 217 |
+| `website/versioned_docs/version-0.89` | 217 | 217 |
 | `website/versioned_docs/version-0.89/legacy` | 8 | 8 |
 | `website/versioned_docs/version-0.89/the-new-architecture` | 15 | 15 |
 | `website/architecture` | 10 | 10 |
@@ -39,7 +39,7 @@ A versão estável é semeada a partir de `docs/` por
 
 ## Páginas por seção
 
-### `docs` (218/225)
+### `docs` (225/225)
 
 - [x] `docs/_canary-channel-api-warning.mdx` (8 linhas)
 - [x] `docs/_experimental-api-warning.mdx` (7 linhas)
@@ -92,7 +92,7 @@ A versão estável é semeada a partir de `docs/` por
 - [x] `docs/dynamiccolorios.md` (60 linhas)
 - [x] `docs/easing.md` (579 linhas)
 - [x] `docs/element-nodes.md` (143 linhas)
-- [ ] `docs/eventsubscription.md` (48 linhas)
+- [x] `docs/eventsubscription.md` (49 linhas)
 - [x] `docs/fabric-native-components-android.md` (501 linhas)
 - [x] `docs/fabric-native-components-ios.md` (224 linhas)
 - [x] `docs/fabric-native-components.md` (229 linhas)
@@ -121,21 +121,21 @@ A versão estável é semeada a partir de `docs/` por
 - [x] `docs/global-PerformanceResourceTiming.md` (24 linhas)
 - [x] `docs/global-Request.md` (11 linhas)
 - [x] `docs/global-Response.md` (11 linhas)
-- [ ] `docs/global-TextDecoder.md` (58 linhas)
-- [ ] `docs/global-TextEncoder.md` (6 linhas)
+- [x] `docs/global-TextDecoder.md` (59 linhas)
+- [x] `docs/global-TextEncoder.md` (7 linhas)
 - [x] `docs/global-URL.md` (11 linhas)
 - [x] `docs/global-URLSearchParams.md` (11 linhas)
 - [x] `docs/global-WebSocket.md` (11 linhas)
 - [x] `docs/global-XMLHttpRequest.md` (11 linhas)
 - [x] `docs/global-__DEV__.md` (9 linhas)
-- [ ] `docs/global-addEventListener.md` (8 linhas)
+- [x] `docs/global-addEventListener.md` (9 linhas)
 - [x] `docs/global-alert.md` (11 linhas)
 - [x] `docs/global-cancelAnimationFrame.md` (11 linhas)
 - [x] `docs/global-cancelIdleCallback.md` (11 linhas)
 - [x] `docs/global-clearInterval.md` (11 linhas)
 - [x] `docs/global-clearTimeout.md` (11 linhas)
 - [x] `docs/global-console.md` (56 linhas)
-- [ ] `docs/global-dispatchEvent.md` (8 linhas)
+- [x] `docs/global-dispatchEvent.md` (9 linhas)
 - [x] `docs/global-fetch.md` (11 linhas)
 - [x] `docs/global-global.md` (11 linhas)
 - [x] `docs/global-intersectionobserver.md` (116 linhas)
@@ -144,7 +144,7 @@ A versão estável é semeada a partir de `docs/` por
 - [x] `docs/global-performance.md` (87 linhas)
 - [x] `docs/global-process.md` (11 linhas)
 - [x] `docs/global-queueMicrotask.md` (11 linhas)
-- [ ] `docs/global-removeEventListener.md` (8 linhas)
+- [x] `docs/global-removeEventListener.md` (9 linhas)
 - [x] `docs/global-requestAnimationFrame.md` (11 linhas)
 - [x] `docs/global-requestIdleCallback.md` (11 linhas)
 - [x] `docs/global-resizeobserver.md` (106 linhas)
@@ -153,7 +153,7 @@ A versão estável é semeada a partir de `docs/` por
 - [x] `docs/global-self.md` (11 linhas)
 - [x] `docs/global-setInterval.md` (11 linhas)
 - [x] `docs/global-setTimeout.md` (11 linhas)
-- [ ] `docs/global-structuredClone.md` (40 linhas)
+- [x] `docs/global-structuredClone.md` (41 linhas)
 - [x] `docs/global-window.md` (11 linhas)
 - [x] `docs/handling-text-input.md` (49 linhas)
 - [x] `docs/handling-touches.md` (180 linhas)
@@ -296,7 +296,7 @@ A versão estável é semeada a partir de `docs/` por
 - [x] `docs/the-new-architecture/using-codegen.mdx` (237 linhas)
 - [x] `docs/the-new-architecture/what-is-codegen.mdx` (17 linhas)
 
-### `website/versioned_docs/version-0.89` (214/217)
+### `website/versioned_docs/version-0.89` (217/217)
 
 - [x] `website/versioned_docs/version-0.89/_canary-channel-api-warning.mdx` (8 linhas)
 - [x] `website/versioned_docs/version-0.89/_experimental-api-warning.mdx` (7 linhas)
@@ -376,8 +376,8 @@ A versão estável é semeada a partir de `docs/` por
 - [x] `website/versioned_docs/version-0.89/global-PerformanceResourceTiming.md` (24 linhas)
 - [x] `website/versioned_docs/version-0.89/global-Request.md` (11 linhas)
 - [x] `website/versioned_docs/version-0.89/global-Response.md` (11 linhas)
-- [ ] `website/versioned_docs/version-0.89/global-TextDecoder.md` (58 linhas)
-- [ ] `website/versioned_docs/version-0.89/global-TextEncoder.md` (6 linhas)
+- [x] `website/versioned_docs/version-0.89/global-TextDecoder.md` (59 linhas)
+- [x] `website/versioned_docs/version-0.89/global-TextEncoder.md` (7 linhas)
 - [x] `website/versioned_docs/version-0.89/global-URL.md` (11 linhas)
 - [x] `website/versioned_docs/version-0.89/global-URLSearchParams.md` (11 linhas)
 - [x] `website/versioned_docs/version-0.89/global-WebSocket.md` (11 linhas)
@@ -402,7 +402,7 @@ A versão estável é semeada a partir de `docs/` por
 - [x] `website/versioned_docs/version-0.89/global-self.md` (9 linhas)
 - [x] `website/versioned_docs/version-0.89/global-setInterval.md` (11 linhas)
 - [x] `website/versioned_docs/version-0.89/global-setTimeout.md` (11 linhas)
-- [ ] `website/versioned_docs/version-0.89/global-structuredClone.md` (40 linhas)
+- [x] `website/versioned_docs/version-0.89/global-structuredClone.md` (41 linhas)
 - [x] `website/versioned_docs/version-0.89/global-window.md` (9 linhas)
 - [x] `website/versioned_docs/version-0.89/handling-text-input.md` (49 linhas)
 - [x] `website/versioned_docs/version-0.89/handling-touches.md` (180 linhas)

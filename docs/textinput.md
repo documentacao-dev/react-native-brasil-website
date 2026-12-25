@@ -617,7 +617,7 @@ Os seguintes valores funcionam apenas no Android:
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | enum('default', 'email-address', 'numeric', 'phone-pad', 'ascii-capable', 'ascii-capable-number-pad', 'numbers-and-punctuation', 'url', 'number-pad', 'name-phone-pad', 'decimal-pad', 'twitter', 'web-search', 'visible-password') |
 
-#### Example
+#### Exemplo {#example}
 
 ```SnackPlayer name=TextInput%20keyboardType&supportedPlatforms=ios,android&ext=tsx
 import {useRef, useState, type ComponentRef} from 'react';
@@ -881,7 +881,7 @@ Callback que é chamado quando o input de texto termina.
 
 ### `onPress`
 
-Called when a single tap gesture is detected.
+Chamado quando um gesto de toque simples é detectado.
 
 | Type                                                   |
 | ------------------------------------------------------ |
@@ -1074,7 +1074,7 @@ Os seguintes valores funcionam apenas no iOS:
 | --------------------------------------------------------------------------------------------------------------------------------- |
 | enum('done', 'go', 'next', 'search', 'send', 'none', 'previous', 'default', 'emergency-call', 'google', 'join', 'route', 'yahoo') |
 
-#### Example {#example-1}
+#### Exemplo {#example-1}
 
 ```SnackPlayer name=TextInput%20returnKeyType&supportedPlatforms=ios,android&ext=tsx
 import {useRef, useState, type ComponentRef} from 'react';
@@ -1363,9 +1363,9 @@ Valores possíveis para `textAlign` são:
 
 ### `textAlignVertical` <div className="label android">Android</div>
 
-Align the input text to the top, center, or bottom of the field. The default value is `auto`.
+Alinha o texto de entrada no topo, no centro ou na base do campo. O valor padrão é `auto`.
 
-Possible values for `textAlignVertical` are:
+Os valores possíveis para `textAlignVertical` são:
 
 - `auto`
 - `top`

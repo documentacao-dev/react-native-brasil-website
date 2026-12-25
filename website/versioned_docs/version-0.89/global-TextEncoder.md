@@ -1,6 +1,7 @@
 ---
 id: global-TextEncoder
 title: TextEncoder
+ia-translated: true
 ---
 
-The global [`TextEncoder`](https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder) class, as defined in Web specifications.
+A classe global [`TextEncoder`](https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder), conforme definida nas especificações Web.

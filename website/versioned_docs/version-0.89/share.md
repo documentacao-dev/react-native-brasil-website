@@ -134,7 +134,7 @@ static dismissedAction: 'dismissedAction';
 
 O diálogo foi dispensado.
 
-## Definições de Tipo {#type-definitions}
+## Definições de tipos {#type-definitions}
 
 ### ShareContent
 

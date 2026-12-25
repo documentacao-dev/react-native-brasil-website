@@ -75,9 +75,9 @@ De [`Node`](https://developer.mozilla.org/en-US/docs/Web/API/Node):
   - [`getRootNode()`](https://developer.mozilla.org/en-US/docs/Web/API/Node/getRootNode)
   - [`hasChildNodes()`](https://developer.mozilla.org/en-US/docs/Web/API/Node/hasChildNodes)
 
-From [`EventTarget`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget):
+De [`EventTarget`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget):
 
-- Methods
+- Métodos
   - [`addEventListener()`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener)
   - [`removeEventListener()`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/removeEventListener)
   - [`dispatchEvent()`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/dispatchEvent)

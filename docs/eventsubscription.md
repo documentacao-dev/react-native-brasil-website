@@ -1,15 +1,16 @@
 ---
 id: eventsubscription
-title: EventSubscription Object Type
+title: Tipo de objeto EventSubscription
+ia-translated: true
 ---
 
-`EventSubscription` object is returned by methods that register an event listener, for example [`AppState.addEventListener()`](appstate#addeventlistener). It represents that one listener. Keep the object, and call its [`remove()`](#remove) method when you no longer need the listener.
+O objeto `EventSubscription` é retornado pelos métodos que registram um event listener, por exemplo [`AppState.addEventListener()`](appstate#addeventlistener). Ele representa esse listener. Guarde o objeto e chame o método [`remove()`](#remove) dele quando você não precisar mais do listener.
 
-The APIs that return an `EventSubscription` do not have a `removeEventListener()` method. Call `remove()` on the subscription instead.
+As APIs que retornam um `EventSubscription` não têm um método `removeEventListener()`. Chame `remove()` na assinatura no lugar.
 
-## Example
+## Exemplo {#example}
 
-Subscribe in an effect and remove the subscription in the cleanup function. This stops the listener when the component unmounts.
+Assine dentro de um effect e remova a assinatura na função de limpeza. Isso interrompe o listener quando o componente é desmontado.
 
 ```tsx
 useEffect(() => {
@@ -26,7 +27,7 @@ useEffect(() => {
 }, []);
 ```
 
-## Methods
+## Métodos {#methods}
 
 ### `remove()`
 
@@ -34,9 +35,9 @@ useEffect(() => {
 remove(): void;
 ```
 
-Removes the listener that this subscription was created for. The listener is not called for events emitted after the call. Calling `remove()` again has no effect.
+Remove o listener para o qual esta assinatura foi criada. O listener não é chamado para eventos emitidos depois da chamada. Chamar `remove()` de novo não tem efeito.
 
-## Used by
+## Usado por {#used-by}
 
 - [`AccessibilityInfo`](accessibilityinfo#addeventlistener)
 - [`Appearance`](appearance#addchangelistener)

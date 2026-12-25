@@ -371,9 +371,9 @@ Indica se um elemento expansível está atualmente expandido ou recolhido.
 
 ### `aria-hidden`
 
-Indicates whether the element is hidden from assistive technologies.
+Indica se o elemento está oculto das tecnologias assistivas.
 
-For example, in a window that contains sibling views `A` and `B`, setting `aria-hidden` to `true` on view `B` causes VoiceOver to ignore the `B` element and its children.
+Por exemplo, em uma janela que contém as views irmãs `A` e `B`, definir `aria-hidden` como `true` na view `B` faz com que o VoiceOver ignore o elemento `B` e seus filhos.
 
 | Type    | Default |
 | ------- | ------- |
@@ -642,7 +642,7 @@ Alguma outra `View` quer se tornar um responder e está pedindo a esta `View` pa
 
 ### `onStartShouldSetResponder`
 
-Returns `true` if the `Text` element wants to become the responder on the start of a touch.
+Retorna `true` se o elemento `Text` quiser se tornar o responder no início de um toque.
 
 | Type                                                      |
 | --------------------------------------------------------- |
